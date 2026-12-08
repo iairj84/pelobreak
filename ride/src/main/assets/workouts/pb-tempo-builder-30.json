@@ -1,0 +1,99 @@
+{
+  "id": "pb-tempo-builder-30",
+  "name": "30 min Tempo Builder",
+  "description": "Moderate. Tempo blocks that step up in resistance.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        26,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Tempo one",
+      "seconds": 300,
+      "resistance": [
+        40,
+        44
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Steady tempo. Settle in"
+    },
+    {
+      "name": "Tempo two",
+      "seconds": 300,
+      "resistance": [
+        44,
+        48
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "A little heavier"
+    },
+    {
+      "name": "Tempo three",
+      "seconds": 300,
+      "resistance": [
+        48,
+        52
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Hold it. Stay smooth"
+    },
+    {
+      "name": "Recover",
+      "seconds": 120,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Breathe"
+    },
+    {
+      "name": "Tempo four",
+      "seconds": 240,
+      "resistance": [
+        50,
+        54
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Strong finish"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 240,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Great work"
+    }
+  ]
+}

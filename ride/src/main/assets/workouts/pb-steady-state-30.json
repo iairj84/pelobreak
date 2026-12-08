@@ -1,0 +1,99 @@
+{
+  "id": "pb-steady-state-30",
+  "name": "30 min Steady State",
+  "description": "Moderate. Three steady blocks with short recoveries.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        26,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Steady one",
+      "seconds": 420,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Settle into the rhythm"
+    },
+    {
+      "name": "Recover",
+      "seconds": 120,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Breathe"
+    },
+    {
+      "name": "Steady two",
+      "seconds": 420,
+      "resistance": [
+        42,
+        48
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "A little more. Stay smooth"
+    },
+    {
+      "name": "Recover",
+      "seconds": 120,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Spin it out"
+    },
+    {
+      "name": "Steady three",
+      "seconds": 240,
+      "resistance": [
+        44,
+        50
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Last block. Strong and steady"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 180,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease right off"
+    }
+  ]
+}

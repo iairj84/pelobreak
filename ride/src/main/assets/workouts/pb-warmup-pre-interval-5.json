@@ -1,0 +1,73 @@
+{
+  "id": "pb-warmup-pre-interval-5",
+  "name": "5 min Pre-Interval Warm Up",
+  "description": "Easy. Two short pickups to prepare for hard efforts.",
+  "category": "warm_up",
+  "segments": [
+    {
+      "name": "Easy spin",
+      "seconds": 120,
+      "resistance": [
+        24,
+        28
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy start. Breathe"
+    },
+    {
+      "name": "Build",
+      "seconds": 90,
+      "resistance": [
+        30,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Bring the effort up bit by bit"
+    },
+    {
+      "name": "Pick-up one",
+      "seconds": 30,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Quick and smooth. Get the heart rate up"
+    },
+    {
+      "name": "Easy",
+      "seconds": 30,
+      "resistance": [
+        26,
+        30
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Back off completely"
+    },
+    {
+      "name": "Pick-up two",
+      "seconds": 30,
+      "resistance": [
+        42,
+        48
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Last one. You are ready"
+    }
+  ]
+}

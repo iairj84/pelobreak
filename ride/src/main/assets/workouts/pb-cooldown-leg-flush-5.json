@@ -1,0 +1,47 @@
+{
+  "id": "pb-cooldown-leg-flush-5",
+  "name": "5 min Leg Flush Cool Down",
+  "description": "Easy. A light, quick spin to clear the legs.",
+  "category": "cool_down",
+  "segments": [
+    {
+      "name": "Light spin",
+      "seconds": 120,
+      "resistance": [
+        26,
+        30
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Light and quick. Flush the legs"
+    },
+    {
+      "name": "Flush",
+      "seconds": 120,
+      "resistance": [
+        20,
+        24
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Keep it fluid. No pushing"
+    },
+    {
+      "name": "Wind down",
+      "seconds": 60,
+      "resistance": [
+        16,
+        20
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Slow right down. Nice work"
+    }
+  ]
+}

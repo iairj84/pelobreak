@@ -1,0 +1,73 @@
+{
+  "id": "pb-easy-ride-15",
+  "name": "15 min Easy Ride",
+  "description": "Easy. A relaxed fifteen with a couple of gentle rollers.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "resistance": [
+        20,
+        26
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy start. Loosen up"
+    },
+    {
+      "name": "Easy",
+      "seconds": 240,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Comfortable and smooth"
+    },
+    {
+      "name": "Gentle roller",
+      "seconds": 180,
+      "resistance": [
+        32,
+        38
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "A little extra resistance. Stay relaxed"
+    },
+    {
+      "name": "Easy",
+      "seconds": 180,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Back to easy. Enjoy the spin"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 120,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Nice work"
+    }
+  ]
+}

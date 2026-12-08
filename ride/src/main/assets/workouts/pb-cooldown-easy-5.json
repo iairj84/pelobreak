@@ -1,0 +1,47 @@
+{
+  "id": "pb-cooldown-easy-5",
+  "name": "5 min Easy Cool Down",
+  "description": "Easy. Bring the heart rate down with a steady, gentle spin.",
+  "category": "cool_down",
+  "segments": [
+    {
+      "name": "Ease off",
+      "seconds": 120,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Drop the effort. Breathe out slowly"
+    },
+    {
+      "name": "Spin it out",
+      "seconds": 120,
+      "resistance": [
+        22,
+        26
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Easy legs. Let the heart rate fall"
+    },
+    {
+      "name": "Final easy",
+      "seconds": 60,
+      "resistance": [
+        18,
+        22
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Almost no resistance. Well done"
+    }
+  ]
+}

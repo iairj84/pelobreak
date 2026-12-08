@@ -1,0 +1,99 @@
+{
+  "id": "pb-feel-good-flow-15",
+  "name": "15 min Feel Good Flow",
+  "description": "Easy. Three light flow blocks with breathers between them.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "resistance": [
+        22,
+        28
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Flow one",
+      "seconds": 180,
+      "resistance": [
+        32,
+        38
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Smooth and rhythmic"
+    },
+    {
+      "name": "Breather",
+      "seconds": 60,
+      "resistance": [
+        26,
+        30
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Drop it down and breathe"
+    },
+    {
+      "name": "Flow two",
+      "seconds": 180,
+      "resistance": [
+        34,
+        40
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "A touch more. Keep it fluid"
+    },
+    {
+      "name": "Breather",
+      "seconds": 60,
+      "resistance": [
+        26,
+        30
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy for a minute"
+    },
+    {
+      "name": "Flow three",
+      "seconds": 120,
+      "resistance": [
+        36,
+        42
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Last flow. Strong and smooth"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 120,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Well done"
+    }
+  ]
+}

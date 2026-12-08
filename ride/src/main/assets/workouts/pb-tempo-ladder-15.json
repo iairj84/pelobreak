@@ -1,0 +1,99 @@
+{
+  "id": "pb-tempo-ladder-15",
+  "name": "15 min Tempo Ladder",
+  "description": "Moderate. Four rungs, each a little heavier than the last.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "resistance": [
+        26,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Rung one",
+      "seconds": 120,
+      "resistance": [
+        38,
+        42
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Start steady"
+    },
+    {
+      "name": "Rung two",
+      "seconds": 120,
+      "resistance": [
+        42,
+        46
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Add a little"
+    },
+    {
+      "name": "Rung three",
+      "seconds": 120,
+      "resistance": [
+        46,
+        50
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Climbing the ladder. Stay smooth"
+    },
+    {
+      "name": "Rung four",
+      "seconds": 120,
+      "resistance": [
+        50,
+        54
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Top rung. Hold it"
+    },
+    {
+      "name": "Recover",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Knob down. Breathe"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 180,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Well done"
+    }
+  ]
+}

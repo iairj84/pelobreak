@@ -1,0 +1,203 @@
+{
+  "id": "pb-pyramid-30",
+  "name": "30 min Resistance Pyramid",
+  "description": "Moderate to hard. Efforts climb from one minute to four, then back down.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Push 1 min",
+      "seconds": 60,
+      "resistance": [
+        48,
+        52
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Quick pick-up"
+    },
+    {
+      "name": "Recover",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy"
+    },
+    {
+      "name": "Push 2 min",
+      "seconds": 120,
+      "resistance": [
+        50,
+        54
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Add a little more"
+    },
+    {
+      "name": "Recover",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy"
+    },
+    {
+      "name": "Push 3 min",
+      "seconds": 180,
+      "resistance": [
+        52,
+        56
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Stay strong. Breathe"
+    },
+    {
+      "name": "Recover",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Shake out the legs"
+    },
+    {
+      "name": "Push 4 min",
+      "seconds": 240,
+      "resistance": [
+        54,
+        58
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "The peak. Hold the number"
+    },
+    {
+      "name": "Recover",
+      "seconds": 90,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Long breather"
+    },
+    {
+      "name": "Push 3 min",
+      "seconds": 180,
+      "resistance": [
+        52,
+        56
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Heading back down. Stay strong"
+    },
+    {
+      "name": "Recover",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy"
+    },
+    {
+      "name": "Push 2 min",
+      "seconds": 120,
+      "resistance": [
+        50,
+        54
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Smooth and steady"
+    },
+    {
+      "name": "Recover",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy"
+    },
+    {
+      "name": "Push 1 min",
+      "seconds": 60,
+      "resistance": [
+        56,
+        60
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Last one. Go"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 150,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Ease right off"
+    }
+  ]
+}

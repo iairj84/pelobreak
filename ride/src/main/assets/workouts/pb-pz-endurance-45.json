@@ -1,0 +1,88 @@
+{
+  "id": "pb-pz-endurance-45",
+  "name": "45 min Zone 2 Endurance",
+  "description": "Zones 2 and 3. A long endurance ride. Hold the watt range with the knob and a steady cadence.",
+  "category": "power_zone",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "zone": 1,
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Find a cadence you can keep"
+    },
+    {
+      "name": "Zone 2",
+      "seconds": 600,
+      "zone": 2,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Endurance. You should be able to talk"
+    },
+    {
+      "name": "Zone 3",
+      "seconds": 300,
+      "zone": 3,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Tempo. Breathing deep, still steady"
+    },
+    {
+      "name": "Zone 2",
+      "seconds": 300,
+      "zone": 2,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Smooth and steady. Hold the range"
+    },
+    {
+      "name": "Zone 3",
+      "seconds": 300,
+      "zone": 3,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Controlled effort. Stay in the middle of the range"
+    },
+    {
+      "name": "Zone 2",
+      "seconds": 300,
+      "zone": 2,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Strong, comfortable pace. Do not drift up"
+    },
+    {
+      "name": "Zone 3",
+      "seconds": 300,
+      "zone": 3,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Work, but stay smooth. No surging"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 300,
+      "zone": 1,
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease the knob off. Well done"
+    }
+  ]
+}

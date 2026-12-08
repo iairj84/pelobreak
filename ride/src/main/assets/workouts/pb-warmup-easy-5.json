@@ -1,0 +1,47 @@
+{
+  "id": "pb-warmup-easy-5",
+  "name": "5 min Easy Warm Up",
+  "description": "Easy. A simple build from a light spin to a comfortable pace.",
+  "category": "warm_up",
+  "segments": [
+    {
+      "name": "Settle in",
+      "seconds": 120,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Light and loose. Find your rhythm"
+    },
+    {
+      "name": "Gradual build",
+      "seconds": 120,
+      "resistance": [
+        25,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Add a touch of resistance every so often"
+    },
+    {
+      "name": "Open the legs",
+      "seconds": 60,
+      "resistance": [
+        30,
+        35
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Smooth and ready to ride"
+    }
+  ]
+}

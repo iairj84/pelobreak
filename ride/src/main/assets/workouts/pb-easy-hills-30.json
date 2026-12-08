@@ -1,0 +1,125 @@
+{
+  "id": "pb-easy-hills-30",
+  "name": "30 min Easy Hills",
+  "description": "Easy to moderate. Three gentle climbs with plenty of recovery.",
+  "category": "climb",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        24,
+        30
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Hill one",
+      "seconds": 240,
+      "resistance": [
+        38,
+        44
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Add resistance. Stay seated"
+    },
+    {
+      "name": "Flat",
+      "seconds": 120,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Knob down. Recover"
+    },
+    {
+      "name": "Hill two",
+      "seconds": 240,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "A little heavier. Smooth"
+    },
+    {
+      "name": "Flat",
+      "seconds": 120,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Spin it out"
+    },
+    {
+      "name": "Hill three",
+      "seconds": 240,
+      "resistance": [
+        42,
+        48
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Last hill. Strong and steady"
+    },
+    {
+      "name": "Flat",
+      "seconds": 120,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Easy again"
+    },
+    {
+      "name": "Easy spin",
+      "seconds": 180,
+      "resistance": [
+        26,
+        30
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Light legs"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 240,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease right off"
+    }
+  ]
+}

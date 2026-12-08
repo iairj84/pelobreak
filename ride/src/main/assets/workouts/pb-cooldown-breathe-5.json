@@ -1,0 +1,34 @@
+{
+  "id": "pb-cooldown-breathe-5",
+  "name": "5 min Spin and Breathe Cool Down",
+  "description": "Easy. Slow the pace and focus on long breaths.",
+  "category": "cool_down",
+  "segments": [
+    {
+      "name": "Easy spin",
+      "seconds": 150,
+      "resistance": [
+        24,
+        28
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "In through the nose, out through the mouth"
+    },
+    {
+      "name": "Slow it down",
+      "seconds": 150,
+      "resistance": [
+        18,
+        22
+      ],
+      "cadence": [
+        65,
+        75
+      ],
+      "cue": "Slower still. Drop the shoulders"
+    }
+  ]
+}

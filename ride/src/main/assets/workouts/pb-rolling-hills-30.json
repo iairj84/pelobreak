@@ -1,0 +1,151 @@
+{
+  "id": "pb-rolling-hills-30",
+  "name": "30 min Rolling Hills",
+  "description": "Moderate. Four climbs, then a seated push to finish.",
+  "category": "climb",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        26,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Climb 1",
+      "seconds": 180,
+      "resistance": [
+        44,
+        50
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Add resistance. Sit up tall"
+    },
+    {
+      "name": "Flat 1",
+      "seconds": 90,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Climb 2",
+      "seconds": 180,
+      "resistance": [
+        44,
+        50
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Steady climb. Breathe"
+    },
+    {
+      "name": "Flat 2",
+      "seconds": 90,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Recover"
+    },
+    {
+      "name": "Climb 3",
+      "seconds": 180,
+      "resistance": [
+        44,
+        50
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Stay seated and smooth"
+    },
+    {
+      "name": "Flat 3",
+      "seconds": 90,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Easy legs"
+    },
+    {
+      "name": "Climb 4",
+      "seconds": 180,
+      "resistance": [
+        44,
+        50
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Last of the four. Strong"
+    },
+    {
+      "name": "Flat 4",
+      "seconds": 90,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Catch your breath"
+    },
+    {
+      "name": "Seated push",
+      "seconds": 180,
+      "resistance": [
+        50,
+        56
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Strong finish. Hold the number"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 240,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease right off"
+    }
+  ]
+}

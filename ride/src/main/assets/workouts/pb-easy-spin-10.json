@@ -1,0 +1,73 @@
+{
+  "id": "pb-easy-spin-10",
+  "name": "10 min Easy Spin",
+  "description": "Easy. A gentle ten minutes to move the legs. Chat pace, no pressure.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 120,
+      "resistance": [
+        22,
+        28
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy start. Let the legs wake up"
+    },
+    {
+      "name": "Easy spin",
+      "seconds": 240,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Comfortable and smooth. You should be able to chat"
+    },
+    {
+      "name": "Light roller",
+      "seconds": 120,
+      "resistance": [
+        32,
+        38
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "A touch more resistance. Stay relaxed"
+    },
+    {
+      "name": "Easy spin",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Back to easy. Shake out the shoulders"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 60,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Nice work"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "pb-pz-short-steps-15",
+  "name": "15 min Power Zone Short Steps",
+  "description": "Zones 2 to 5. Step up through the zones, then recover. Hold the watt range with the knob.",
+  "category": "power_zone",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "zone": 1,
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Find a cadence you can keep"
+    },
+    {
+      "name": "Zone 2",
+      "seconds": 120,
+      "zone": 2,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Endurance. You should be able to talk"
+    },
+    {
+      "name": "Zone 3",
+      "seconds": 120,
+      "zone": 3,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Tempo. Breathing deep, still steady"
+    },
+    {
+      "name": "Zone 4",
+      "seconds": 120,
+      "zone": 4,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Threshold. Hold the top of the range"
+    },
+    {
+      "name": "Zone 5",
+      "seconds": 60,
+      "zone": 5,
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "VO2 max. Short and hard, stay in the range"
+    },
+    {
+      "name": "Zone 2",
+      "seconds": 120,
+      "zone": 2,
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Smooth and steady. Hold the range"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 180,
+      "zone": 1,
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease the knob off. Well done"
+    }
+  ]
+}

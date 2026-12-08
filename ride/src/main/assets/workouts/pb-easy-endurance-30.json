@@ -1,0 +1,86 @@
+{
+  "id": "pb-easy-endurance-30",
+  "name": "30 min Easy Endurance",
+  "description": "Easy. A relaxed half hour at a comfortable pace.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        22,
+        28
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy start. Loosen up"
+    },
+    {
+      "name": "Easy one",
+      "seconds": 300,
+      "resistance": [
+        30,
+        36
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Comfortable and smooth"
+    },
+    {
+      "name": "Gentle rolling",
+      "seconds": 300,
+      "resistance": [
+        34,
+        40
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "A touch more. Stay relaxed"
+    },
+    {
+      "name": "Easy two",
+      "seconds": 300,
+      "resistance": [
+        32,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Back to easy. Enjoy it"
+    },
+    {
+      "name": "Easy build",
+      "seconds": 300,
+      "resistance": [
+        36,
+        42
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Bring it up slowly"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 300,
+      "resistance": [
+        20,
+        26
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Nice work"
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "pb-interval-ladder-45",
+  "name": "45 min Interval Ladder",
+  "description": "Hard. Three blocks of intervals that get longer each time.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Block A hard 1",
+      "seconds": 60,
+      "resistance": [
+        54,
+        60
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Go. Smooth and strong"
+    },
+    {
+      "name": "Block A rest 1",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Block A hard 2",
+      "seconds": 60,
+      "resistance": [
+        54,
+        60
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Dig in. Stay in the saddle"
+    },
+    {
+      "name": "Block A rest 2",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Slow your breathing"
+    },
+    {
+      "name": "Block A hard 3",
+      "seconds": 60,
+      "resistance": [
+        54,
+        60
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Hold the number. Breathe"
+    },
+    {
+      "name": "Block A rest 3",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Recover. Keep the legs moving"
+    },
+    {
+      "name": "Block A hard 4",
+      "seconds": 60,
+      "resistance": [
+        54,
+        60
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Push through, almost there"
+    },
+    {
+      "name": "Block A rest 4",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Shake out the shoulders"
+    },
+    {
+      "name": "Reset",
+      "seconds": 120,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Full recovery"
+    },
+    {
+      "name": "Block B hard 1",
+      "seconds": 90,
+      "resistance": [
+        54,
+        60
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Go. Smooth and strong"
+    },
+    {
+      "name": "Block B rest 1",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Block B hard 2",
+      "seconds": 90,
+      "resistance": [
+        54,
+        60
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Dig in. Stay in the saddle"
+    },
+    {
+      "name": "Block B rest 2",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Slow your breathing"
+    },
+    {
+      "name": "Block B hard 3",
+      "seconds": 90,
+      "resistance": [
+        54,
+        60
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Hold the number. Breathe"
+    },
+    {
+      "name": "Block B rest 3",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Recover. Keep the legs moving"
+    },
+    {
+      "name": "Block B hard 4",
+      "seconds": 90,
+      "resistance": [
+        54,
+        60
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Push through, almost there"
+    },
+    {
+      "name": "Block B rest 4",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Shake out the shoulders"
+    },
+    {
+      "name": "Reset",
+      "seconds": 120,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Slow breathing"
+    },
+    {
+      "name": "Block C hard 1",
+      "seconds": 120,
+      "resistance": [
+        56,
+        62
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Go. Smooth and strong"
+    },
+    {
+      "name": "Block C rest 1",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Block C hard 2",
+      "seconds": 120,
+      "resistance": [
+        56,
+        62
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Dig in. Stay in the saddle"
+    },
+    {
+      "name": "Block C rest 2",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Slow your breathing"
+    },
+    {
+      "name": "Block C hard 3",
+      "seconds": 120,
+      "resistance": [
+        56,
+        62
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Hold the number. Breathe"
+    },
+    {
+      "name": "Block C rest 3",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Recover. Keep the legs moving"
+    },
+    {
+      "name": "Reset",
+      "seconds": 120,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "One more effort"
+    },
+    {
+      "name": "Empty the tank",
+      "seconds": 120,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Everything you have left"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 300,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Ease right off. Fantastic work"
+    }
+  ]
+}

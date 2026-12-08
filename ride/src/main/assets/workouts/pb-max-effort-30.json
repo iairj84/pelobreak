@@ -1,0 +1,190 @@
+{
+  "id": "pb-max-effort-30",
+  "name": "30 min Max Effort Challenge",
+  "description": "Hard. Five maximal efforts and a long hold to finish.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Build",
+      "seconds": 180,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Bring the effort up"
+    },
+    {
+      "name": "Max 1",
+      "seconds": 90,
+      "resistance": [
+        60,
+        66
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Everything you have. Hold the number"
+    },
+    {
+      "name": "Recover 1",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Easy. Breathe"
+    },
+    {
+      "name": "Max 2",
+      "seconds": 90,
+      "resistance": [
+        60,
+        66
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Dig deep. Stay strong"
+    },
+    {
+      "name": "Recover 2",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Recover fully"
+    },
+    {
+      "name": "Max 3",
+      "seconds": 90,
+      "resistance": [
+        60,
+        66
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Halfway. Stay with it"
+    },
+    {
+      "name": "Recover 3",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Slow breathing"
+    },
+    {
+      "name": "Max 4",
+      "seconds": 90,
+      "resistance": [
+        60,
+        66
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Two to go"
+    },
+    {
+      "name": "Recover 4",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Shake out the legs"
+    },
+    {
+      "name": "Max 5",
+      "seconds": 90,
+      "resistance": [
+        60,
+        66
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Last one. Empty the tank"
+    },
+    {
+      "name": "Recover 5",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Nearly done"
+    },
+    {
+      "name": "Hold",
+      "seconds": 240,
+      "resistance": [
+        52,
+        58
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Steady and strong. Finish well"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 180,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Ease right off. Great work"
+    }
+  ]
+}

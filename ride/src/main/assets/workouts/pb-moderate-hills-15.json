@@ -1,0 +1,99 @@
+{
+  "id": "pb-moderate-hills-15",
+  "name": "15 min Moderate Hills",
+  "description": "Moderate to hard. Three hills that get heavier each time.",
+  "category": "climb",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "resistance": [
+        26,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Hill one",
+      "seconds": 150,
+      "resistance": [
+        46,
+        52
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Heavy and steady. Sit up"
+    },
+    {
+      "name": "Flat",
+      "seconds": 60,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Hill two",
+      "seconds": 150,
+      "resistance": [
+        50,
+        56
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Heavier. Stay in control"
+    },
+    {
+      "name": "Flat",
+      "seconds": 60,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Recover"
+    },
+    {
+      "name": "Hill three",
+      "seconds": 120,
+      "resistance": [
+        54,
+        60
+      ],
+      "cadence": [
+        65,
+        75
+      ],
+      "cue": "Biggest hill. Dig in"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 180,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease right off"
+    }
+  ]
+}

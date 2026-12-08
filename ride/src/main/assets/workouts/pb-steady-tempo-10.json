@@ -1,0 +1,73 @@
+{
+  "id": "pb-steady-tempo-10",
+  "name": "10 min Steady Tempo",
+  "description": "Moderate. Two steady tempo blocks to build a strong aerobic base.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 120,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin. Find your rhythm"
+    },
+    {
+      "name": "Tempo build",
+      "seconds": 180,
+      "resistance": [
+        40,
+        45
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Steady effort. Breathing a little deeper"
+    },
+    {
+      "name": "Recover",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy for a minute"
+    },
+    {
+      "name": "Tempo hold",
+      "seconds": 180,
+      "resistance": [
+        44,
+        49
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Hold it smooth. Not sharp"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 60,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Well done"
+    }
+  ]
+}

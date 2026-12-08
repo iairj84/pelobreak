@@ -1,0 +1,112 @@
+{
+  "id": "pb-cadence-drills-15",
+  "name": "15 min Cadence Drills",
+  "description": "Moderate. Fast spin-ups between steady blocks to build leg speed.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Spin up one",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        100,
+        110
+      ],
+      "cue": "Fast legs, quiet upper body"
+    },
+    {
+      "name": "Settle one",
+      "seconds": 120,
+      "resistance": [
+        36,
+        40
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Back to steady. Strong legs"
+    },
+    {
+      "name": "Spin up two",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        100,
+        110
+      ],
+      "cue": "Fast again. Stay smooth"
+    },
+    {
+      "name": "Settle two",
+      "seconds": 120,
+      "resistance": [
+        36,
+        40
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Steady. Breathe"
+    },
+    {
+      "name": "Spin up three",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        100,
+        110
+      ],
+      "cue": "Last spin-up. Quick and light"
+    },
+    {
+      "name": "Settle three",
+      "seconds": 120,
+      "resistance": [
+        38,
+        42
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Hold it steady"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 180,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Nice work"
+    }
+  ]
+}

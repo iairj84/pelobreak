@@ -1,0 +1,268 @@
+{
+  "id": "pb-endurance-challenge-45",
+  "name": "45 min Endurance Challenge",
+  "description": "Hard. Two big climbs, a set of intervals and a final climb.",
+  "category": "climb",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        26,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Build",
+      "seconds": 300,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Bring the effort up"
+    },
+    {
+      "name": "Climb one",
+      "seconds": 360,
+      "resistance": [
+        52,
+        58
+      ],
+      "cadence": [
+        65,
+        75
+      ],
+      "cue": "Heavy and steady. Sit up"
+    },
+    {
+      "name": "Flat",
+      "seconds": 120,
+      "resistance": [
+        32,
+        36
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Recover"
+    },
+    {
+      "name": "Climb two",
+      "seconds": 360,
+      "resistance": [
+        56,
+        62
+      ],
+      "cadence": [
+        65,
+        75
+      ],
+      "cue": "Heavier. Stay controlled"
+    },
+    {
+      "name": "Flat",
+      "seconds": 120,
+      "resistance": [
+        32,
+        36
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Spin it out"
+    },
+    {
+      "name": "Hard 1",
+      "seconds": 60,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Go. Smooth and strong"
+    },
+    {
+      "name": "Rest 1",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Hard 2",
+      "seconds": 60,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Dig in. Stay in the saddle"
+    },
+    {
+      "name": "Rest 2",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Slow your breathing"
+    },
+    {
+      "name": "Hard 3",
+      "seconds": 60,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Hold the number. Breathe"
+    },
+    {
+      "name": "Rest 3",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Recover. Keep the legs moving"
+    },
+    {
+      "name": "Hard 4",
+      "seconds": 60,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Push through, almost there"
+    },
+    {
+      "name": "Rest 4",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Shake out the shoulders"
+    },
+    {
+      "name": "Hard 5",
+      "seconds": 60,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Go. Smooth and strong"
+    },
+    {
+      "name": "Rest 5",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Hard 6",
+      "seconds": 60,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Dig in. Stay in the saddle"
+    },
+    {
+      "name": "Rest 6",
+      "seconds": 60,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Slow your breathing"
+    },
+    {
+      "name": "Final climb",
+      "seconds": 240,
+      "resistance": [
+        60,
+        66
+      ],
+      "cadence": [
+        60,
+        70
+      ],
+      "cue": "Last big effort. Hold the number"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 180,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Ease right off. Great work"
+    }
+  ]
+}

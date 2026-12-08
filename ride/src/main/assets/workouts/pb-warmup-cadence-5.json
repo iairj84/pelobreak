@@ -1,0 +1,73 @@
+{
+  "id": "pb-warmup-cadence-5",
+  "name": "5 min Cadence Warm Up",
+  "description": "Easy. Short quick-feet pickups to get the legs turning over.",
+  "category": "warm_up",
+  "segments": [
+    {
+      "name": "Easy spin",
+      "seconds": 120,
+      "resistance": [
+        24,
+        28
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Relaxed start. Sit tall"
+    },
+    {
+      "name": "Quick feet",
+      "seconds": 30,
+      "resistance": [
+        26,
+        30
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Spin fast but stay smooth. No bouncing"
+    },
+    {
+      "name": "Settle",
+      "seconds": 60,
+      "resistance": [
+        26,
+        30
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Back to an easy rhythm"
+    },
+    {
+      "name": "Quick feet",
+      "seconds": 30,
+      "resistance": [
+        26,
+        30
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Fast feet again. Light hands"
+    },
+    {
+      "name": "Settle",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Smooth and ready"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Wallner's MIT-licensed app (see `ride/NOTICE`).
 - source: https://gitlab.com/jackwallner/pelojack
 - commit: `f109ae2d589761cbbee848759153fbe7d8b30bb0`
 - forked: 2026-12-08
-- workouts: 21 (1 ours)
+- workouts: 76 (56 ours)
 
 ## What is still his
 

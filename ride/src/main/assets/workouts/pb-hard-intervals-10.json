@@ -1,0 +1,138 @@
+{
+  "id": "pb-hard-intervals-10",
+  "name": "10 min Hard Intervals",
+  "description": "Hard. Four short, fast intervals with equal rest.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 120,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin, get ready to work"
+    },
+    {
+      "name": "Hard 1",
+      "seconds": 45,
+      "resistance": [
+        56,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Go. Smooth and strong"
+    },
+    {
+      "name": "Rest 1",
+      "seconds": 45,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Hard 2",
+      "seconds": 45,
+      "resistance": [
+        56,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Dig in. Stay in the saddle"
+    },
+    {
+      "name": "Rest 2",
+      "seconds": 45,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Slow your breathing"
+    },
+    {
+      "name": "Hard 3",
+      "seconds": 45,
+      "resistance": [
+        56,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Hold the number. Breathe"
+    },
+    {
+      "name": "Rest 3",
+      "seconds": 45,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Recover. Keep the legs moving"
+    },
+    {
+      "name": "Hard 4",
+      "seconds": 45,
+      "resistance": [
+        56,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Push through, almost there"
+    },
+    {
+      "name": "Rest 4",
+      "seconds": 45,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Shake out the shoulders"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 120,
+      "resistance": [
+        20,
+        26
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Ease right off. Great work"
+    }
+  ]
+}

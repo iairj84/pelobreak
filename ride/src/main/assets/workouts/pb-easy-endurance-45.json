@@ -1,0 +1,112 @@
+{
+  "id": "pb-easy-endurance-45",
+  "name": "45 min Easy Endurance",
+  "description": "Easy. A long, relaxed ride with gentle rollers.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        22,
+        28
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy start"
+    },
+    {
+      "name": "Steady one",
+      "seconds": 420,
+      "resistance": [
+        30,
+        36
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Comfortable and smooth"
+    },
+    {
+      "name": "Gentle roller",
+      "seconds": 300,
+      "resistance": [
+        34,
+        40
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "A little more resistance"
+    },
+    {
+      "name": "Steady two",
+      "seconds": 420,
+      "resistance": [
+        32,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Back to easy"
+    },
+    {
+      "name": "Gentle roller",
+      "seconds": 300,
+      "resistance": [
+        36,
+        42
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Stay relaxed"
+    },
+    {
+      "name": "Steady three",
+      "seconds": 360,
+      "resistance": [
+        32,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Smooth and easy"
+    },
+    {
+      "name": "Easy spin",
+      "seconds": 300,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Light legs"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 300,
+      "resistance": [
+        20,
+        26
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease right off. Nice work"
+    }
+  ]
+}

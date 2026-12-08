@@ -1,0 +1,151 @@
+{
+  "id": "pb-max-sprints-15",
+  "name": "15 min Max Effort Sprints",
+  "description": "Hard. Four short, all-out sprints with long recoveries.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Build",
+      "seconds": 120,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Bring the effort up"
+    },
+    {
+      "name": "Sprint 1",
+      "seconds": 30,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        100,
+        110
+      ],
+      "cue": "All out. Fast legs"
+    },
+    {
+      "name": "Recover 1",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Let the heart rate drop"
+    },
+    {
+      "name": "Sprint 2",
+      "seconds": 30,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        100,
+        110
+      ],
+      "cue": "Faster. Do not hold back"
+    },
+    {
+      "name": "Recover 2",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Breathe. Another one coming"
+    },
+    {
+      "name": "Sprint 3",
+      "seconds": 30,
+      "resistance": [
+        58,
+        64
+      ],
+      "cadence": [
+        100,
+        110
+      ],
+      "cue": "Big push. Nearly there"
+    },
+    {
+      "name": "Recover 3",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Let the heart rate drop"
+    },
+    {
+      "name": "Final sprint",
+      "seconds": 45,
+      "resistance": [
+        62,
+        68
+      ],
+      "cadence": [
+        100,
+        110
+      ],
+      "cue": "Everything you have"
+    },
+    {
+      "name": "Last recover",
+      "seconds": 45,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Easy. Breathe"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 150,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Ease right off. Great work"
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "id": "pb-tabata-15",
+  "name": "15 min Tabata-Style Intervals",
+  "description": "Hard. Two sets of eight 20-second sprints with 10 seconds of rest.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin, get ready"
+    },
+    {
+      "name": "Set one work 1",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "All out. Fast and strong"
+    },
+    {
+      "name": "Set one rest 1",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Breathe"
+    },
+    {
+      "name": "Set one work 2",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Go go go"
+    },
+    {
+      "name": "Set one rest 2",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Quick reset"
+    },
+    {
+      "name": "Set one work 3",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Keep the speed up"
+    },
+    {
+      "name": "Set one rest 3",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Breathe"
+    },
+    {
+      "name": "Set one work 4",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Halfway there"
+    },
+    {
+      "name": "Set one rest 4",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Quick reset"
+    },
+    {
+      "name": "Set one work 5",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "All out. Fast and strong"
+    },
+    {
+      "name": "Set one rest 5",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Breathe"
+    },
+    {
+      "name": "Set one work 6",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Go go go"
+    },
+    {
+      "name": "Set one rest 6",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Quick reset"
+    },
+    {
+      "name": "Set one work 7",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Keep the speed up"
+    },
+    {
+      "name": "Set one rest 7",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Breathe"
+    },
+    {
+      "name": "Set one work 8",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Halfway there"
+    },
+    {
+      "name": "Set one rest 8",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Quick reset"
+    },
+    {
+      "name": "Reset",
+      "seconds": 120,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Full recovery. Slow your breathing"
+    },
+    {
+      "name": "Set two work 1",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Last set. Empty the tank"
+    },
+    {
+      "name": "Set two rest 1",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Breathe"
+    },
+    {
+      "name": "Set two work 2",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Strong and fast"
+    },
+    {
+      "name": "Set two rest 2",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Quick reset"
+    },
+    {
+      "name": "Set two work 3",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Stay with it"
+    },
+    {
+      "name": "Set two rest 3",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Breathe"
+    },
+    {
+      "name": "Set two work 4",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Almost there"
+    },
+    {
+      "name": "Set two rest 4",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Quick reset"
+    },
+    {
+      "name": "Set two work 5",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Last set. Empty the tank"
+    },
+    {
+      "name": "Set two rest 5",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Breathe"
+    },
+    {
+      "name": "Set two work 6",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Strong and fast"
+    },
+    {
+      "name": "Set two rest 6",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Quick reset"
+    },
+    {
+      "name": "Set two work 7",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Stay with it"
+    },
+    {
+      "name": "Set two rest 7",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Breathe"
+    },
+    {
+      "name": "Set two work 8",
+      "seconds": 20,
+      "resistance": [
+        55,
+        62
+      ],
+      "cadence": [
+        95,
+        105
+      ],
+      "cue": "Almost there"
+    },
+    {
+      "name": "Set two rest 8",
+      "seconds": 10,
+      "resistance": [
+        30,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Quick reset"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 120,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Ease right off. Great effort"
+    }
+  ]
+}

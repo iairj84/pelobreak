@@ -1,0 +1,60 @@
+{
+  "id": "pb-cooldown-gradual-5",
+  "name": "5 min Gradual Cool Down",
+  "description": "Easy. Step the resistance down every 90 seconds.",
+  "category": "cool_down",
+  "segments": [
+    {
+      "name": "Step down one",
+      "seconds": 90,
+      "resistance": [
+        32,
+        36
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "First step down. Stay smooth"
+    },
+    {
+      "name": "Step down two",
+      "seconds": 90,
+      "resistance": [
+        26,
+        30
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Lower again. Breathe deep"
+    },
+    {
+      "name": "Step down three",
+      "seconds": 90,
+      "resistance": [
+        22,
+        26
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Almost done. Loosen the grip"
+    },
+    {
+      "name": "Last breaths",
+      "seconds": 30,
+      "resistance": [
+        18,
+        22
+      ],
+      "cadence": [
+        65,
+        75
+      ],
+      "cue": "Slow and easy. Great ride"
+    }
+  ]
+}

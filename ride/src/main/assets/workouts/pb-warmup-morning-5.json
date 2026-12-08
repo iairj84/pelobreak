@@ -1,0 +1,47 @@
+{
+  "id": "pb-warmup-morning-5",
+  "name": "5 min Morning Wake-Up",
+  "description": "Easy. A very gentle start for stiff legs.",
+  "category": "warm_up",
+  "segments": [
+    {
+      "name": "Slow start",
+      "seconds": 150,
+      "resistance": [
+        18,
+        22
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Barely any resistance. Wake up slowly"
+    },
+    {
+      "name": "Gentle build",
+      "seconds": 90,
+      "resistance": [
+        22,
+        28
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "A little more now. Loosen the shoulders"
+    },
+    {
+      "name": "Ready to roll",
+      "seconds": 60,
+      "resistance": [
+        28,
+        34
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Comfortable and smooth"
+    }
+  ]
+}

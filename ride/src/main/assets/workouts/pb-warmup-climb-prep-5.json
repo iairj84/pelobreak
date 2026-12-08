@@ -1,0 +1,60 @@
+{
+  "id": "pb-warmup-climb-prep-5",
+  "name": "5 min Climb Prep Warm Up",
+  "description": "Easy. A little resistance to wake up the climbing legs before a hilly ride.",
+  "category": "warm_up",
+  "segments": [
+    {
+      "name": "Easy spin",
+      "seconds": 120,
+      "resistance": [
+        22,
+        28
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Spin easy and loosen up"
+    },
+    {
+      "name": "Small hill",
+      "seconds": 90,
+      "resistance": [
+        34,
+        40
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Add resistance. Stay seated and relaxed"
+    },
+    {
+      "name": "Flat",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Knob down. Let the legs clear"
+    },
+    {
+      "name": "Ready",
+      "seconds": 30,
+      "resistance": [
+        36,
+        42
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "One more small climb. Ready to go"
+    }
+  ]
+}

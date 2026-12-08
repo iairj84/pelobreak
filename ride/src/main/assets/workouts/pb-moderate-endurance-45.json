@@ -1,0 +1,125 @@
+{
+  "id": "pb-moderate-endurance-45",
+  "name": "45 min Moderate Endurance",
+  "description": "Moderate. Three long blocks with short recoveries and a finishing push.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        26,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Endurance one",
+      "seconds": 480,
+      "resistance": [
+        38,
+        44
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Settle in"
+    },
+    {
+      "name": "Recover",
+      "seconds": 120,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Breathe"
+    },
+    {
+      "name": "Endurance two",
+      "seconds": 480,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Steady and strong"
+    },
+    {
+      "name": "Recover",
+      "seconds": 120,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Spin it out"
+    },
+    {
+      "name": "Endurance three",
+      "seconds": 480,
+      "resistance": [
+        42,
+        48
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Hold it smooth"
+    },
+    {
+      "name": "Recover",
+      "seconds": 120,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy for two minutes"
+    },
+    {
+      "name": "Steady push",
+      "seconds": 300,
+      "resistance": [
+        44,
+        50
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Strong finish"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 300,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease right off"
+    }
+  ]
+}

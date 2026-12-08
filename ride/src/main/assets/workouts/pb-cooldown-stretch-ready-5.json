@@ -1,0 +1,47 @@
+{
+  "id": "pb-cooldown-stretch-ready-5",
+  "name": "5 min Stretch-Ready Cool Down",
+  "description": "Easy. Coast down so you are ready to get off and stretch.",
+  "category": "cool_down",
+  "segments": [
+    {
+      "name": "Come down",
+      "seconds": 100,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Ease the effort. Look up and relax"
+    },
+    {
+      "name": "Float",
+      "seconds": 100,
+      "resistance": [
+        22,
+        26
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Light pedalling. Roll the neck"
+    },
+    {
+      "name": "Coast",
+      "seconds": 100,
+      "resistance": [
+        16,
+        20
+      ],
+      "cadence": [
+        65,
+        75
+      ],
+      "cue": "Nearly stopped. Time to stretch"
+    }
+  ]
+}

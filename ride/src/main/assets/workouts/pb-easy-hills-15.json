@@ -1,0 +1,112 @@
+{
+  "id": "pb-easy-hills-15",
+  "name": "15 min Easy Rolling Hills",
+  "description": "Easy. Three gentle hills with short flats.",
+  "category": "climb",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "resistance": [
+        24,
+        30
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin to start"
+    },
+    {
+      "name": "Hill one",
+      "seconds": 120,
+      "resistance": [
+        38,
+        44
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Add resistance. Stay seated"
+    },
+    {
+      "name": "Flat",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Hill two",
+      "seconds": 120,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "A little more resistance"
+    },
+    {
+      "name": "Flat",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Easy again"
+    },
+    {
+      "name": "Hill three",
+      "seconds": 120,
+      "resistance": [
+        42,
+        48
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Last hill. Smooth over the top"
+    },
+    {
+      "name": "Flat",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Recover"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 180,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease right off"
+    }
+  ]
+}

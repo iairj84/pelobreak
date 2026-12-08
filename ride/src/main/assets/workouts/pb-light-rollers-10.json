@@ -1,0 +1,99 @@
+{
+  "id": "pb-light-rollers-10",
+  "name": "10 min Light Rollers",
+  "description": "Easy to moderate. Three gentle rollers with short flats in between.",
+  "category": "climb",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 120,
+      "resistance": [
+        24,
+        30
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin to start"
+    },
+    {
+      "name": "Roller one",
+      "seconds": 120,
+      "resistance": [
+        36,
+        42
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Add resistance. Stay seated"
+    },
+    {
+      "name": "Flat",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Roller two",
+      "seconds": 120,
+      "resistance": [
+        38,
+        44
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "A little more this time"
+    },
+    {
+      "name": "Flat",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Easy. Recover"
+    },
+    {
+      "name": "Roller three",
+      "seconds": 60,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Last roller. Smooth and steady"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 60,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease right off"
+    }
+  ]
+}

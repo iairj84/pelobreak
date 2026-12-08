@@ -1,0 +1,73 @@
+{
+  "id": "pb-steady-endurance-15",
+  "name": "15 min Steady Endurance",
+  "description": "Moderate. Two longer steady blocks with a short recovery.",
+  "category": "endurance",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 180,
+      "resistance": [
+        26,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy start"
+    },
+    {
+      "name": "Endurance one",
+      "seconds": 240,
+      "resistance": [
+        38,
+        44
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Steady and strong. Settle in"
+    },
+    {
+      "name": "Recover",
+      "seconds": 60,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy for a minute"
+    },
+    {
+      "name": "Endurance two",
+      "seconds": 240,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Hold it smooth"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 180,
+      "resistance": [
+        20,
+        26
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Great work"
+    }
+  ]
+}

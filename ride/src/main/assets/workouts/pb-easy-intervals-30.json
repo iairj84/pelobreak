@@ -1,0 +1,203 @@
+{
+  "id": "pb-easy-intervals-30",
+  "name": "30 min Easy Intervals",
+  "description": "Easy to moderate. Six gentle pushes with matching easy spins.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        24,
+        30
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Push 1",
+      "seconds": 90,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Pick it up. Smooth and quick"
+    },
+    {
+      "name": "Ease 1",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Catch your breath"
+    },
+    {
+      "name": "Push 2",
+      "seconds": 90,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Light effort, fast legs"
+    },
+    {
+      "name": "Ease 2",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Back off and spin"
+    },
+    {
+      "name": "Push 3",
+      "seconds": 90,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Steady push. Stay relaxed"
+    },
+    {
+      "name": "Ease 3",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Recover. Loosen the grip"
+    },
+    {
+      "name": "Push 4",
+      "seconds": 90,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Pick it up. Smooth and quick"
+    },
+    {
+      "name": "Ease 4",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy. Catch your breath"
+    },
+    {
+      "name": "Push 5",
+      "seconds": 90,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Light effort, fast legs"
+    },
+    {
+      "name": "Ease 5",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Back off and spin"
+    },
+    {
+      "name": "Push 6",
+      "seconds": 90,
+      "resistance": [
+        40,
+        46
+      ],
+      "cadence": [
+        90,
+        100
+      ],
+      "cue": "Steady push. Stay relaxed"
+    },
+    {
+      "name": "Ease 6",
+      "seconds": 90,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Recover. Loosen the grip"
+    },
+    {
+      "name": "Steady",
+      "seconds": 180,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Comfortable pace"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 240,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease off. Well done"
+    }
+  ]
+}

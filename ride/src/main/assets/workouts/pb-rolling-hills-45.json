@@ -1,0 +1,190 @@
+{
+  "id": "pb-rolling-hills-45",
+  "name": "45 min Rolling Hills",
+  "description": "Moderate to hard. Five climbs with flats, then a seated push.",
+  "category": "climb",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [
+        26,
+        32
+      ],
+      "cadence": [
+        80,
+        90
+      ],
+      "cue": "Easy spin"
+    },
+    {
+      "name": "Climb 1",
+      "seconds": 240,
+      "resistance": [
+        46,
+        52
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Add resistance and sit up"
+    },
+    {
+      "name": "Flat 1",
+      "seconds": 120,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Knob down. Spin it out"
+    },
+    {
+      "name": "Climb 2",
+      "seconds": 240,
+      "resistance": [
+        46,
+        52
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Steady climb. Breathe"
+    },
+    {
+      "name": "Flat 2",
+      "seconds": 120,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Recover"
+    },
+    {
+      "name": "Climb 3",
+      "seconds": 240,
+      "resistance": [
+        46,
+        52
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Stay seated and strong"
+    },
+    {
+      "name": "Flat 3",
+      "seconds": 120,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Easy legs"
+    },
+    {
+      "name": "Climb 4",
+      "seconds": 240,
+      "resistance": [
+        46,
+        52
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Almost there. Hold it"
+    },
+    {
+      "name": "Flat 4",
+      "seconds": 120,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Breathe deep"
+    },
+    {
+      "name": "Climb 5",
+      "seconds": 240,
+      "resistance": [
+        46,
+        52
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Last climb. Dig in"
+    },
+    {
+      "name": "Flat 5",
+      "seconds": 120,
+      "resistance": [
+        34,
+        38
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Catch your breath"
+    },
+    {
+      "name": "Seated push",
+      "seconds": 240,
+      "resistance": [
+        50,
+        56
+      ],
+      "cadence": [
+        70,
+        80
+      ],
+      "cue": "Strong finish"
+    },
+    {
+      "name": "Easy spin",
+      "seconds": 120,
+      "resistance": [
+        28,
+        32
+      ],
+      "cadence": [
+        85,
+        95
+      ],
+      "cue": "Recover"
+    },
+    {
+      "name": "Cool down",
+      "seconds": 240,
+      "resistance": [
+        20,
+        25
+      ],
+      "cadence": [
+        75,
+        85
+      ],
+      "cue": "Ease right off. Well done"
+    }
+  ]
+}
