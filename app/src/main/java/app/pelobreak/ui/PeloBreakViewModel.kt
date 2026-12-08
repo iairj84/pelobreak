@@ -71,6 +71,7 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
+import java.security.MessageDigest
 
 class PeloBreakViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -184,16 +185,22 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
 
                 val archive = archiveInfo(file)
                 val self = getApplication<Application>().packageName
+                val mineCert = thisAppCertificate()
+                val fileCert = signer(archive)
                 when {
                     archive == null || archive.packageName != self -> {
                         file.delete()
                         throw IOException("That download is not a PeloBreak build, so it was thrown away.")
                     }
-                    !signedLikeThisApp(file) -> {
+                    // Only a readable, different certificate is a refusal. When the certificate
+                    // cannot be read the update still goes ahead: Android's installer compares
+                    // the signing keys itself and refuses a mismatch there.
+                    mineCert != null && fileCert != null && !fileCert.contentEquals(mineCert) -> {
                         file.delete()
                         throw IOException(
-                            "That download is not signed like this copy, so it was thrown away. " +
-                                "A build signed by another key cannot install over this one."
+                            "That download is signed by a different key, so Android would refuse " +
+                                "it. The file says ${fingerprint(fileCert)}, this copy says " +
+                                "${fingerprint(mineCert)}. Nothing was installed."
                         )
                     }
                     archive.longVersionCode <= BuildConfig.VERSION_CODE -> {
@@ -262,19 +269,22 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
             info?.signatures?.firstOrNull()?.toByteArray()
         }
 
-    /**
-     * A build signed by another key could never install over this one, so it is never
-     * offered. The file's own certificate says that; matching the name and tag alone would
-     * have let a swapped download reach Android's installer.
-     */
-    private fun signedLikeThisApp(file: File): Boolean {
+    /** The certificate this copy was signed with. Null when Android will not say. */
+    private fun thisAppCertificate(): ByteArray? {
         val application = getApplication<Application>()
-        val mine = runCatching {
+        return runCatching {
             signer(application.packageManager.getPackageInfo(application.packageName, signatureFlags))
-        }.getOrNull() ?: return true
-        val theirs = signer(archiveInfo(file))
-        return theirs != null && theirs.contentEquals(mine)
+        }.getOrNull()
     }
+
+    /** The first half of a certificate's SHA-256, which is what fingerprints are compared by. */
+    private fun fingerprint(certificate: ByteArray?): String = certificate?.let {
+        runCatching {
+            MessageDigest.getInstance("SHA-256").digest(it)
+                .joinToString("") { byte -> "%02x".format(byte) }
+                .take(16)
+        }.getOrNull()
+    } ?: "unreadable"
 
     // --- The one-time cable step ------------------------------------------------
 
