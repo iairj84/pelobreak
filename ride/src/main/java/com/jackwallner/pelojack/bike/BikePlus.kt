@@ -71,6 +71,7 @@ class BikePlus(
     override val telemetry = MutableStateFlow(Telemetry())
     override val link = MutableStateFlow(BikeLink.Connecting)
     override val lastError = MutableStateFlow<String?>(null)
+    override val hasResistanceMotor = true
 
     /** The last reading as the service returned it, for the Bike screen. */
     val raw = MutableStateFlow<String?>(null)

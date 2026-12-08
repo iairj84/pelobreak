@@ -22,6 +22,12 @@ interface Bike {
 
     fun start()
 
+    /**
+     * Whether the bike can move its own resistance. The original Bike cannot: its knob is the
+     * only control, so screens that offer resistance buttons ask this first.
+     */
+    val hasResistanceMotor: Boolean
+
     /** Asks the resistance motor to move to [target]. Out-of-range values are clamped. */
     fun setResistance(target: Int)
 }

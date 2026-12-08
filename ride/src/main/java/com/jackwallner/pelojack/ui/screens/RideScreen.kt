@@ -69,6 +69,8 @@ class RideActions(
     val setAutoFollow: (Boolean) -> Unit,
     val setErg: (Boolean) -> Unit,
     val music: MusicActions,
+    /** False on the original Bike, where the knob is the only resistance control. */
+    val resistanceMotor: Boolean,
 )
 
 class MusicActions(
@@ -256,18 +258,21 @@ private fun MetricColumnOrRow(
         )
     }
     place(Piece.RESISTANCE in actions.hidden) { modifier ->
+        val target = resistanceTarget?.let { if (it.first == it.last) "Target ${it.first}" else "Target ${it.first}–${it.last}" }
+            ?: "Avg ${state.totals.avgResistance}"
         MetricTile(
             label = "Resistance",
             onHide = { actions.hide(Piece.RESISTANCE) },
             value = resistance.toString(),
             unit = "%",
-            footer = resistanceTarget?.let { if (it.first == it.last) "Target ${it.first}" else "Target ${it.first}–${it.last}" }
-                ?: "Avg ${state.totals.avgResistance}",
+            // Without a motor the number is only where the knob is, so the tile says so. No
+            // buttons: a control that cannot move anything is a lie in the rider's face.
+            footer = if (actions.resistanceMotor) target else "$target · turn the knob",
             footerColor = if (resistanceTarget != null && resistance !in resistanceTarget && running && !state.autoFollow) Palette.Accent else Palette.Dim,
             gauge = { RangeGauge(resistance, resistanceTarget, 0, 100, Modifier.fillMaxWidth()) },
-            before = { Nudge(-1, actions.nudge, compact) },
-            after = { Nudge(1, actions.nudge, compact) },
-            toggle = if (resistanceTarget != null) {
+            before = { if (actions.resistanceMotor) Nudge(-1, actions.nudge, compact) },
+            after = { if (actions.resistanceMotor) Nudge(1, actions.nudge, compact) },
+            toggle = if (actions.resistanceMotor && resistanceTarget != null) {
                 { Toggle("Auto", state.autoFollow) { actions.setAutoFollow(!state.autoFollow) } }
             } else null,
             compact = compact,

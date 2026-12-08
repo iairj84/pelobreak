@@ -59,6 +59,10 @@ class AffernetBike(
     override val link = MutableStateFlow(BikeLink.Connecting)
     override val lastError = MutableStateFlow<String?>(null)
 
+    // The original Bike's resistance is the knob. There is no motor, and the sensor service
+    // has no call for one, so every screen hides its resistance buttons when this is false.
+    override val hasResistanceMotor = false
+
     /** The last frame as the service sent it, for the Bike screen. */
     val raw = MutableStateFlow<String?>(null)
 

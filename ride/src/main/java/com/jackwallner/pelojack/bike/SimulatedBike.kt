@@ -15,6 +15,7 @@ class SimulatedBike(private val scope: CoroutineScope) : Bike {
     override val telemetry = MutableStateFlow(Telemetry(resistance = 30))
     override val link = MutableStateFlow(BikeLink.Connecting)
     override val lastError = MutableStateFlow<String?>(null)
+    override val hasResistanceMotor = true
 
     @Volatile
     private var target = 30
