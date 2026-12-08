@@ -235,27 +235,44 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
         ui = ui.copy(update = ui.update.copy(message = null, error = null))
     }
 
-    /** The file itself is the authority on which build it holds. */
+    /**
+     * The file itself is the authority on which build it holds. The signature flag is not
+     * optional: with flags 0 Android leaves `signatures` and `signingInfo` empty, which made
+     * every well-signed download look like it came from another key.
+     */
     @Suppress("DEPRECATION")
     private fun archiveInfo(file: File): PackageInfo? = runCatching {
-        getApplication<Application>().packageManager.getPackageArchiveInfo(file.absolutePath, 0)
+        getApplication<Application>().packageManager.getPackageArchiveInfo(file.absolutePath, signatureFlags)
     }.getOrNull()
+
+    private val signatureFlags: Int
+        get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            PackageManager.GET_SIGNING_CERTIFICATES
+        } else {
+            @Suppress("DEPRECATION")
+            PackageManager.GET_SIGNATURES
+        }
+
+    /** The certificate this app was signed with, and the one the download carries. */
+    private fun signer(info: PackageInfo?): ByteArray? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            info?.signingInfo?.apkContentsSigners?.firstOrNull()?.toByteArray()
+        } else {
+            @Suppress("DEPRECATION")
+            info?.signatures?.firstOrNull()?.toByteArray()
+        }
 
     /**
      * A build signed by another key could never install over this one, so it is never
      * offered. The file's own certificate says that; matching the name and tag alone would
      * have let a swapped download reach Android's installer.
      */
-    @Suppress("DEPRECATION")
     private fun signedLikeThisApp(file: File): Boolean {
         val application = getApplication<Application>()
         val mine = runCatching {
-            application.packageManager.getPackageInfo(
-                application.packageName,
-                PackageManager.GET_SIGNATURES
-            ).signatures?.firstOrNull()?.toByteArray()
+            signer(application.packageManager.getPackageInfo(application.packageName, signatureFlags))
         }.getOrNull() ?: return true
-        val theirs = archiveInfo(file)?.signatures?.firstOrNull()?.toByteArray()
+        val theirs = signer(archiveInfo(file))
         return theirs != null && theirs.contentEquals(mine)
     }
 

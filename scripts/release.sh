@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="0.8.21"
+VERSION="0.8.23"
 # The passphrase lives on this machine only, in keystore/.pass (gitignored), unless the
 # environment already carries it.
 if [ -z "${PELOBREAK_KEYSTORE_PASS:-}" ] && [ -f keystore/.pass ]; then
