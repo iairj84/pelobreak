@@ -44,7 +44,11 @@ class UpdateChecker(
             val assets = json.optJSONArray("assets") ?: return@withContext null
             for (index in 0 until assets.length()) {
                 val asset = assets.getJSONObject(index)
-                if (!asset.optString("name").endsWith(".apk", ignoreCase = true)) continue
+                val name = asset.optString("name")
+                if (!name.endsWith(".apk", ignoreCase = true)) continue
+                // A release also carries the bike app. This is the phone asking, so it takes
+                // the phone's file and never the bike's.
+                if (name.contains("Ride", ignoreCase = true)) continue
                 return@withContext RemoteRelease(
                     versionName = tag,
                     downloadUrl = asset.getString("browser_download_url"),
