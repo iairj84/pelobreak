@@ -1,0 +1,47 @@
+Pelojack — the ride app for the bike's own screen
+https://gitlab.com/jackwallner/pelojack
+
+PeloBreak Ride is a fork of Pelojack, by Jack Wallner, taken at commit
+f109ae2d589761cbbee848759153fbe7d8b30bb0. Everything under
+ride/src/main/java/com/jackwallner/pelojack/, the workout and program JSON under
+ride/src/main/assets/, and the tests in ride/src/test are his, used under the MIT licence
+below. The app keeps his package name so the code stays diffable against his repository
+and a future upstream change can be applied file by file.
+
+The fork removes the two pieces that belong to his own household's tablet: the game overlay
+that draws ride metrics on top of RuneScape (game/) and the Nanit camera (camera/), together
+with their manifest entries. It also stops registering as the tablet's home screen, because
+PeloBreak Home is the launcher here, and defaults autoFollow and erg to off: the original
+Bike's resistance is a mechanical knob, so a segment's target is a number to turn to, and the
+ride screen's –/+ buttons are the only thing that asks the bike to move. The music bar and
+its notification listener, the Apple Watch/GymKit link and the devlink update path are kept
+as he wrote them.
+
+Auto-follow and ERG remain his code; a Bike+ owner who turns them on gets his behaviour
+back unchanged.
+
+PeloBreak's own contributions are the class sync script (scripts/sync-workouts.sh), the
+workouts whose ids start with pb- (for example pb-ramp-25.json), the module's build file and
+signing, and the removal list above.
+
+MIT License
+
+Copyright (c) 2026 Jack Wallner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

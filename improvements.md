@@ -114,6 +114,21 @@ Pair the phone to Grupetto and record or export rides, with Switchback as a chea
 add. The only item here that is a new product rather than a fix: the bike's data currently
 ends at the bike.
 
+### Churned, once it has a build
+
+Churned runs on the original Bike's head unit, follows the ride as a real HealthKit workout on
+an Apple Watch — auto start, auto pause, auto end — and streams wrist heart rate back to the
+bike's display, which a plain Grupetto broadcast does not do. It also re-broadcasts the bike as
+a standard BLE Cycling Power sensor, so it is the Apple-shaped half of the same wish as "Be the
+phone half", for a rider who watches rather than reads.
+
+It cannot be a catalogue app yet: it is a personal project with no public APK, so there is
+nothing to download and no publishing certificate to pin. An entry without a source would not
+sit quietly either — `CatalogRepository.resolve` throws when it has neither a `pinnedUrl` nor a
+`repo`, and `loadCatalog` resolves every app, so the apps screen would show that error in place
+of the list. When a release exists it goes in with its `certSha256`, `repo` and `assetPattern`.
+The watch half is watchOS and stays outside this app either way.
+
 ## Considered and rejected
 
 - Telling the phone when the bike's launcher is old, so it can offer to send it again. Built,

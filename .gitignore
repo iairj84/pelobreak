@@ -18,9 +18,12 @@ keystore/*.jks
 *.p12
 *.pfx
 keystore.properties
+# The passphrase, if a machine keeps it next to the key. Never committed.
+keystore/.pass
 
 # Build output and signed APKs other than the one copy the site serves.
 dist/
 
 # The bike's home screen, built and signed into place by the app build.
 app/src/main/assets/pelobreak-home.apk
+app/src/main/assets/pelobreak-ride.apk

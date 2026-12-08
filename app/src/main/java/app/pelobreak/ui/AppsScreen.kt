@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import app.pelobreak.data.CatalogApp
 import app.pelobreak.data.alreadyHasVersion
 import app.pelobreak.data.HomeApp
+import app.pelobreak.data.RideApp
 import app.pelobreak.data.ResolvedApp
 import app.pelobreak.data.STREAMING_APPS
 import app.pelobreak.data.STREAMING_PLUGIN
@@ -185,6 +186,42 @@ fun AppsScreen(vm: PeloBreakViewModel) {
             if (ui.homeSendMessage != null) {
                 Spacer(Modifier.height(10.dp))
                 MessageBanner(ui.homeSendMessage, false)
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+
+        // The class app: it lives on the bike's own screen, so it is sent rather than
+        // offered for the phone, and it never changes what the bike starts into.
+        val rideInstalled = ui.bikeInfo?.has(RideApp.PACKAGE) == true
+        Panel {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                SectionLabel("The class app")
+                Spacer(Modifier.width(8.dp))
+                Pill(if (rideInstalled) "On bike" else "Recommended", if (rideInstalled) Moss else Orange)
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "PeloBreak Ride is the class app for the bike's own screen: Jack Wallner's " +
+                    "classes with the targets as numbers to turn to, live cadence, resistance, " +
+                    "power and heart rate, the music bar, and your ride history. It needs the " +
+                    "bike, so it is not installed on the phone.",
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Spacer(Modifier.height(10.dp))
+            SecondaryButton(
+                text = when {
+                    ui.rideBusy -> "Sending…"
+                    rideInstalled -> "Send it again"
+                    else -> "Send PeloBreak Ride to the bike"
+                },
+                onClick = vm::sendRideApp,
+                enabled = !ui.rideBusy && ui.bikeInfo != null,
+                modifier = Modifier.fillMaxWidth()
+            )
+            if (ui.rideSendMessage != null) {
+                Spacer(Modifier.height(10.dp))
+                MessageBanner(ui.rideSendMessage, false)
             }
         }
 

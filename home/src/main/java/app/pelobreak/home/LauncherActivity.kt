@@ -420,11 +420,12 @@ class LauncherActivity : Activity() {
          * because a bike with eight apps should not need a second page.
          */
         val PREFERRED = listOf(
+            "app.pelobreak.ride",
             "dev.digitalducktape.openride.real",
             "com.spop.poverlay",
+            "dev.lelonio.square",
             "org.schabi.newpipe",
             "com.duckduckgo.mobile.android",
-            "com.maxrave.simpmusic",
             "org.fdroid.fdroid",
             "com.aurora.store"
         )

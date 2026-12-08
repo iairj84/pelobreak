@@ -8,7 +8,7 @@ change it makes can be undone from the last screen.
 
 It is an independent tool. It is not made by or endorsed by Peloton.
 
-![A Peloton bike's app drawer after setup: OpenRide, Grupetto, NewPipe, DuckDuckGo, SimpMusic, F-Droid, Aurora Store, Brave, Camera and the home screen](docs/bike-launcher.png)
+![A Peloton bike's app drawer after setup: OpenRide, Grupetto, NewPipe, DuckDuckGo, Square, F-Droid, Aurora Store, Brave, Camera and the home screen](docs/bike-launcher.png)
 
 The bike's own app drawer once the setup is done — 25 apps on this one, captured from the bike itself. Two
 of those tiles are home screens: the launcher this bike was set up with, and
@@ -47,7 +47,7 @@ is removed, and **Check my bike** offers to take it away.
   on some bikes that verifier refuses every sideload; a build refused because an
   older copy is signed with another key is offered as remove-and-reinstall, and a
   single app that fails no longer stops the rest of the batch. Catalog: OpenRide,
-  Grupetto, SimpMusic, DuckDuckGo, F-Droid, NewPipe, Aurora Store.
+  Grupetto, Square, DuckDuckGo, F-Droid, NewPipe, Aurora Store.
 - **Turns Peloton's app off, safely.** The stock member app holds the sensor
   stream, so OpenRide and Grupetto read zero while it runs. PeloBreak refuses to
   disable it until something other than Peloton's app answers Home, and can hand
@@ -196,3 +196,16 @@ Built on the work of [OpenPelo](https://github.com/doudar/Openpelo),
 [OpenRide](https://github.com/digitalducktape/OpenRide),
 [Grupetto](https://github.com/doudar/grupetto) and the apps it installs. Those
 projects did the reverse engineering; PeloBreak is the phone-only delivery route.
+
+PeloBreak Ride, the app for the bike's own screen, is a fork of
+[Pelojack](https://gitlab.com/jackwallner/pelojack), Jack Wallner's MIT-licensed
+Bike+ app, taken at a pinned commit: the classes, the workout engine, the ride
+screen, the summary, the history and the bike connection are his, with his notice
+kept in `ride/NOTICE`. The fork drops the two parts that belong to his own household's
+tablet — the RuneScape/Nanit overlay and the camera — and does not claim the home
+screen, which is PeloBreak Home's job; auto-follow and ERG default off, because the
+original Bike's resistance is a knob you turn rather than a motor the app can drive.
+The music bar, the Apple Watch link and the devlink update path stay. PeloBreak adds
+its own classes, the script that keeps them in step with his as he writes more, and a
+catalogue entry so the bike's home screen updates the app from this project's GitHub
+releases.

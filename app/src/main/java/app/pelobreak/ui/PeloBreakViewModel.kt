@@ -30,6 +30,7 @@ import app.pelobreak.data.Endpoint
 import app.pelobreak.data.EndpointKind
 import app.pelobreak.data.EventLevel
 import app.pelobreak.data.HomeApp
+import app.pelobreak.data.RideApp
 import app.pelobreak.data.InstallEvent
 import app.pelobreak.data.InstallUi
 import app.pelobreak.data.NetworkScanner
@@ -1850,6 +1851,53 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
             } catch (error: Throwable) {
                 if (error is CancellationException) throw error
                 ui = ui.copy(homeBusy = false, homeSendMessage = humanError(error))
+            }
+        }
+    }
+
+    /** Extracts PeloBreak Ride from this APK and puts it on the bike. */
+    private suspend fun putRideOnBike(bike: Kadb): Boolean {
+        val apk = File(getApplication<Application>().cacheDir, RideApp.ASSET)
+        getApplication<Application>().assets.open(RideApp.ASSET).use { input ->
+            apk.outputStream().use { output -> input.copyTo(output) }
+        }
+        // Always sent: the copy on the bike should match the copy in this build, and a bike
+        // that never had it gets it the same way.
+        adb.install(bike, apk)
+        if (!adb.isInstalled(bike, RideApp.PACKAGE)) return false
+        prefs.rememberInstalled(RideApp.PACKAGE, RideApp.LABEL)
+        ui = ui.copy(
+            bikeInfo = ui.bikeInfo?.let { info ->
+                info.copy(installed = info.installed + RideApp.PACKAGE)
+            }
+        )
+        return true
+    }
+
+    /** Sends the class app because the rider asked for it. It does not touch the home screen. */
+    fun sendRideApp() {
+        if (ui.rideBusy || ui.install.running) return
+        if (!ui.connected) {
+            ui = ui.copy(error = "Connect to the bike first.")
+            return
+        }
+        viewModelScope.launch {
+            ui = ui.copy(rideBusy = true, rideSendMessage = null)
+            try {
+                val bike = ensureClient()
+                val sent = putRideOnBike(bike)
+                ui = ui.copy(
+                    rideBusy = false,
+                    rideSendMessage = if (sent) {
+                        "${RideApp.LABEL} is on the bike. Open it from the bike's app list, " +
+                            "or from the tile on PeloBreak Home."
+                    } else {
+                        "The bike did not take ${RideApp.LABEL}, so nothing changed."
+                    }
+                )
+            } catch (error: Throwable) {
+                if (error is CancellationException) throw error
+                ui = ui.copy(rideBusy = false, rideSendMessage = humanError(error))
             }
         }
     }

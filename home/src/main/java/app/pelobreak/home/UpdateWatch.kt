@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import app.pelobreak.data.APPS
+import app.pelobreak.data.RIDE_APP
 import app.pelobreak.data.ApkIdentity
 import app.pelobreak.data.Fdroid
 import app.pelobreak.data.alreadyHasVersion
@@ -335,7 +336,7 @@ class UpdateWatch(private val context: Context) {
  * Read out of the shared catalogue rather than repeated here, so there is one place where
  * an app's package, repository, file name and signing key live.
  */
-private val TRACKED: List<Tracked> = APPS.mapNotNull { app ->
+private val TRACKED: List<Tracked> = (APPS + RIDE_APP).mapNotNull { app ->
     val packageId = app.packageId ?: return@mapNotNull null
     val cert = app.certSha256 ?: return@mapNotNull null
     val repo = app.repo

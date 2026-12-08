@@ -1,0 +1,64 @@
+{
+  "id": "pb-ramp-25",
+  "name": "25 min Ramp",
+  "description": "Three ascending steps, a breather, then the longest push of the ride.",
+  "category": "intervals",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 300,
+      "resistance": [28, 34],
+      "cadence": [80, 90],
+      "cue": "Easy spin, settle in"
+    },
+    {
+      "name": "Step one",
+      "seconds": 180,
+      "resistance": [40, 45],
+      "cadence": [85, 95],
+      "cue": "Comfortable, you could talk"
+    },
+    {
+      "name": "Step two",
+      "seconds": 180,
+      "resistance": [46, 51],
+      "cadence": [85, 95],
+      "cue": "Breathing harder, holding steady"
+    },
+    {
+      "name": "Step three",
+      "seconds": 180,
+      "resistance": [52, 57],
+      "cadence": [80, 90],
+      "cue": "Stand if you need to, keep it smooth"
+    },
+    {
+      "name": "Recover",
+      "seconds": 180,
+      "resistance": [30, 34],
+      "cadence": [80, 90],
+      "cue": "Let the legs come back"
+    },
+    {
+      "name": "Step again",
+      "seconds": 180,
+      "resistance": [48, 53],
+      "cadence": [85, 95],
+      "cue": "Back to work, same rhythm"
+    },
+    {
+      "name": "Push",
+      "seconds": 120,
+      "resistance": [55, 60],
+      "cadence": [85, 95],
+      "cue": "Everything left, hold the form"
+    },
+    {
+      "name": "Spin down",
+      "seconds": 180,
+      "resistance": [26, 30],
+      "cadence": [75, 85],
+      "cue": "Well done"
+    }
+  ]
+}

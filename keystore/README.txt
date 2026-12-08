@@ -3,29 +3,35 @@ PeloBreak sideload key
 
 File:      pelobreak-sideload.jks
 Alias:     pelobreak
-Password:  not in this repository. Treat the value these notes used to carry as
-           public and change it with keytool -storepasswd / -keypasswd before
-           relying on it again.
+Passphrase: keystore/.pass, one line, gitignored, on this machine only.
+           scripts/release.sh reads it when PELOBREAK_KEYSTORE_PASS is not set.
 
-This is a self-signed identity used only to sign sideloadable PeloBreak builds.
-It is deliberately NOT committed: with this file, anyone could sign an APK that
-Android accepts as an update to an installed PeloBreak. It lives on the build
-machine only, so back it up somewhere private (password manager, encrypted
-volume). Android refuses to update an app whose signature changed, so losing it
-means every user has to uninstall and reinstall — that happened once already
-with the 0.x preview builds.
+Key: 4096-bit RSA, self-signed, valid 10,000 days, generated 2026-12-08.
+Certificate SHA-256 (the value the catalogue pins for app.pelobreak.ride):
+  4e340e9e78e0be1226cd242c0806c76621f5cc1d005640133a48603ae55627ed
 
-The key and its certificate were carried across the rename from the old file
-name and alias untouched, so builds still update the copies already installed;
-only the file, the alias and the environment variable were renamed. The
-certificate's own subject text still says the old name, and changing that would
-mean a new key and a reinstall for everyone, so it stays.
+ROTATION, 2026-12-08
+--------------------
+The key used up to 0.8.18 could no longer be unlocked: its passphrase had been removed
+from the repository and was not kept anywhere else. It is preserved, locked, as
+keystore/pelobreak-sideload-0.8.18.jks in case the passphrase ever turns up.
 
-It is not a distribution key. If PeloBreak ever ships through a store or a
-self-update channel, generate a separate release key, keep it out of the
-repository, and rotate deliberately with an announced reinstall.
+Every copy installed before 0.8.19 is signed with that old key, so Android will refuse
+0.8.19 as an update. Those bikes must uninstall PeloBreak, PeloBreak Home and PeloBreak
+Ride first, then install fresh. From 0.8.19 on, this key is the one to keep.
+
+This is a self-signed identity used only to sign sideloadable PeloBreak builds. With this
+file, anyone could sign an APK that Android accepts as an update to an installed PeloBreak,
+so it stays out of version control and the passphrase lives beside it, not inside the repo.
+Back both up somewhere private (password manager, encrypted volume).
+
+It is not a distribution key. If PeloBreak ever ships through a store or a self-update
+channel, generate a separate release key, keep it off the repository, and rotate deliberately
+with an announced reinstall.
 
 Build with:
+  scripts/release.sh
+or by hand:
   zipalign -f -p 4 app-release-unsigned.apk aligned.apk
   apksigner sign --ks keystore/pelobreak-sideload.jks --ks-key-alias pelobreak \
     --ks-pass env:PELOBREAK_KEYSTORE_PASS --key-pass env:PELOBREAK_KEYSTORE_PASS \

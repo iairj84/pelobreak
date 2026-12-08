@@ -286,6 +286,9 @@ data class UiState(
     // Sending the home screen on request, for a bike that already starts somewhere.
     val homeBusy: Boolean = false,
     val homeSendMessage: String? = null,
+    // Sending the class app on request.
+    val rideBusy: Boolean = false,
+    val rideSendMessage: String? = null,
     // The health check is a detour like the cable step: it opens over whatever screen
     // the rider was on and leaves it untouched when it closes.
     val healthOpen: Boolean = false,

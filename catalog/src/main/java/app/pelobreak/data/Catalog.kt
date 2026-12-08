@@ -92,18 +92,19 @@ val APPS = listOf(
         hint = "Optional"
     ),
     CatalogApp(
-        id = "simpmusic",
-        name = "SimpMusic",
+        id = "square",
+        name = "Square",
         role = "Music that keeps playing",
-        description = "An open-source YouTube Music client: search, playlists, offline downloads, lyrics and a sleep timer. No account needed to press play.",
-        packageId = "com.maxrave.simpmusic",
-        certSha256 = "76c53bd813ae8f1ce2778f7814b515785719bf9a82c6bee03b8b2dfd706055a1",
+        description = "An open-source YouTube Music client: search, playlists, offline downloads, lyrics and a sleep timer. No account needed to press play, and it opens music shared from other apps.",
+        packageId = "dev.lelonio.square",
+        certSha256 = "9f3469d5049fa93e6b63effd1ad10a1913c9a65b0f7c9a5f2f770cd8ea27cf0c",
         minSdk = 26,
         hint = "Android 8+",
-        repo = "maxrave-dev/SimpMusic",
-        assetPattern = "^SimpMusic-foss-universal-release\\.apk$",
-        pinnedVersion = "v2.7.0",
-        fallbackUrl = "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.7.0/SimpMusic-foss-universal-release.apk"
+        repo = "Lelonio/Square",
+        // The universal build carries both processor types; the bike app never has to pick.
+        assetPattern = "^square-[\\d.]+-universal\\.apk$",
+        pinnedVersion = "v2.12.0",
+        fallbackUrl = "https://github.com/Lelonio/Square/releases/download/v2.12.0/square-2.12.0-universal.apk"
     ),
     CatalogApp(
         id = "duckduckgo",
@@ -133,6 +134,28 @@ val APPS = listOf(
         versionApi = "https://f-droid.org/api/v1/packages/org.fdroid.fdroid",
         hint = "Android 7+"
     )
+)
+
+/**
+ * PeloBreak's own class app for the bike's screen.
+ *
+ * Deliberately not in [APPS]: it is not an app to offer the phone. It is listed here so the
+ * bike's home screen can keep it current the same way it keeps OpenRide and the rest current —
+ * from our GitHub release, checked against the key this project signs its builds with.
+ */
+val RIDE_APP = CatalogApp(
+    id = "ride",
+    name = "PeloBreak Ride",
+    role = "Classes on the bike",
+    description = "Jack Wallner's class library and ride screen on the bike's own screen: segments and targets as prompts, live cadence, resistance, power and heart rate, music controls, and ride history. The resistance is yours to turn.",
+    packageId = "app.pelobreak.ride",
+    // Rotated on 2026-12-08: the 0.8.18 key's passphrase was lost. Every earlier copy must
+    // be uninstalled before 0.8.19 installs, because Android refuses an update from a new key.
+    certSha256 = "4e340e9e78e0be1226cd242c0806c76621f5cc1d005640133a48603ae55627ed",
+    minSdk = 26,
+    hint = "Bike only",
+    repo = "iairj84/pelobreak",
+    assetPattern = "^PeloBreak-Ride-.*\\.apk$"
 )
 
 val UPDATERS = listOf(

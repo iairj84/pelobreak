@@ -12,8 +12,8 @@ android {
         applicationId = "app.pelobreak"
         minSdk = 26
         targetSdk = 36
-        versionCode = 50
-        versionName = "0.8.18"
+        versionCode = 51
+        versionName = "0.8.19"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -65,6 +65,19 @@ val stageHomeApk = tasks.register<Copy>("stageHomeApk") {
 
 // Every variant's asset merge runs after preBuild, so the APK is in place before it.
 tasks.named("preBuild") { dependsOn(stageHomeApk) }
+
+// PeloBreak Ride travels the same way: built, signed, carried here, installed on the bike.
+// Only release builds need it, so a debug build does not have to sign the bike app.
+tasks.register<Copy>("stageRideApk") {
+    dependsOn(":ride:assembleRelease")
+    from(rootProject.layout.projectDirectory.file("ride/build/outputs/apk/release/ride-release.apk"))
+    into(layout.projectDirectory.dir("src/main/assets"))
+    rename { "pelobreak-ride.apk" }
+}
+
+// Same place in the graph as the home screen, so every task that reads the assets folder
+// (asset merge, lint) sees the file and depends on the task that writes it.
+tasks.named("preBuild") { dependsOn("stageRideApk") }
 
 dependencies {
     implementation(project(":catalog"))
