@@ -2,7 +2,7 @@ package com.jackwallner.pelojack
 
 import android.app.Application
 import com.jackwallner.pelojack.bike.Bike
-import com.jackwallner.pelojack.bike.BikePlus
+import com.jackwallner.pelojack.bike.AffernetBike
 import com.jackwallner.pelojack.bike.SimulatedBike
 import com.jackwallner.pelojack.bike.hasBikeService
 import com.jackwallner.pelojack.devlink.DevLink
@@ -65,7 +65,7 @@ class PelojackApp : Application() {
         settings = SettingsStore(this)
         val strap: HeartRate
         if (hasBikeService()) {
-            bike = BikePlus(this, scope)
+            bike = AffernetBike(this, scope)
             strap = BleHeartRate(this, settings, scope).also { bluetoothHeartRate = it }
         } else {
             bike = SimulatedBike(scope)

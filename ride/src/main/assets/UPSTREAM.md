@@ -31,6 +31,23 @@ has no adb; the normal update path is PeloBreak Home reading our GitHub release,
 resistance is a knob you turn, and the ride screen's –/+ buttons are what asks the bike to
 move. Both features are still his code, so turning them on restores his behaviour.
 
+## What we added on the bike's sensor link
+
+`bike/AffernetBike.kt` reads the original Bike's sensors. His `bike/BikePlus.kt` binds the
+Bike+ interface (`IBikeInterface`), and on the original Bike (`PLTN-RB1VQ`, Android 11) that
+bind answers with a null binder, so the app showed "unavailable" with no cadence, output or
+resistance. The original Bike publishes the same frames through `IV1Interface` instead: bind
+it, register a callback, and the service pushes a `BikeData` frame about once a second.
+
+That protocol is not his and not invented here. It comes from two projects that documented it
+on this tablet: [OpenRide](https://github.com/digitalducktape/OpenRide) (MIT) and
+[grupetto](https://github.com/doudar/grupetto). Their transaction numbers and frame layout are
+what `AffernetBike.kt` follows. `BikePlus.kt` is kept unchanged as the Bike+ path.
+
+Resistance: the original Bike's knob is the only way to change it, and the service has no
+call for it, so `setResistance` reports that instead of pretending. Auto-follow and ERG stay
+off for the same reason.
+
 ## PeloBreak's own
 
 `scripts/sync-workouts.sh` (pinned to the commit above; `pb-` ids are ours and never touched),

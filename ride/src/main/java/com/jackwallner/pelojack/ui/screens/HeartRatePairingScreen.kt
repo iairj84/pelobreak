@@ -73,7 +73,7 @@ fun HeartRatePairingScreen(app: PelojackApp, nav: Navigator) {
         },
     ) {
         when {
-            !permitted -> EmptyState("Bluetooth permission needed", "Pelojack uses Bluetooth only to find heart rate monitors.") {
+            !permitted -> EmptyState("Bluetooth permission needed", "PeloBreak Ride uses Bluetooth only to find heart rate monitors.") {
                 PrimaryButton("Allow Bluetooth", { request.launch(bluetoothPermissions) })
             }
             !monitor.available -> EmptyState("No Bluetooth", "This tablet did not report a Bluetooth adapter.")
@@ -92,7 +92,7 @@ fun HeartRatePairingScreen(app: PelojackApp, nav: Navigator) {
                         Text("Nothing yet", style = Type.Heading)
                         Spacer(Modifier.height(8.dp))
                         Text("Chest straps and arm bands appear here once they are on and sensing a pulse.", style = Type.BodyDim)
-                        Text("For your Apple Watch, just open Pelojack on the watch near the bike.", style = Type.BodyDim)
+                        Text("For your Apple Watch, open the watch app near the bike.", style = Type.BodyDim)
                     }
                 }
             }

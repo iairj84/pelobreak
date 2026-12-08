@@ -17,7 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jackwallner.pelojack.PelojackApp
-import com.jackwallner.pelojack.bike.BikePlus
+import com.jackwallner.pelojack.bike.AffernetBike
 import com.jackwallner.pelojack.bike.hasBikeService
 import com.jackwallner.pelojack.ui.Card
 import com.jackwallner.pelojack.ui.Navigator
@@ -33,7 +33,7 @@ fun BikeScreen(app: PelojackApp, nav: Navigator) {
     val telemetry by app.bike.telemetry.collectAsStateWithLifecycle()
     val link by app.bike.link.collectAsStateWithLifecycle()
     val error by app.bike.lastError.collectAsStateWithLifecycle()
-    val raw by ((app.bike as? BikePlus)?.raw ?: remember { MutableStateFlow<String?>(null) }).collectAsStateWithLifecycle()
+    val raw by ((app.bike as? AffernetBike)?.raw ?: remember { MutableStateFlow<String?>(null) }).collectAsStateWithLifecycle()
 
     Page("Bike", actions = {
         QuietButton("Resistance −5", { app.bike.setResistance(telemetry.resistance - 5) })

@@ -152,7 +152,7 @@ private fun WatchRow(app: PelojackApp) {
         title = "Apple Watch",
         detail = when (state) {
             WatchState.Connected -> "Connected" + (bpm?.let { "  ·  $it bpm" } ?: "  ·  starts sending when your ride starts")
-            WatchState.Waiting -> "Open Pelojack on your watch near the bike. It connects on its own."
+            WatchState.Waiting -> "Open the watch app near the bike. It connects on its own."
             WatchState.NeedsPermission -> "Allow Bluetooth so your watch can find the bike"
             WatchState.BluetoothOff -> "Turn on Bluetooth in Android settings"
             WatchState.Unsupported -> "This tablet cannot advertise over Bluetooth"
