@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageInfo
+import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbManager
@@ -71,7 +72,8 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import java.security.MessageDigest
+
+private const val ACTION_INSTALL_ANSWER = "app.pelobreak.INSTALL_ANSWER"
 
 class PeloBreakViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -81,6 +83,7 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
     private val updates = UpdateChecker()
     private val usb = UsbAdbBootstrap(application)
     private var usbReceiver: BroadcastReceiver? = null
+    private var installAnswer: BroadcastReceiver? = null
 
     private var kadb: Kadb? = null
     private var mdns: KadbMdnsAndroid? = null
@@ -183,44 +186,31 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
                     ui = ui.copy(update = ui.update.copy(progress = fraction))
                 }
 
+                // Signing is not checked here. Android's installer compares the keys when it
+                // takes the file, and its answer is what the card shows.
                 val archive = archiveInfo(file)
-                val self = getApplication<Application>().packageName
-                val mineCert = thisAppCertificate()
-                val fileCert = signer(archive)
-                when {
-                    archive == null || archive.packageName != self -> {
-                        file.delete()
-                        throw IOException("That download is not a PeloBreak build, so it was thrown away.")
-                    }
-                    // Only a readable, different certificate is a refusal. When the certificate
-                    // cannot be read the update still goes ahead: Android's installer compares
-                    // the signing keys itself and refuses a mismatch there.
-                    mineCert != null && fileCert != null && !fileCert.contentEquals(mineCert) -> {
-                        file.delete()
-                        throw IOException(
-                            "That download is signed by a different key, so Android would refuse " +
-                                "it. The file says ${fingerprint(fileCert)}, this copy says " +
-                                "${fingerprint(mineCert)}. Nothing was installed."
+                if (archive != null && archive.packageName != getApplication<Application>().packageName) {
+                    file.delete()
+                    throw IOException("That download is not a PeloBreak build, so it was thrown away.")
+                }
+                if (archive != null && archive.longVersionCode <= BuildConfig.VERSION_CODE) {
+                    file.delete()
+                    ui = ui.copy(
+                        update = ui.update.copy(
+                            downloading = false,
+                            progress = 0f,
+                            versionName = null,
+                            downloadUrl = null,
+                            message = "This is already the newest build."
                         )
-                    }
-                    archive.longVersionCode <= BuildConfig.VERSION_CODE -> {
-                        file.delete()
-                        ui = ui.copy(
-                            update = ui.update.copy(
-                                downloading = false,
-                                progress = 0f,
-                                versionName = null,
-                                downloadUrl = null,
-                                message = "This is already the newest build."
-                            )
-                        )
-                    }
-                    else -> ui = ui.copy(
+                    )
+                } else {
+                    ui = ui.copy(
                         update = ui.update.copy(
                             downloading = false,
                             progress = 1f,
                             readyPath = file.absolutePath,
-                            versionName = archive.versionName?.takeIf { it.isNotBlank() } ?: version,
+                            versionName = archive?.versionName?.takeIf { it.isNotBlank() } ?: version,
                             message = null
                         )
                     )
@@ -238,53 +228,114 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    /**
+     * Hands the downloaded file to Android's installer as a session, so a refusal comes back
+     * with Android's own words. No key comparison happens here: the installer does that, and a
+     * build it will not take says why.
+     */
+    fun installUpdate() {
+        val path = ui.update.readyPath ?: return
+        val file = File(path)
+        if (!file.exists()) {
+            ui = ui.copy(update = ui.update.copy(error = "The download is gone. Tap Update again."))
+            return
+        }
+        ui = ui.copy(update = ui.update.copy(error = null, message = "Handing the file to Android…"))
+        listenForInstallResult()
+        viewModelScope.launch {
+            runCatching { commitToInstaller(file) }.exceptionOrNull()?.let { error ->
+                ui = ui.copy(
+                    update = ui.update.copy(
+                        message = null,
+                        error = "The install did not start. ${error.message.orEmpty()}".trim()
+                    )
+                )
+            }
+        }
+    }
+
+    private fun commitToInstaller(file: File) {
+        val context = getApplication<Application>()
+        val installer = context.packageManager.packageInstaller
+        val sessionId = installer.createSession(
+            PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
+        )
+        installer.openSession(sessionId).use { session ->
+            session.openWrite("PeloBreak.apk", 0, file.length()).use { output ->
+                file.inputStream().use { input -> input.copyTo(output) }
+                session.fsync(output)
+            }
+            val answer = Intent(ACTION_INSTALL_ANSWER).setPackage(context.packageName)
+            val pending = PendingIntent.getBroadcast(
+                context,
+                0,
+                answer,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            session.commit(pending.intentSender)
+        }
+    }
+
+    /** Android answers a session with its confirmation screen, then with the outcome. */
+    private fun listenForInstallResult() {
+        if (installAnswer != null) return
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+                if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                    @Suppress("DEPRECATION")
+                    val confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT) as? Intent
+                    if (confirm == null) {
+                        ui = ui.copy(update = ui.update.copy(error = "Android did not offer its install screen."))
+                    } else {
+                        confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        runCatching { context.startActivity(confirm) }
+                        ui = ui.copy(update = ui.update.copy(message = null))
+                    }
+                    return
+                }
+                if (status == PackageInstaller.STATUS_SUCCESS) {
+                    ui = ui.copy(
+                        update = ui.update.copy(
+                            readyPath = null,
+                            versionName = null,
+                            downloadUrl = null,
+                            message = "Installed. PeloBreak opens again as the new build."
+                        )
+                    )
+                    return
+                }
+                val detail = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
+                ui = ui.copy(
+                    update = ui.update.copy(
+                        message = null,
+                        error = "Android refused the update: " +
+                            (detail?.takeIf { it.isNotBlank() } ?: "status $status")
+                    )
+                )
+            }
+        }
+        installAnswer = receiver
+        ContextCompat.registerReceiver(
+            getApplication(),
+            receiver,
+            IntentFilter(ACTION_INSTALL_ANSWER),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+    }
+
     fun dismissUpdateMessage() {
         ui = ui.copy(update = ui.update.copy(message = null, error = null))
     }
 
     /**
-     * The file itself is the authority on which build it holds. The signature flag is not
-     * optional: with flags 0 Android leaves `signatures` and `signingInfo` empty, which made
-     * every well-signed download look like it came from another key.
+     * The file itself is the authority on which build it holds. Only the package name and the
+     * version number are read: signing is left to Android's installer, which is the only party
+     * that can refuse a build for its key anyway.
      */
-    @Suppress("DEPRECATION")
     private fun archiveInfo(file: File): PackageInfo? = runCatching {
-        getApplication<Application>().packageManager.getPackageArchiveInfo(file.absolutePath, signatureFlags)
+        getApplication<Application>().packageManager.getPackageArchiveInfo(file.absolutePath, 0)
     }.getOrNull()
-
-    private val signatureFlags: Int
-        get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            PackageManager.GET_SIGNING_CERTIFICATES
-        } else {
-            @Suppress("DEPRECATION")
-            PackageManager.GET_SIGNATURES
-        }
-
-    /** The certificate this app was signed with, and the one the download carries. */
-    private fun signer(info: PackageInfo?): ByteArray? =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            info?.signingInfo?.apkContentsSigners?.firstOrNull()?.toByteArray()
-        } else {
-            @Suppress("DEPRECATION")
-            info?.signatures?.firstOrNull()?.toByteArray()
-        }
-
-    /** The certificate this copy was signed with. Null when Android will not say. */
-    private fun thisAppCertificate(): ByteArray? {
-        val application = getApplication<Application>()
-        return runCatching {
-            signer(application.packageManager.getPackageInfo(application.packageName, signatureFlags))
-        }.getOrNull()
-    }
-
-    /** The first half of a certificate's SHA-256, which is what fingerprints are compared by. */
-    private fun fingerprint(certificate: ByteArray?): String = certificate?.let {
-        runCatching {
-            MessageDigest.getInstance("SHA-256").digest(it)
-                .joinToString("") { byte -> "%02x".format(byte) }
-                .take(16)
-        }.getOrNull()
-    } ?: "unreadable"
 
     // --- The one-time cable step ------------------------------------------------
 
@@ -2498,6 +2549,8 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
     override fun onCleared() {
         stopDiscovery()
         stopUsbReceiver()
+        installAnswer?.let { runCatching { getApplication<Application>().unregisterReceiver(it) } }
+        installAnswer = null
         runCatching { kadb?.close() }
         kadb = null
         super.onCleared()

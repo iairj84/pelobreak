@@ -22,11 +22,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.core.content.FileProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.pelobreak.data.UpdateUi
-import java.io.File
 import java.util.Locale
 
 /**
@@ -70,11 +68,10 @@ fun UpdateCard(vm: PeloBreakViewModel) {
                 update.ready -> PrimaryButton(
                     text = if (allowed) "Install" else "Allow installs",
                     onClick = {
-                        val path = update.readyPath
                         if (!allowed) {
                             context.openInstallSettings()
-                        } else if (path != null) {
-                            context.openInstaller(File(path))
+                        } else {
+                            vm.installUpdate()
                         }
                     }
                 )
@@ -121,14 +118,6 @@ private fun megabytes(bytes: Long): String =
 
 private fun Context.canInstallPackages(): Boolean =
     packageManager.canRequestPackageInstalls()
-
-private fun Context.openInstaller(file: File) {
-    val uri: Uri = FileProvider.getUriForFile(this, "$packageName.updates", file)
-    val intent = Intent(Intent.ACTION_VIEW)
-        .setDataAndType(uri, "application/vnd.android.package-archive")
-        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-    startActivity(intent)
-}
 
 private fun Context.openInstallSettings() {
     val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)
