@@ -1,0 +1,13 @@
+{
+  "packs": [
+    {
+      "id": "gcn-training",
+      "name": "GCN Training",
+      "version": 1,
+      "classes": 25,
+      "updated": "2026-12-09",
+      "file": "gcn-training.json",
+      "source": "https://www.youtube.com/@GCNTraining/videos"
+    }
+  ]
+}
