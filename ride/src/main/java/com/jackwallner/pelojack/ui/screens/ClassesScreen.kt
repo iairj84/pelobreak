@@ -29,6 +29,7 @@ import com.jackwallner.pelojack.ui.QuietButton
 import com.jackwallner.pelojack.ui.Route
 import com.jackwallner.pelojack.ui.WorkoutCard
 import com.jackwallner.pelojack.ui.WorkoutHistory
+import com.jackwallner.pelojack.workout.Video
 import com.jackwallner.pelojack.workout.Workout
 
 private enum class Length(val label: String, val matches: (Int) -> Boolean) {
@@ -47,6 +48,7 @@ fun ClassesScreen(app: PelojackApp, nav: Navigator) {
     var category by rememberSaveable { mutableStateOf<String?>(null) }
     var length by rememberSaveable { mutableStateOf(Length.Any) }
     var bookmarkedOnly by rememberSaveable { mutableStateOf(false) }
+    var videoOnly by rememberSaveable { mutableStateOf(false) }
     val history = historyByWorkout(rides)
 
     val categories = workouts.map { it.category }.distinct().sortedBy { it.ordinal }
@@ -54,6 +56,7 @@ fun ClassesScreen(app: PelojackApp, nav: Navigator) {
         .filter { category == null || it.category.key == category }
         .filter { length.matches(it.minutes) }
         .filter { !bookmarkedOnly || it.id in settings.bookmarks }
+        .filter { !videoOnly || it.video is Video.YouTube }
         .sortedWith(compareBy<Workout> { it.category.ordinal }.thenBy { it.totalSeconds })
 
     Page(
@@ -62,8 +65,9 @@ fun ClassesScreen(app: PelojackApp, nav: Navigator) {
         actions = { OutlineButton("Create", { nav.push(Route.Builder()) }, icon = Glyphs.Plus) },
     ) {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            item { FilterChip("All", category == null && !bookmarkedOnly, { category = null; bookmarkedOnly = false }) }
+            item { FilterChip("All", category == null && !bookmarkedOnly && !videoOnly, { category = null; bookmarkedOnly = false; videoOnly = false }) }
             item { FilterChip("Bookmarked", bookmarkedOnly, { bookmarkedOnly = !bookmarkedOnly }) }
+            item { FilterChip("YouTube", videoOnly, { videoOnly = !videoOnly }) }
             items(categories) { FilterChip(it.label, category == it.key, { category = if (category == it.key) null else it.key }) }
         }
         Spacer(Modifier.height(14.dp))
@@ -80,7 +84,7 @@ fun ClassesScreen(app: PelojackApp, nav: Navigator) {
             if (shown.isEmpty()) {
                 item(span = { GridItemSpan(3) }) {
                     EmptyState("No classes match", "Try a different filter, or make your own.") {
-                        QuietButton("Clear filters", { category = null; length = Length.Any; bookmarkedOnly = false })
+                        QuietButton("Clear filters", { category = null; length = Length.Any; bookmarkedOnly = false; videoOnly = false })
                     }
                 }
             }
