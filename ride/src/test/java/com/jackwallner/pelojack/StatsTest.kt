@@ -1,5 +1,6 @@
 package com.jackwallner.pelojack
 
+import com.jackwallner.pelojack.profile.PackInstall
 import com.jackwallner.pelojack.profile.Settings
 import com.jackwallner.pelojack.profile.Stats
 import com.jackwallner.pelojack.ride.RideSummary
@@ -90,5 +91,12 @@ class StatsTest {
         assertEquals(settings, Settings.fromJson(settings.toJson()))
         assertEquals(Settings(), Settings.fromJson(Settings().toJson()))
         assertEquals(Settings(), Settings.fromJson(org.json.JSONObject()))
+    }
+
+    @Test
+    fun remembersWhichClassPacksAreDownloaded() {
+        val settings = Settings(packs = mapOf("gcn-training" to PackInstall("gcn-training", "GCN Training", 2, 25)))
+        assertEquals(settings, Settings.fromJson(settings.toJson()))
+        assertTrue(Settings().packs.isEmpty())
     }
 }

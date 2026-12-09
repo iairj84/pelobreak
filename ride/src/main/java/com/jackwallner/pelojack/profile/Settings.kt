@@ -27,6 +27,26 @@ data class EffortPoint(val resistance: Int, val cadence: Int, val watts: Int) {
     }
 }
 
+/**
+ * A class pack that is on the tablet: the instructor's classes, the version downloaded, and how
+ * many classes it brought. The pack id is the key in [Settings.packs].
+ */
+data class PackInstall(val id: String, val name: String, val version: Int, val classes: Int) {
+    fun toJson(): JSONObject = JSONObject()
+        .put("name", name)
+        .put("version", version)
+        .put("classes", classes)
+
+    companion object {
+        fun fromJson(id: String, json: JSONObject) = PackInstall(
+            id = id,
+            name = json.optString("name", id),
+            version = json.optInt("version"),
+            classes = json.optInt("classes"),
+        )
+    }
+}
+
 data class Settings(
     val name: String = "",
     val ftp: Int = 150,
@@ -53,6 +73,8 @@ data class Settings(
     val hideSystemBars: Boolean = true,
     /** Effort 1-10 to the numbers this rider found for it, from the effort class. */
     val effortMap: Map<Int, EffortPoint> = emptyMap(),
+    /** Class packs downloaded on this tablet, by pack id, so Settings knows what to update. */
+    val packs: Map<String, PackInstall> = emptyMap(),
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("name", name)
@@ -75,6 +97,12 @@ data class Settings(
             "effortMap",
             JSONObject().apply {
                 effortMap.forEach { (effort, point) -> put(effort.toString(), point.toJson()) }
+            },
+        )
+        .put(
+            "packs",
+            JSONObject().apply {
+                packs.forEach { (id, install) -> put(id, install.toJson()) }
             },
         )
 
@@ -103,7 +131,18 @@ data class Settings(
                         .mapNotNull { key -> key.toIntOrNull()?.let { it to EffortPoint.fromJson(map.getJSONObject(key)) } }
                         .toMap()
                 } ?: emptyMap(),
+                packs = json.optJSONObject("packs")?.let { map ->
+                    map.keys().asSequence()
+                        .mapNotNull { key -> keyToInstall(key, map) }
+                        .associateBy { it.id }
+                } ?: emptyMap(),
             )
+        }
+
+        private fun keyToInstall(key: String, map: JSONObject): PackInstall? = try {
+            PackInstall.fromJson(key, map.getJSONObject(key))
+        } catch (e: Exception) {
+            null
         }
 
         private fun JSONObject.optNullableString(key: String): String? =

@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,6 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jackwallner.pelojack.BuildConfig
 import com.jackwallner.pelojack.PelojackApp
 import com.jackwallner.pelojack.bike.BikeLink
+import com.jackwallner.pelojack.profile.PackInstall
 import com.jackwallner.pelojack.hr.HeartRateLink
 import com.jackwallner.pelojack.hr.WatchState
 import com.jackwallner.pelojack.hr.watchPermissions
@@ -40,6 +42,8 @@ import com.jackwallner.pelojack.ui.Route
 import com.jackwallner.pelojack.ui.StepperRow
 import com.jackwallner.pelojack.ui.ToggleRow
 import com.jackwallner.pelojack.ui.Type
+import com.jackwallner.pelojack.workout.PackEntry
+import kotlinx.coroutines.launch
 
 private const val SPOTIFY = "com.spotify.music"
 
@@ -93,6 +97,7 @@ fun SettingsScreen(app: PelojackApp, nav: Navigator) {
                     ToggleRow("Auto-follow", "Move the resistance to each segment's target", settings.autoFollow) { v -> update { it.copy(autoFollow = v) } }
                     ToggleRow("ERG mode", "Hold power targets by adjusting resistance for you", settings.erg) { v -> update { it.copy(erg = v) } }
                 }
+                ClassPacksGroup(app, settings.packs)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(24.dp)) {
                 Group("Heart rate") {
@@ -154,6 +159,70 @@ fun SettingsScreen(app: PelojackApp, nav: Navigator) {
                         style = Type.Small,
                     )
                 }
+            }
+        }
+    }
+}
+
+/**
+ * One row per instructor: Download when the pack is not here, Update when it is, and Remove.
+ * The list comes from the packs index, so a pack the rider removed stays in the list.
+ */
+@Composable
+private fun ClassPacksGroup(app: PelojackApp, installed: Map<String, PackInstall>) {
+    val entries by app.packs.entries.collectAsStateWithLifecycle()
+    val busyPack by app.packs.busy.collectAsStateWithLifecycle()
+    val message by app.packs.message.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { app.packs.refresh() }
+
+    // A pack that is on the tablet but no longer in the index still needs its Remove row.
+    val gone = installed.values.filter { install -> entries.none { it.id == install.id } }
+
+    Group("Class packs") {
+        Text(
+            "Classes for one instructor, made from their videos on a computer. Download the packs you " +
+                "like. Check here later to update one, or remove it.",
+            style = Type.Small,
+        )
+        entries.forEach { entry ->
+            Divider()
+            PackRow(app, entry, installed[entry.id], busyPack)
+        }
+        gone.forEach { install ->
+            Divider()
+            PackRow(app, PackEntry(install.id, install.name, install.version, install.classes, "", ""), install, busyPack)
+        }
+        if (entries.isEmpty() && installed.isEmpty()) {
+            Divider()
+            StatusRow("Class packs", message ?: "Reading the list…", Palette.Faint) {
+                QuietButton("Retry", { app.scope.launch { app.packs.refresh() } })
+            }
+        }
+        message?.takeIf { entries.isNotEmpty() || installed.isNotEmpty() }?.let { line ->
+            Spacer(Modifier.height(12.dp))
+            Text(line, style = Type.Small)
+        }
+    }
+}
+
+@Composable
+private fun PackRow(app: PelojackApp, entry: PackEntry, install: PackInstall?, busy: String?) {
+    val working = busy == entry.id
+    val newer = install != null && entry.version > install.version
+    val detail = when {
+        working -> "Downloading…"
+        install == null -> if (entry.classes > 0) "${entry.classes} classes · version ${entry.version}" else "Not downloaded"
+        newer -> "${install.classes} classes · version ${install.version}, version ${entry.version} is ready"
+        else -> "${install.classes} classes · version ${install.version}"
+    }
+    StatusRow(entry.name, detail, if (install != null) Palette.Good else Palette.Faint) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (working) return@Row
+            if (install == null) {
+                QuietButton("Download", { app.scope.launch { app.packs.install(entry) } }, enabled = busy == null)
+            } else {
+                QuietButton("Update", { app.scope.launch { app.packs.install(entry) } }, enabled = busy == null)
+                QuietButton("Remove", { app.scope.launch { app.packs.remove(entry) } }, enabled = busy == null, color = Palette.Bad)
             }
         }
     }

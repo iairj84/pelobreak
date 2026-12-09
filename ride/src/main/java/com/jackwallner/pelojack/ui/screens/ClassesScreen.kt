@@ -49,11 +49,15 @@ fun ClassesScreen(app: PelojackApp, nav: Navigator) {
     var length by rememberSaveable { mutableStateOf(Length.Any) }
     var bookmarkedOnly by rememberSaveable { mutableStateOf(false) }
     var videoOnly by rememberSaveable { mutableStateOf(false) }
+    var instructor by rememberSaveable { mutableStateOf<String?>(null) }
     val history = historyByWorkout(rides)
 
     val categories = workouts.map { it.category }.distinct().sortedBy { it.ordinal }
+    // Only instructors whose pack is downloaded have classes here, so only they get a chip.
+    val instructors = workouts.mapNotNull { it.pack }.distinct().sorted()
     val shown = workouts
         .filter { category == null || it.category.key == category }
+        .filter { instructor == null || it.pack == instructor }
         .filter { length.matches(it.minutes) }
         .filter { !bookmarkedOnly || it.id in settings.bookmarks }
         .filter { !videoOnly || it.video is Video.YouTube }
@@ -65,10 +69,21 @@ fun ClassesScreen(app: PelojackApp, nav: Navigator) {
         actions = { OutlineButton("Create", { nav.push(Route.Builder()) }, icon = Glyphs.Plus) },
     ) {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            item { FilterChip("All", category == null && !bookmarkedOnly && !videoOnly, { category = null; bookmarkedOnly = false; videoOnly = false }) }
+            item {
+                FilterChip("All", category == null && !bookmarkedOnly && !videoOnly && instructor == null, {
+                    category = null; bookmarkedOnly = false; videoOnly = false; instructor = null
+                })
+            }
             item { FilterChip("Bookmarked", bookmarkedOnly, { bookmarkedOnly = !bookmarkedOnly }) }
             item { FilterChip("YouTube", videoOnly, { videoOnly = !videoOnly }) }
             items(categories) { FilterChip(it.label, category == it.key, { category = if (category == it.key) null else it.key }) }
+        }
+        if (instructors.isNotEmpty()) {
+            Spacer(Modifier.height(14.dp))
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                items(instructors) {
+                    FilterChip(it, instructor == it, { instructor = if (instructor == it) null else it }) }
+            }
         }
         Spacer(Modifier.height(14.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -84,7 +99,9 @@ fun ClassesScreen(app: PelojackApp, nav: Navigator) {
             if (shown.isEmpty()) {
                 item(span = { GridItemSpan(3) }) {
                     EmptyState("No classes match", "Try a different filter, or make your own.") {
-                        QuietButton("Clear filters", { category = null; length = Length.Any; bookmarkedOnly = false; videoOnly = false })
+                        QuietButton("Clear filters", {
+                            category = null; length = Length.Any; bookmarkedOnly = false; videoOnly = false; instructor = null
+                        })
                     }
                 }
             }

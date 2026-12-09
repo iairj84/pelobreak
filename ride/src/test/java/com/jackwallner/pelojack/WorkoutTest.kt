@@ -48,6 +48,21 @@ class WorkoutTest {
     }
 
     @Test
+    fun keepsTheInstructorPackName() {
+        val packed = Workout.parse(
+            """
+            {"id": "gcn-test", "name": "20 min Test", "pack": "GCN Training",
+             "segments": [{"name": "Ride", "seconds": 60, "effort": 5}]}
+            """,
+            custom = true,
+        )
+        assertEquals("GCN Training", packed.pack)
+        assertEquals("GCN Training", Workout.parse(packed.toJson().toString(), custom = true).pack)
+        // A built-in class and a class the rider made carry no pack.
+        assertNull(workout.pack)
+    }
+
+    @Test
     fun findsTheSegmentForAnElapsedTime() {
         assertEquals(0, workout.positionAt(0.0)?.index)
         assertEquals(0.5, workout.positionAt(59.5)!!.secondsLeft, 1e-9)

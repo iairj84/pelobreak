@@ -55,6 +55,35 @@ class WorkoutLibrary(private val context: Context) {
         reload()
     }
 
+    /**
+     * Writes a downloaded pack: one class file per class, so the classes need no other loader.
+     * A class the rider already has with the same id is kept, unless it belongs to this pack.
+     * Returns how many files were written.
+     */
+    fun installPack(name: String, classes: List<Workout>): Int {
+        val dir = checkNotNull(workoutsDir) { "storage unavailable" }
+        dir.mkdirs()
+        var written = 0
+        classes.forEach { workout ->
+            val file = File(dir, "${workout.id}.json")
+            val free = !file.exists() || find(workout.id)?.pack == name
+            if (!free) return@forEach
+            file.writeText(workout.toJson().toString(2))
+            written++
+        }
+        reload()
+        return written
+    }
+
+    /** Deletes every class of one pack. Returns how many were removed. */
+    fun removePack(name: String): Int {
+        val dir = workoutsDir ?: return 0
+        val ids = mutableWorkouts.value.filter { it.pack == name }.map { it.id }
+        ids.forEach { id -> File(dir, "$id.json").delete() }
+        reload()
+        return ids.size
+    }
+
     /** Resolves a video file name against the videos folder; addresses pass through. */
     fun videoLocation(video: Video.File): String =
         if (video.location.contains("://")) video.location else File(videosDir, video.location).toURI().toString()

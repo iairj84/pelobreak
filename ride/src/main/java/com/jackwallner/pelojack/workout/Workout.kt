@@ -84,6 +84,11 @@ data class Workout(
     val video: Video? = null,
     /** Made or imported on the tablet, so it can be edited and deleted. */
     val custom: Boolean = false,
+    /**
+     * The instructor pack this class came with, such as "GCN Training", when it was downloaded
+     * in Settings. Null for built-in classes and classes the rider made.
+     */
+    val pack: String? = null,
 ) {
     val totalSeconds: Int = segments.sumOf { it.seconds }
     val minutes: Int get() = (totalSeconds + 30) / 60
@@ -121,6 +126,7 @@ data class Workout(
             is Video.File -> put("video", JSONObject().put("url", video.location))
             null -> Unit
         }
+        pack?.let { put("pack", it) }
         put("segments", JSONArray(segments.map { it.toJson() }))
     }
 
@@ -139,6 +145,7 @@ data class Workout(
                 segments = segments,
                 video = root.optJSONObject("video")?.let(::parseVideo),
                 custom = custom,
+                pack = root.optString("pack").ifBlank { null },
             )
         }
 

@@ -17,6 +17,7 @@ import com.jackwallner.pelojack.profile.SettingsStore
 import com.jackwallner.pelojack.ride.RideController
 import com.jackwallner.pelojack.ride.RidePhase
 import com.jackwallner.pelojack.ride.RideStore
+import com.jackwallner.pelojack.workout.ClassPacks
 import com.jackwallner.pelojack.workout.WorkoutLibrary
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -55,6 +56,8 @@ class PelojackApp : Application() {
         private set
     lateinit var library: WorkoutLibrary
         private set
+    lateinit var packs: ClassPacks
+        private set
     lateinit var ride: RideController
         private set
     lateinit var devLink: DevLink
@@ -82,6 +85,7 @@ class PelojackApp : Application() {
         nowPlaying = NowPlaying(this)
         rides = RideStore(File(filesDir, "rides"))
         library = WorkoutLibrary(this).apply { reload() }
+        packs = ClassPacks(this, library, settings)
         ride = RideController(bike, heartRate, rides, library, settings, scope)
         watch.onWatchJoined = ride::syncWatch
         watch.onBluetoothOn = { bluetoothHeartRate?.resume() }
