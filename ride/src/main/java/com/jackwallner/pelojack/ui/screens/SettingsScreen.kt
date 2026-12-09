@@ -72,6 +72,22 @@ fun SettingsScreen(app: PelojackApp, nav: Navigator) {
                     )
                     StepperRow("Weekly goal", null, settings.weeklyGoal, { v -> update { it.copy(weeklyGoal = v) } }, 1..7, format = { "$it rides" })
                     ToggleRow("Metric units", "Kilometres and kilograms", settings.metric) { v -> update { it.copy(metric = v) } }
+                    Divider()
+                    StatusRow(
+                        title = "Map your Effort",
+                        detail = if (settings.effortMap.isEmpty()) {
+                            "Why: the same effort is easy for one rider and hard for another. Find the resistance " +
+                                "and cadence that match each effort, and a class can ask for an effort instead of a number."
+                        } else {
+                            "${settings.effortMap.size} of 9 efforts saved. Run it again when your fitness changes."
+                        },
+                        color = if (settings.effortMap.isEmpty()) Palette.Faint else Palette.Good,
+                    ) {
+                        QuietButton(
+                            if (settings.effortMap.isEmpty()) "Start" else "Redo",
+                            { nav.push(Route.ClassDetail("pb-effort-map-5")) },
+                        )
+                    }
                 }
                 Group("Riding") {
                     ToggleRow("Auto-follow", "Move the resistance to each segment's target", settings.autoFollow) { v -> update { it.copy(autoFollow = v) } }

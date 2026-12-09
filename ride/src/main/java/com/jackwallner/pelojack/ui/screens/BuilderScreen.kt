@@ -57,6 +57,7 @@ import com.jackwallner.pelojack.ui.clock
 import com.jackwallner.pelojack.ui.displayZone
 import com.jackwallner.pelojack.ui.oneDecimal
 import com.jackwallner.pelojack.workout.Category
+import com.jackwallner.pelojack.workout.EffortZones
 import com.jackwallner.pelojack.workout.PowerZones
 import com.jackwallner.pelojack.workout.Segment
 import com.jackwallner.pelojack.workout.Video
@@ -68,10 +69,16 @@ private val starterSegments = listOf(
     Segment("Cool down", 300, resistance = 25..30, cadence = 75..85),
 )
 
-private enum class TargetKind(val label: String) { Resistance("Resistance"), Zone("Power zone"), Free("Free") }
+private enum class TargetKind(val label: String) {
+    Resistance("Resistance"),
+    Zone("Power zone"),
+    Effort("Effort"),
+    Free("Free"),
+}
 
 private fun Segment.kind() = when {
     zone != null || ftpShare != null -> TargetKind.Zone
+    effort != null -> TargetKind.Effort
     resistance != null -> TargetKind.Resistance
     else -> TargetKind.Free
 }
@@ -234,9 +241,10 @@ private fun SegmentEditor(
                     FilterChip(kind.label, segment.kind() == kind, {
                         onChange(
                             when (kind) {
-                                TargetKind.Resistance -> segment.copy(resistance = segment.resistance ?: 35..40, zone = null, ftpShare = null)
-                                TargetKind.Zone -> segment.copy(zone = segment.zone ?: 2, ftpShare = null, resistance = null)
-                                TargetKind.Free -> segment.copy(resistance = null, zone = null, ftpShare = null)
+                                TargetKind.Resistance -> segment.copy(resistance = segment.resistance ?: 35..40, zone = null, ftpShare = null, effort = null)
+                                TargetKind.Zone -> segment.copy(zone = segment.zone ?: 2, ftpShare = null, resistance = null, effort = null)
+                                TargetKind.Effort -> segment.copy(effort = segment.effort ?: 8, resistance = null, zone = null, ftpShare = null)
+                                TargetKind.Free -> segment.copy(resistance = null, zone = null, ftpShare = null, effort = null)
                             },
                         )
                     })
@@ -259,6 +267,16 @@ private fun SegmentEditor(
                     zone,
                     { onChange(segment.copy(zone = it)) },
                     1..7,
+                )
+            }
+            val effort = segment.effort
+            if (effort != null) {
+                StepperRow(
+                    "Effort $effort",
+                    "${EffortZones.label(effort)}  ·  uses the numbers you saved in Map your Effort",
+                    effort,
+                    { onChange(segment.copy(effort = it)) },
+                    1..10,
                 )
             }
             val cadence = segment.cadence

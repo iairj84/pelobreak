@@ -216,6 +216,7 @@ private fun SegmentRow(start: Int, segment: Segment, ftp: Int) {
 fun segmentTargets(segment: Segment, ftp: Int): String = listOfNotNull(
     segment.zone?.let { zone -> PowerZones.watts(zone, ftp).let { "Zone $zone  ${it.first}–${it.last} W" } }
         ?: segment.ftpShare?.let { "${(it * ftp).toInt()} W" },
+    segment.effort?.let { "Effort $it" },
     segment.resistance?.let { if (it.first == it.last) "R ${it.first}" else "R ${it.first}–${it.last}" },
     segment.cadence?.let { "${it.first}–${it.last} rpm" },
     if (segment.test) "Test" else null,
@@ -224,6 +225,7 @@ fun segmentTargets(segment: Segment, ftp: Int): String = listOfNotNull(
 private fun targetsLine(workout: Workout, ftp: Int): String = when {
     workout.category == Category.FtpTest -> "Ends with an FTP estimate you can save. Your current FTP is $ftp W."
     workout.usesPower -> "Power targets use your FTP of $ftp W. ERG mode holds them for you."
+    workout.segments.any { it.effort != null } -> "Efforts use the numbers you saved in Map your Effort, in Settings."
     workout.segments.any { it.resistance != null } -> "Auto-follow moves the resistance for each segment."
     else -> "Ride it at your own resistance."
 }
