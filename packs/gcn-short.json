@@ -1,0 +1,4668 @@
+{
+  "id": "gcn-short",
+  "name": "GCN Training · 20 min and under",
+  "version": 1,
+  "updated": "2026-12-09",
+  "source": "https://www.youtube.com/@GCNTraining/videos",
+  "classes": [
+    {
+      "id": "gcn-quick-hiit-workout-instant-inferno-18",
+      "name": "18 min Quick HIIT Workout, Instant Inferno",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Introduction & Warm Up",
+          "seconds": 90,
+          "cue": "Introduction & Warm-Up"
+        },
+        {
+          "name": "Building The Effort Level",
+          "seconds": 182,
+          "effort": 3,
+          "cue": "Building the Effort (Level 3–4)"
+        },
+        {
+          "name": "Ramping Up To Level",
+          "seconds": 183,
+          "effort": 5,
+          "cue": "Ramping Up to Level 5"
+        },
+        {
+          "name": "Recover & Reset",
+          "seconds": 67,
+          "cue": "Recover & Reset"
+        },
+        {
+          "name": "Turning Up The Heat",
+          "seconds": 177,
+          "effort": 6,
+          "cue": "Turning Up the Heat (Level 6)"
+        },
+        {
+          "name": "The Final Third",
+          "seconds": 179,
+          "cue": "The Final Third"
+        },
+        {
+          "name": "Pushing The Limit Level",
+          "seconds": 150,
+          "effort": 7,
+          "cue": "Pushing the Limit (Level 7–8)"
+        },
+        {
+          "name": "Warm Down",
+          "seconds": 74,
+          "cue": "Warm Down"
+        }
+      ],
+      "video": {
+        "youtube": "1xuWyHnnPko"
+      }
+    },
+    {
+      "id": "gcn-calorie-burning-cycling-workout-16",
+      "name": "16 min Calorie Burning Cycling Workout",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "endurance",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Ride",
+          "seconds": 10,
+          "cue": "Intro"
+        },
+        {
+          "name": "Warm Up",
+          "seconds": 180,
+          "ftp": 0.79,
+          "cue": "Warm-up: 3min (70-88% FTP)"
+        },
+        {
+          "name": "Ride",
+          "seconds": 120,
+          "ftp": 0.85,
+          "cue": "Base: 2min (85% FTP)"
+        },
+        {
+          "name": "Ride",
+          "seconds": 45,
+          "ftp": 0.78,
+          "cue": "45sec @ 78% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "ftp": 0.96,
+          "cue": "20sec @ 96% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 15,
+          "ftp": 1.06,
+          "cue": "15sec @ 106% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 10,
+          "ftp": 1.16,
+          "cue": "10sec @ 116% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 45,
+          "ftp": 0.78,
+          "cue": "45sec @ 78% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "ftp": 0.98,
+          "cue": "20sec @ 98% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 15,
+          "ftp": 1.08,
+          "cue": "15sec @ 108% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 10,
+          "ftp": 1.18,
+          "cue": "10sec @ 118% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 45,
+          "ftp": 0.78,
+          "cue": "45sec @ 78% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "ftp": 1.0,
+          "cue": "20sec @ 100% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 15,
+          "ftp": 1.1,
+          "cue": "15sec @ 110% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 10,
+          "ftp": 1.2,
+          "cue": "10sec @ 120% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 45,
+          "ftp": 0.78,
+          "cue": "45sec @ 78% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "ftp": 0.96,
+          "cue": "20sec @ 96% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 15,
+          "ftp": 1.06,
+          "cue": "15sec @ 106% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 10,
+          "ftp": 1.16,
+          "cue": "10sec @ 116% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 45,
+          "ftp": 0.78,
+          "cue": "45sec @ 78% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "ftp": 0.98,
+          "cue": "20sec @ 98% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 15,
+          "ftp": 1.08,
+          "cue": "15sec @ 108% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 10,
+          "ftp": 1.18,
+          "cue": "10sec @ 118% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 45,
+          "ftp": 0.78,
+          "cue": "45sec @ 78% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "ftp": 1.0,
+          "cue": "20sec @ 100% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 15,
+          "ftp": 1.1,
+          "cue": "15sec @ 110% FTP"
+        },
+        {
+          "name": "Ride",
+          "seconds": 10,
+          "ftp": 1.2,
+          "cue": "10sec @ 120% FTP"
+        },
+        {
+          "name": "Cool Down",
+          "seconds": 128,
+          "ftp": 0.72,
+          "cue": "Cool-down: 2min (74-70% FTP)"
+        }
+      ],
+      "video": {
+        "youtube": "557ZO8nu08s"
+      }
+    },
+    {
+      "id": "gcn-intense-interval-blast-15",
+      "name": "15 min Intense Interval Blast",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "intervals",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "1 mins @ 2/10 ( rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cue": "1 mins @ 4/10 ( rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cue": "1 mins @ 6/10 ( rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "1 mins @ 2/10 ( rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            117,
+            123
+          ],
+          "cue": "0.5 mins @ 5/10 (105-120 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            117,
+            123
+          ],
+          "cue": "0.5 mins @ 5/10 (105-120 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            117,
+            123
+          ],
+          "cue": "0.5 mins @ 5/10 (105-120 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            117,
+            123
+          ],
+          "cue": "0.5 mins @ 5/10 (105-120 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 95,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1.5 mins @ 2/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "0eq8rMnBKJ4"
+      }
+    },
+    {
+      "id": "gcn-easy-riding-20",
+      "name": "20 min Easy riding",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "endurance",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 30,
+          "effort": 3,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 3/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cadence": [
+            57,
+            63
+          ],
+          "cue": "1 mins @ 5/10 (60 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.25 mins @ 6/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 45,
+          "effort": 3,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.75 mins @ 3/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.25 mins @ 6/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 45,
+          "effort": 3,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.75 mins @ 3/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 60,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 120,
+          "effort": 6,
+          "cadence": [
+            57,
+            63
+          ],
+          "cue": "2 mins @ 6/10 (60 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 60,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 120,
+          "effort": 6,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "2 mins @ 6/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 5/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 5/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 120,
+          "effort": 6,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 6/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 131,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "wjAYieMdQbQ"
+      }
+    },
+    {
+      "id": "gcn-quick-hiit-sprint-workout-20",
+      "name": "20 min Quick HIIT Sprint Workout",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "2 mins @ 3/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 5/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 30,
+          "effort": 7,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.5 mins @ 7/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 5/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "2 mins @ 3/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 8/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 15,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.25 mins @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 8/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 15,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.25 mins @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 8/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 15,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.25 mins @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "2 mins @ 3/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.5 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.5 mins @ 8/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.5 mins @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 3/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.5 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.5 mins @ 8/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 15,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.25 mins @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 67,
+          "effort": 3,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 3/10 (90 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "TO1h5fbOLAA"
+      }
+    },
+    {
+      "id": "gcn-super-high-cadence-sprints-20",
+      "name": "20 min Super High Cadence Sprints!",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 30,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 6/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 120,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 127,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "DtDmBV412Qc"
+      }
+    },
+    {
+      "id": "gcn-elevate-your-climbing-power-20",
+      "name": "20 min Elevate Your Climbing Power!",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "climb",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "0.5 mins @ 6/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "1 mins @ 7/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cadence": [
+            57,
+            63
+          ],
+          "cue": "2 mins @ 7/10 (60 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            57,
+            63
+          ],
+          "cue": "1 mins @ 8/10 (60 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 2/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cadence": [
+            57,
+            63
+          ],
+          "cue": "2 mins @ 7/10 (60 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            57,
+            63
+          ],
+          "cue": "1 mins @ 8/10 (60 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 2/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cadence": [
+            57,
+            63
+          ],
+          "cue": "2 mins @ 7/10 (60 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            57,
+            63
+          ],
+          "cue": "1 mins @ 8/10 (60 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 8/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 98,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1.5 mins @ 2/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "1hWrYLiB4MQ"
+      }
+    },
+    {
+      "id": "gcn-high-power-tempo-with-short-20",
+      "name": "20 min High Power Tempo With Short Sprints!",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 30,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 6/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 30,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 101,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1.5 mins @ 2/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "TN5d6KuOHKU"
+      }
+    },
+    {
+      "id": "gcn-spicy-maximum-minute-efforts-20",
+      "name": "20 min Spicy Maximum Minute Efforts!",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "intervals",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 90,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1.5 mins @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 90,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1.5 mins @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 60,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 120,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "0.5 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 120,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 101,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1.5 mins @ 2/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "wI2_ym9ig1I"
+      }
+    },
+    {
+      "id": "gcn-short-sharp-hard-efforts-20",
+      "name": "20 min Short, Sharp & Hard Efforts",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 120,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 30,
+          "effort": 7,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "30 secs @ 7/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "30 secs @ 8/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "30 secs @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 120,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 120,
+          "effort": 6,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 6/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 120,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "2 mins @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 180,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "3 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "30 secs @ 9/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 30,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 1/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "MM4YwZvmdhs"
+      }
+    },
+    {
+      "id": "gcn-beginner-training-session-20",
+      "name": "20 min Beginner Training Session",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "intervals",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Ride",
+          "seconds": 3,
+          "cue": "Intro"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 120,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 120,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 120,
+          "effort": 6,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 6/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 120,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 120,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 124,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 3/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "Ng7v8lPokx4"
+      }
+    },
+    {
+      "id": "gcn-quick-but-brutal-hiit-15",
+      "name": "15 min Quick But Brutal HIIT",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Ride",
+          "seconds": 3,
+          "cue": "Intro"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 120,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 6/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 min @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "30 secs @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "30 secs @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 min @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 min @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "30 secs @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 30,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 min @ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 96,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min 30 secs @ 2/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "MM6TnN5qvvE"
+      }
+    },
+    {
+      "id": "gcn-team-time-trial-20",
+      "name": "20 min Team Time Trial",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "intervals",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Ride",
+          "seconds": 3,
+          "cue": "Intro"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 3/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 120,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 6/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 120,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 10/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "30 secs @ 5/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 10/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "30 secs @ 5/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 10/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "30 secs @ 5/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 10/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "30 secs @ 5/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "30 secs @ 10/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 30,
+          "effort": 5,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "30 secs @ 5/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 120,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 122,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "CVvL_gfGP6g"
+      }
+    },
+    {
+      "id": "gcn-sprintavals-17",
+      "name": "17 min Sprintavals!",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 120,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 8/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 60,
+          "effort": 9,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 9/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            107,
+            113
+          ],
+          "cue": "10 secs @ 10/10 (110 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 50,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "50 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            107,
+            113
+          ],
+          "cue": "10 secs @ 10/10 (110 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 50,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "50 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            107,
+            113
+          ],
+          "cue": "10 secs @ 10/10 (110 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 50,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "50 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            107,
+            113
+          ],
+          "cue": "10 secs @ 10/10 (110 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 50,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "50 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            107,
+            113
+          ],
+          "cue": "10 secs @ 10/10 (110 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 50,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "50 secs @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cadence": [
+            107,
+            113
+          ],
+          "cue": "30 secs @ 9/10 (110 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 90,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min 30 secs @ 2/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "W31KdfdL-ZY"
+      }
+    },
+    {
+      "id": "gcn-time-is-of-the-essence-15",
+      "name": "15 min Time Is Of The Essence",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Ride",
+          "seconds": 4,
+          "cue": "Intro"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "1 min @ 2/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "1 min @ 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cue": "1 min @ 8/10"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 30,
+          "effort": 4,
+          "cue": "30 secs @ 4/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 10,
+          "effort": 8,
+          "cue": "10 secs @ 8/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 10,
+          "effort": 1,
+          "cue": "10 secs @ 1/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "20 secs @ 8/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cue": "20 secs @ 1/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cue": "30 secs @ 8/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 30,
+          "effort": 1,
+          "cue": "30 secs @ 1/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 40,
+          "effort": 8,
+          "cue": "40 secs @ 8/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 40,
+          "effort": 1,
+          "cue": "40 secs @ 1/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 50,
+          "effort": 8,
+          "cue": "50 secs @ 8/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 50,
+          "effort": 1,
+          "cue": "50 secs @ 1/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cue": "1 min @ 8/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 30,
+          "effort": 1,
+          "cue": "30 secs @ 1/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 120,
+          "effort": 8,
+          "cue": "2 mins @ 8/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cue": "1 min @ 10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 123,
+          "effort": 1,
+          "cue": "2 mins @ 1/10"
+        }
+      ],
+      "video": {
+        "youtube": "QMaf5BTaefA"
+      }
+    },
+    {
+      "id": "gcn-smash-fest-quick-hiit-cycling-15",
+      "name": "15 min Smash Fest!, Quick HIIT Cycling Workout",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 123,
+          "effort": 2,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "2 mins @ 2/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            67,
+            73
+          ],
+          "cue": "1 mins @ 8/10 (70 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cadence": [
+            67,
+            73
+          ],
+          "cue": "0.5 mins @ 8/10 (70 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.5 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 2/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            67,
+            73
+          ],
+          "cue": "1 mins @ 8/10 (70 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cadence": [
+            67,
+            73
+          ],
+          "cue": "0.5 mins @ 8/10 (70 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.5 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 2/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            67,
+            73
+          ],
+          "cue": "1 mins @ 8/10 (70 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "1 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cadence": [
+            67,
+            73
+          ],
+          "cue": "0.5 mins @ 8/10 (70 rpm)"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "0.5 mins @ 6/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 119,
+          "effort": 2,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "2 mins @ 2/10 (90 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "R3wm3-WtzVs"
+      }
+    },
+    {
+      "id": "gcn-hold-your-intensity-20",
+      "name": "20 min Hold Your Intensity",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 1",
+          "seconds": 120,
+          "effort": 1,
+          "cue": "2 mins @ 1/10"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cue": "1 mins @ 4/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 120,
+          "effort": 5,
+          "cue": "2 mins @ 5/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "1 mins @ 2/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cue": "1 mins @ 7/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cue": "2 mins @ 3/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cue": "1 mins @ 7/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cue": "2 mins @ 3/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cue": "1 mins @ 7/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cue": "1 mins @ 3/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cue": "1 mins @ 7/10"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 60,
+          "effort": 9,
+          "cue": "1 mins @ 9/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cue": "2 mins @ 7/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cue": "2 mins @ 3/10"
+        }
+      ],
+      "video": {
+        "youtube": "3ZjSObWjUr8"
+      }
+    },
+    {
+      "id": "gcn-give-me-one-minute-20",
+      "name": "20 min Give Me One Minute",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 63,
+          "effort": 2,
+          "cue": "1 mins @ 2/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 60,
+          "effort": 3,
+          "cue": "1 mins @ 3/10"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cue": "1 mins @ 4/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cue": "1 mins @ 6/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cue": "1 mins @ 8/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "1 mins @ 2/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cue": "1 mins @ 7/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "1 mins @ 2/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cue": "1 mins @ 7/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "1 mins @ 2/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cue": "1 mins @ 10/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cue": "1 mins @ 7/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cue": "1 mins @ 10/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cue": "1 mins @ 7/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cue": "1 mins @ 10/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "1 mins @ 2/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cue": "1 mins @ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "1 mins @ 2/10"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 60,
+          "effort": 9,
+          "cue": "1 mins @ 9/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 61,
+          "effort": 1,
+          "cue": "1 mins @ 1/10"
+        }
+      ],
+      "video": {
+        "youtube": "KOBa3W7EaLU"
+      }
+    },
+    {
+      "id": "gcn-max-effort-up-overs-20",
+      "name": "20 min Max Effort Up & Overs",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 5/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 180,
+          "effort": 10,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "3 mins @ 10/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 60,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 180,
+          "effort": 10,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "3 mins @ 10/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 60,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "1 min @ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 180,
+          "effort": 10,
+          "cadence": [
+            97,
+            103
+          ],
+          "cue": "3 mins @ 10/10 (100 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 123,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "2 mins @ 1/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "RcSOHF2YI7k"
+      }
+    },
+    {
+      "id": "gcn-10-on-20-off-max-17",
+      "name": "17 min 10 On 20 Off Max Sprints, Indoor Cycling",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 2/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 4/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 60,
+          "effort": 7,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 7/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cadence": [
+            82,
+            88
+          ],
+          "cue": "@ 8/10 (85 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 60,
+          "effort": 1,
+          "cadence": [
+            72,
+            78
+          ],
+          "cue": "@ 1/10 (75 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 10,
+          "effort": 10,
+          "cadence": [
+            87,
+            93
+          ],
+          "cue": "@ 10/10 (90 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 20,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 120,
+          "effort": 1,
+          "cadence": [
+            77,
+            83
+          ],
+          "cue": "@ 1/10 (80 rpm)"
+        }
+      ],
+      "video": {
+        "youtube": "In31XUj9Z7o"
+      }
+    },
+    {
+      "id": "gcn-crit-sprints-fat-burning-hiit-20",
+      "name": "20 min Crit Sprints, Fat Burning HIIT Indoor Cycling",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cue": "@ 3/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 120,
+          "effort": 5,
+          "cue": "@ 5/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 30,
+          "effort": 1,
+          "cue": "@ 1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cue": "@ 3/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 180,
+          "effort": 7,
+          "cue": "@ 7/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 39,
+          "effort": 1,
+          "cue": "@ 1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cue": "@ 3/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 60,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 120,
+          "effort": 1,
+          "cue": "@ 1/10"
+        }
+      ],
+      "video": {
+        "youtube": "bqwicZO3zTo"
+      }
+    },
+    {
+      "id": "gcn-to-work-on-your-cadence-20",
+      "name": "20 min To Work On Your Cadence, GCN Indoor Cycling",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "intervals",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cue": "@ 4/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cue": "@ 9/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 15,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 180,
+          "effort": 2,
+          "cue": "@ 2/10"
+        }
+      ],
+      "video": {
+        "youtube": "hpRAEGb5R7I"
+      }
+    },
+    {
+      "id": "gcn-strength-workout-indoor-cycling-hiit-15",
+      "name": "15 min Strength Workout, Indoor Cycling HIIT Session",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 60,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 30,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cue": "@ 2/10"
+        }
+      ],
+      "video": {
+        "youtube": "rMSdbESPpHA"
+      }
+    },
+    {
+      "id": "gcn-hiit-feel-the-burn-indoor-21",
+      "name": "21 min HIIT Feel The Burn!, Indoor Cycling Workout",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 120,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 20,
+          "effort": 6,
+          "cue": "@ 6/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "@ 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "@ 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 120,
+          "effort": 4,
+          "cue": "@ 4/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "@ 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "@ 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 120,
+          "effort": 4,
+          "cue": "@ 4/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "@ 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "@ 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 120,
+          "effort": 4,
+          "cue": "@ 4/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "@ 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "@ 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 20,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 60,
+          "effort": 1,
+          "cue": "@ 1/10"
+        }
+      ],
+      "video": {
+        "youtube": "lwuFoUHxHJ0"
+      }
+    },
+    {
+      "id": "gcn-30-sec-on-2-min-20",
+      "name": "20 min 30 Sec. On 2 Min. Off, Manon's Favourite",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "intervals",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        },
+        {
+          "name": "Effort 4",
+          "seconds": 60,
+          "effort": 4,
+          "cue": "@ 4/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 60,
+          "effort": 8,
+          "cue": "@ 8/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 60,
+          "effort": 1,
+          "cue": "@ 1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cue": "@ 7/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cue": "@ 7/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cue": "@ 7/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cue": "@ 7/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cue": "@ 7/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "@ 10/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 120,
+          "effort": 7,
+          "cue": "@ 7/10"
+        },
+        {
+          "name": "Effort 2",
+          "seconds": 60,
+          "effort": 2,
+          "cue": "@ 2/10"
+        }
+      ],
+      "video": {
+        "youtube": "iotN5_6qNqQ"
+      }
+    },
+    {
+      "id": "gcn-short-20-minute-sprint-blitz-20",
+      "name": "20 min Short 20 Minute Sprint Blitz! Indoor Cycling",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 2",
+          "seconds": 62,
+          "effort": 2,
+          "cue": "2/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 65,
+          "effort": 5,
+          "cue": "5/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 63,
+          "effort": 3,
+          "cue": "3/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 15,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 45,
+          "effort": 1,
+          "cue": "1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 15,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 45,
+          "effort": 1,
+          "cue": "1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 15,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 45,
+          "effort": 1,
+          "cue": "1/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 126,
+          "effort": 6,
+          "cue": "6/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 30,
+          "effort": 1,
+          "cue": "1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 30,
+          "effort": 1,
+          "cue": "1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 30,
+          "effort": 1,
+          "cue": "1/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 126,
+          "effort": 6,
+          "cue": "6/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 45,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 15,
+          "effort": 1,
+          "cue": "1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 45,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 15,
+          "effort": 1,
+          "cue": "1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 45,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 105,
+          "effort": 1,
+          "cue": "45 sec 1/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "10/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 121,
+          "effort": 1,
+          "cue": "1/10"
+        }
+      ],
+      "video": {
+        "youtube": "vzI7WGSAA64"
+      }
+    },
+    {
+      "id": "gcn-sprint-into-the-effort-gcn-20",
+      "name": "20 min Sprint Into The Effort, GCN Training Session",
+      "description": "Plan read from the class description. Check each segment before you ride.",
+      "category": "hiit",
+      "pack": "GCN Training · 20 min and under",
+      "segments": [
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cue": "- 3/10"
+        },
+        {
+          "name": "Effort 5",
+          "seconds": 60,
+          "effort": 5,
+          "cue": "- 5/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cue": "- 8/10"
+        },
+        {
+          "name": "Effort 6",
+          "seconds": 180,
+          "effort": 6,
+          "cue": "- 6/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cue": "- 3/10"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cue": "- 9/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 180,
+          "effort": 7,
+          "cue": "- 7/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 120,
+          "effort": 3,
+          "cue": "- 3/10"
+        },
+        {
+          "name": "Effort 9",
+          "seconds": 30,
+          "effort": 9,
+          "cue": "- 9/10"
+        },
+        {
+          "name": "Effort 3",
+          "seconds": 30,
+          "effort": 3,
+          "cue": "- 3/10"
+        },
+        {
+          "name": "Effort 8",
+          "seconds": 30,
+          "effort": 8,
+          "cue": "- 8/10"
+        },
+        {
+          "name": "Effort 10",
+          "seconds": 30,
+          "effort": 10,
+          "cue": "- 10/10"
+        },
+        {
+          "name": "Effort 7",
+          "seconds": 180,
+          "effort": 7,
+          "cue": "- 7/10"
+        },
+        {
+          "name": "Effort 1",
+          "seconds": 60,
+          "effort": 1,
+          "cue": "- 1/10"
+        }
+      ],
+      "video": {
+        "youtube": "Eq3UhtJKinQ"
+      }
+    }
+  ]
+}
