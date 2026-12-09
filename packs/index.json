@@ -1,6 +1,15 @@
 {
   "packs": [
     {
+      "id": "kaleigh-short",
+      "name": "Kaleigh Cohen · Up to 25 min",
+      "version": 1,
+      "classes": 37,
+      "updated": "2026-12-09",
+      "file": "kaleigh-short.json",
+      "source": "https://www.youtube.com/@kaleigh/videos"
+    },
+    {
       "id": "gcn-long",
       "name": "GCN Training · Over 20 min",
       "version": 1,

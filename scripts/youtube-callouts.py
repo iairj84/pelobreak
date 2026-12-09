@@ -38,12 +38,14 @@ class instead of efforts.
 """
 
 import argparse
+import datetime
 import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
+import time
 
 # A one-to-ten effort scale, mapped to the bike's knob. The steps come from what
 # instructors publish: six is "moderately light", eight is "moderately heavy",
@@ -76,25 +78,40 @@ NAMES = [
 
 # ---------------------------------------------------------------- captions ---
 
-def fetch_captions(url, keep_dir=None):
-    """Download the English captions as JSON3 and return the file path."""
-    if not url:
-        sys.exit("Give a YouTube link, or --transcript with captions you already have.")
-    out_dir = keep_dir or tempfile.mkdtemp(prefix="pb-captions-")
+def fetch_captions_file(url, out_dir, quiet=False):
+    """Download the English captions into out_dir. Returns (path or None, error text).
+
+    A copy already in out_dir is used again, so a second run of a pack costs no
+    requests for the videos it read before.
+    """
     os.makedirs(out_dir, exist_ok=True)
+    for name in sorted(os.listdir(out_dir)):
+        if name.startswith("captions."):
+            return os.path.join(out_dir, name), ""
     command = [
         sys.executable, "-m", "yt_dlp",
         "--skip-download", "--write-auto-subs", "--write-subs",
         "--sub-langs", "en.*", "--sub-format", "json3/vtt/best",
         "-o", os.path.join(out_dir, "captions.%(ext)s"), url,
     ]
-    print("Reading the captions from YouTube ...")
+    if not quiet:
+        print("Reading the captions from YouTube ...")
     result = subprocess.run(command, capture_output=True, text=True, errors="replace")
     files = sorted(name for name in os.listdir(out_dir) if name.startswith("captions."))
     if files:
-        return os.path.join(out_dir, files[0])
+        return os.path.join(out_dir, files[0]), ""
     tail = (result.stderr or result.stdout).strip().splitlines()[-6:]
-    sys.exit("yt-dlp found no English captions for this video:\n  " + "\n  ".join(tail))
+    return None, "\n  ".join(tail)
+
+
+def fetch_captions(url, keep_dir=None):
+    """Download the English captions as JSON3 and return the file path."""
+    if not url:
+        sys.exit("Give a YouTube link, or --transcript with captions you already have.")
+    path, error = fetch_captions_file(url, keep_dir or tempfile.mkdtemp(prefix="pb-captions-"))
+    if path:
+        return path
+    sys.exit("yt-dlp found no English captions for this video:\n  " + error)
 
 
 def video_duration(url):
@@ -206,7 +223,8 @@ def read_targets(text):
     # "4 3 2 1" is a countdown, "1 2" is a pedal stroke, "45 seconds" a duration
     # and "95 percent" a heart rate. None of them is a gear.
     text = re.sub(r"\b\d+(?:st|nd|rd|th)\b", " ", text)          # "third one" is not a gear
-    text = re.sub(r"\b\d\b(?:\s+\d\b)+", " ", text)
+    # A countdown, with or without "and" between the numbers: "four three two and one".
+    text = re.sub(r"\b\d\b(?:\s*,?\s*(?:and\s+)?\d\b)+", " ", text)
     text = re.sub(r"\b\d{1,3}\s*(seconds?|minutes?|secs?|mins?|percent|to go)\b", " ", text)
 
     name = read_name(text)
@@ -254,7 +272,9 @@ def read_cadence(text):
 
 
 # A bare number is only a gear when no noun makes it something else.
-NOT_A_GEAR = re.compile(r"\b(?:thing|things|song|songs|second|seconds|minute|minutes|more|percent|time|times|way|ways|set|sets|round|rounds)\b")
+NOT_A_GEAR = re.compile(
+    r"\b(?:thing|things|song|songs|second|seconds|minute|minutes|more|percent|time|times|way|ways"
+    r"|set|sets|round|rounds|stomp|stomps|thirds|count|counts|pedal|pedals|breath|breaths)\b")
 
 
 def is_drill(text, weak=True):
@@ -358,6 +378,13 @@ def build(callout_list, end_seconds, min_seconds):
             continue
 
         if kind == "res":
+            # A one-to-ten class cannot hold a gear of thirty, so a number that big
+            # is something else in the sentence (a song, a time) and is dropped.
+            # A step bigger than three is read the same way.
+            if small and value[0] in ("set", "range") and not all(1 <= number <= 10 for number in value[1:]):
+                continue
+            if small and value[0] == "add" and abs(value[1]) > 3:
+                continue
             effort = None
             if value[0] == "set":
                 # A spoken gear is one number, but the knob has room, so give the
@@ -380,6 +407,7 @@ def build(callout_list, end_seconds, min_seconds):
                 if small:
                     effort = max(1, min(10, (current["effort"] or 5) + value[1]))
                 conf = "relative"
+            effort = max(1, min(10, effort)) if effort else effort
             if (current["knob"], current["effort"]) != ((low, high), effort):
                 current = advance(current, seconds, min_seconds, close_at,
                                   knob=(low, high), effort=effort, conf=conf, spoken=spoken)
@@ -491,9 +519,233 @@ def as_class(segments, name, class_id, use_effort=True, video_id="", category="c
     return data
 
 
+# ------------------------------------------------------------------- packs ---
+
+# A video is not a ride when its title names one of these, unless it also says
+# "cycling workout" or "cycling class".
+NOT_A_RIDE = (
+    "strength", "dumbbell", "full body", "core", "abs", "oblique", "arms", "glute",
+    "upper body", "lower body", "stretch", "mobility", "yoga", "pilates", "kettlebell",
+    "gift", "recipe", "stew", "guide", "set up", "setup", "how to", "tutorial",
+    "review", "tips", "mistakes", "explained",
+)
+IS_A_RIDE = re.compile(r"cycling|cycle|ride|spin|bike|resistance|seated|climb|sprint|hiit|metcon")
+
+PACK_CATEGORIES = [
+    ("hiit", ("hiit", "tabata", "sprint", "metcon", "anaerobic")),
+    ("climb", ("climb", "hill")),
+    ("intervals", ("interval", "pyramid", "circuit", "superset", "trise", "threshold")),
+    ("endurance", ("endurance", "steady", "fat burn", "calorie", "recovery", "beginner")),
+]
+
+
+def slug(text):
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", text.lower())).strip("-")
+
+
+def channel_rides(channel_url, limit):
+    """[(video_id, views, seconds, title)] from a channel's Videos tab, newest first."""
+    url = channel_url if channel_url.rstrip("/").endswith("videos") else channel_url.rstrip("/") + "/videos"
+    result = subprocess.run(
+        [sys.executable, "-m", "yt_dlp", "--flat-playlist", "--playlist-end", str(limit),
+         "--print", "%(id)s|%(view_count)s|%(duration)s|%(title)s", url],
+        capture_output=True, text=True, errors="replace",
+    )
+    found = []
+    for line in result.stdout.splitlines():
+        parts = line.split("|", 3)
+        if len(parts) != 4 or not re.fullmatch(r"[A-Za-z0-9_-]{11}", parts[0]):
+            continue
+        try:
+            found.append((parts[0], int(parts[1] or 0), int(parts[2]), parts[3].strip()))
+        except ValueError:
+            continue
+    if not found:
+        sys.exit("Could not list that channel. Check the link.")
+    return found
+
+
+def is_ride(title):
+    text = title.lower()
+    if any(word in text for word in NOT_A_RIDE) and "cycling workout" not in text and "cycling class" not in text:
+        return False
+    return bool(IS_A_RIDE.search(text))
+
+
+def pack_title(title):
+    """The class name without the length words, which the class carries itself."""
+    short = re.sub(r"^\s*\d{1,3}\s*[- ]?\s*(?:min|mins|minute|minutes)\b[\s:-]*", "", title, flags=re.I)
+    pieces = [piece.strip(" ,") for piece in re.split(r"\s*[|]\s*|,\s*", short)]
+    pieces = [piece for piece in pieces if piece and not re.match(
+        r"^\d{1,3}\s*[- ]?\s*(?:min|mins|minute|minutes)\b", piece, re.I)]
+    short = ", ".join(pieces).strip(" ,") or title
+    if len(short) > 46:
+        short = short[:46].rsplit(" ", 1)[0].rstrip(" ,")
+    return short
+
+
+def category_for(title):
+    text = title.lower()
+    for key, words in PACK_CATEGORIES:
+        if any(word in text for word in words):
+            return key
+    return "intervals"
+
+
+def review_flags(segments, duration):
+    """What a reader should look at before this class ships."""
+    flags = []
+    if len(segments) < 8:
+        flags.append("%d segments only" % len(segments))
+    geared = [segment for segment in segments if segment["knob"]]
+    if len(geared) * 10 < len(segments) * 7:
+        flags.append("gear on %d of %d segments" % (len(geared), len(segments)))
+    longest = max(segments, key=lambda segment: segment["seconds"])
+    if longest["seconds"] > 360:
+        flags.append("%s-%s runs %s with one callout" % (
+            clock(longest["start"]), clock(longest["end"]), short("%d min" % (longest["seconds"] // 60), 20)))
+    if segments and not segments[0]["knob"] and (geared[0]["start"] if geared else duration) > 300:
+        flags.append("no gear before %s" % clock(geared[0]["start"] if geared else duration))
+    for before, after in zip(segments, segments[1:]):
+        if before["effort"] and after["effort"] and abs(before["effort"] - after["effort"]) >= 4:
+            flags.append("effort %d to %d at %s" % (
+                before["effort"], after["effort"], clock(after["start"])))
+    return flags
+
+
+def build_pack(args):
+    """Read the top rides of a channel and write them as one pack."""
+    listing = channel_rides(args.channel, args.list_limit)
+    rides = [item for item in listing if is_ride(item[3]) and item[2] >= 300]
+    limit = args.max_minutes * 60 + args.slack
+    rides = [item for item in rides if item[2] <= limit]
+    rides.sort(key=lambda item: -item[1])
+    chosen = rides[:args.top] if args.top else rides
+    print("%d videos listed, %d rides, %d chosen (views %s down to %s)" % (
+        len(listing), len(rides), len(chosen),
+        "%dk" % (chosen[0][1] // 1000) if chosen else "-",
+        "%dk" % (chosen[-1][1] // 1000) if chosen else "-"))
+
+    prefix = args.pack_id.split("-")[0]
+    classes, skipped, flagged = [], [], []
+    for number, (video_id, views, seconds, title) in enumerate(chosen, start=1):
+        cache = os.path.join(args.cache, video_id)
+        path, error = fetch_captions_file("https://www.youtube.com/watch?v=" + video_id, cache, quiet=True)
+        attempt = 0
+        while not path and attempt < args.retries and "429" in error:
+            attempt += 1
+            print("  %2d. %-46s YouTube is busy, waiting %ds" % (number, title[:46], args.retry_wait), flush=True)
+            time.sleep(args.retry_wait)
+            path, error = fetch_captions_file("https://www.youtube.com/watch?v=" + video_id, cache, quiet=True)
+        if not path:
+            skipped.append((title, "no captions: " + error.splitlines()[-1][:60] if error else "no captions"))
+            print("  %2d. %-46s no captions" % (number, title[:46]), flush=True)
+            time.sleep(args.sleep)
+            continue
+
+        lines = read_transcript(path)
+        segments = build(callouts(lines), seconds, args.min_seconds)
+        geared = sum(1 for segment in segments if segment["knob"])
+        if len(segments) < args.min_segments or geared < len(segments) // 2:
+            skipped.append((title, "%d segments, gear on %d" % (len(segments), geared)))
+            print("  %2d. %-46s too few targets" % (number, title[:46]), flush=True)
+            time.sleep(args.sleep)
+            continue
+
+        minutes = sum(segment["seconds"] for segment in segments) // 60
+        name = "%d min %s" % (minutes, pack_title(title))
+        class_id = "%s-%s-%d" % (prefix, "-".join(slug(pack_title(title)).split("-")[:5]).strip("-"), minutes)
+        built = as_class(segments, name, class_id, use_effort=not args.resistance,
+                         video_id=video_id, category=category_for(title))
+        built["description"] = "Targets read from the class captions. Check each segment before you ride."
+        built["pack"] = args.name
+        built["views"] = views
+        if any(other["id"] == class_id for other in classes):
+            skipped.append((title, "same id as an earlier class"))
+            print("  %2d. %-46s id clash" % (number, title[:46]), flush=True)
+            continue
+        classes.append(built)
+        flags = review_flags(segments, seconds)
+        if flags:
+            flagged.append((built, segments, flags))
+        print("  %2d. %-46s %2d seg  %2d min  gear %d%%%s" % (
+            number, built["name"][:46], len(segments), minutes, round(100 * geared / len(segments)),
+            "  REVIEW" if flags else ""), flush=True)
+        time.sleep(args.sleep)
+
+    if not classes:
+        sys.exit("No class came out of these videos.")
+
+    review_path = os.path.join(args.cache, "review-%s.txt" % args.pack_id)
+    with open(review_path, "w", encoding="utf-8") as handle:
+        for built, segments, flags in flagged:
+            handle.write("\n=== %s  (%s)\n" % (built["name"], built.get("video", {}).get("youtube", "")))
+            for line in flags:
+                handle.write("    ! %s\n" % line)
+            handle.write("    %-13s %-9s %-12s %-8s %-9s %s\n" % ("TIME", "SEGMENT", "GEAR", "CADENCE", "CONF", "SPOKEN"))
+            for line in grid(segments):
+                handle.write("    %s\n" % line)
+
+    pack = {
+        "id": args.pack_id,
+        "name": args.name,
+        "version": args.version,
+        "updated": datetime.date.today().isoformat(),
+        "source": args.channel,
+        "classes": classes,
+    }
+    entry = {
+        "id": args.pack_id, "name": args.name, "version": args.version,
+        "classes": len(classes), "updated": pack["updated"],
+        "file": "%s.json" % args.pack_id, "source": args.channel,
+    }
+    index_path = os.path.join(args.out, "index.json")
+    index = {"packs": []}
+    if os.path.exists(index_path):
+        with open(index_path, encoding="utf-8") as handle:
+            index = json.load(handle)
+    previous = next((item for item in index.get("packs", []) if item.get("id") == args.pack_id), None)
+    if not args.version:
+        pack["version"] = entry["version"] = (previous or {}).get("version", 0) + 1
+    index["packs"] = [item for item in index.get("packs", []) if item.get("id") != args.pack_id]
+    index["packs"].insert(0, entry)
+
+    print("\n%s: %d classes, %d segments, version %d" % (
+        args.name, len(classes), sum(len(item["segments"]) for item in classes), pack["version"]))
+    for title, reason in skipped:
+        print("  skipped  %-46s %s" % (title[:46], reason))
+    print("  %d class(es) need a look: %s" % (len(flagged), review_path))
+    if args.dry_run:
+        print("\nDry run: nothing written.")
+        return
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "%s.json" % args.pack_id), "w", encoding="utf-8") as handle:
+        json.dump(pack, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+    with open(index_path, "w", encoding="utf-8") as handle:
+        json.dump(index, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+    print("Wrote packs/%s.json and %s" % (args.pack_id, index_path))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Read a YouTube class's captions and set its targets.")
     parser.add_argument("url", nargs="?", help="YouTube link or video id")
+    parser.add_argument("--channel", help="build a whole pack from a channel link, e.g. https://www.youtube.com/@kaleigh/videos")
+    parser.add_argument("--pack-id", default="", help="pack id for --channel, e.g. kaleigh-short")
+    parser.add_argument("--top", type=int, default=45, help="--channel: how many of the most watched rides to read")
+    parser.add_argument("--max-minutes", type=float, default=25, help="--channel: longest ride to take, in minutes")
+    parser.add_argument("--slack", type=int, default=90, help="--channel: seconds a ride may run over --max-minutes")
+    parser.add_argument("--list-limit", type=int, default=900, help="--channel: how many videos to list")
+    parser.add_argument("--min-segments", type=int, default=8, help="--channel: fewest segments a class may have")
+    parser.add_argument("--out", default="packs", help="--channel: folder for the pack and its index")
+    parser.add_argument("--cache", default=os.path.join(tempfile.gettempdir(), "pb-captions"),
+                        help="--channel: folder for downloaded captions, kept for the next run")
+    parser.add_argument("--sleep", type=float, default=4, help="--channel: seconds to wait between videos")
+    parser.add_argument("--retries", type=int, default=3, help="--channel: tries per video when YouTube says 429")
+    parser.add_argument("--retry-wait", type=int, default=40, help="--channel: seconds to wait before a retry")
+    parser.add_argument("--version", type=int, default=0, help="--channel: pack version; one more than the last by default")
+    parser.add_argument("--dry-run", action="store_true", help="print what was found, write nothing")
     parser.add_argument("--transcript", help="captions you already have (json3, vtt or srt)")
     parser.add_argument("--name", default="", help='class name; first two words must be "<minutes> min"')
     parser.add_argument("--id", dest="class_id", default="", help="class id (file name without .json)")
@@ -506,6 +758,12 @@ def main():
     parser.add_argument("--category", default="custom",
                         help="class category; a built-in class must not be custom")
     args = parser.parse_args()
+
+    if args.channel:
+        if not args.pack_id or not args.name:
+            sys.exit("Give --pack-id and --name with --channel.")
+        build_pack(args)
+        return
 
     lines = read_transcript(args.transcript) if args.transcript else read_transcript(fetch_captions(args.url))
     if not lines:
