@@ -2,6 +2,7 @@ package app.pelobreak.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
@@ -25,7 +26,11 @@ class UpdateChecker(
 ) {
 
     suspend fun latest(): RemoteRelease? = withContext(Dispatchers.IO) {
-        val connection = (URL("https://api.github.com/repos/$repo/releases/latest").openConnection()
+        // The newest release is often the bike app alone, which carries no phone build. So
+        // the list is read and the newest release that does carry one is the answer: a bike
+        // release must not hide a phone update, and the phone must not be offered the bike's
+        // file. One request either way.
+        val connection = (URL("https://api.github.com/repos/$repo/releases?per_page=30").openConnection()
             as HttpURLConnection).apply {
             instanceFollowRedirects = true
             connectTimeout = 10_000
@@ -36,24 +41,28 @@ class UpdateChecker(
         try {
             if (connection.responseCode !in 200..299) return@withContext null
             val body = connection.inputStream.bufferedReader().use { it.readText() }
-            val json = JSONObject(body)
+            val releases = JSONArray(body)
 
-            val tag = json.optString("tag_name").trim().removePrefix("v")
-            if (tag.isBlank()) return@withContext null
+            for (index in 0 until releases.length()) {
+                val json = releases.optJSONObject(index) ?: continue
+                if (json.optBoolean("draft") || json.optBoolean("prerelease")) continue
+                val tag = json.optString("tag_name").trim().removePrefix("v")
+                if (tag.isBlank()) continue
 
-            val assets = json.optJSONArray("assets") ?: return@withContext null
-            for (index in 0 until assets.length()) {
-                val asset = assets.getJSONObject(index)
-                val name = asset.optString("name")
-                if (!name.endsWith(".apk", ignoreCase = true)) continue
-                // A release also carries the bike app. This is the phone asking, so it takes
-                // the phone's file and never the bike's.
-                if (name.contains("Ride", ignoreCase = true)) continue
-                return@withContext RemoteRelease(
-                    versionName = tag,
-                    downloadUrl = asset.getString("browser_download_url"),
-                    sizeBytes = asset.optLong("size")
-                )
+                val assets = json.optJSONArray("assets") ?: continue
+                for (assetIndex in 0 until assets.length()) {
+                    val asset = assets.getJSONObject(assetIndex)
+                    val name = asset.optString("name")
+                    if (!name.endsWith(".apk", ignoreCase = true)) continue
+                    // A release also carries the bike app. This is the phone asking, so it
+                    // takes the phone's file and never the bike's.
+                    if (name.contains("Ride", ignoreCase = true)) continue
+                    return@withContext RemoteRelease(
+                        versionName = tag,
+                        downloadUrl = asset.getString("browser_download_url"),
+                        sizeBytes = asset.optLong("size")
+                    )
+                }
             }
             null
         } catch (_: Throwable) {

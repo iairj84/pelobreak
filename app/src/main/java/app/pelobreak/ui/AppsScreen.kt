@@ -171,16 +171,18 @@ fun AppsScreen(vm: PeloBreakViewModel) {
                 style = MaterialTheme.typography.bodyMedium
             )
             Spacer(Modifier.height(10.dp))
+            // A bike that already starts on PeloBreak Home still needs a way to take a
+            // newer copy of it, so the button stays live and sends the copy in this build.
             SecondaryButton(
                 text = when {
                     ui.homeBusy -> "Sending…"
-                    homeIsHome -> "It is the bike's home screen"
+                    homeIsHome -> "Send it again"
                     legacyIsHome -> "Replace the old home screen"
                     homeInstalled -> "Make it the bike's Home"
                     else -> "Install PeloBreak Home as Home"
                 },
                 onClick = vm::sendHomeApp,
-                enabled = !ui.homeBusy && !homeIsHome && ui.bikeInfo != null,
+                enabled = !ui.homeBusy && ui.bikeInfo != null,
                 modifier = Modifier.fillMaxWidth()
             )
             if (ui.homeSendMessage != null) {

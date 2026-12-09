@@ -54,9 +54,19 @@ class UpdateWatch(private val context: Context) {
     private val prefs = context.getSharedPreferences("updates", Context.MODE_PRIVATE)
     private val main = Handler(Looper.getMainLooper())
 
-    /** Whether enough time has passed to look again. A fresh bike has never looked. */
+    /**
+     * Whether enough time has passed to look again. A fresh bike has never looked, and a
+     * bike that has just taken a new build of this app looks at once: otherwise a fix to
+     * this check could sit unseen for twelve hours after it arrived.
+     */
     fun due(now: Long = System.currentTimeMillis()): Boolean =
-        now - prefs.getLong(KEY_CHECKED, 0L) >= INTERVAL
+        prefs.getInt(KEY_VERSION, 0) != ownVersionCode() ||
+            now - prefs.getLong(KEY_CHECKED, 0L) >= INTERVAL
+
+    private fun ownVersionCode(): Int = runCatching {
+        val info = context.packageManager.getPackageInfo(context.packageName, 0)
+        if (Build.VERSION.SDK_INT >= 28) info.longVersionCode.toInt() else @Suppress("DEPRECATION") info.versionCode
+    }.getOrDefault(0)
 
     /**
      * Looks for newer builds of the apps that are actually on the bike. The answer is
@@ -81,6 +91,7 @@ class UpdateWatch(private val context: Context) {
             val now = System.currentTimeMillis()
             prefs.edit()
                 .putLong(KEY_CHECKED, if (reached) now else now - INTERVAL + RETRY)
+                .putInt(KEY_VERSION, ownVersionCode())
                 .apply()
 
             val visible = found.filterNot(::isSnoozed)
@@ -323,6 +334,7 @@ class UpdateWatch(private val context: Context) {
         const val INTERVAL = 12L * 60 * 60 * 1000
         const val RETRY = 10L * 60 * 1000
         const val KEY_CHECKED = "checked"
+        const val KEY_VERSION = "version"
         const val KEY_SNOOZED = "snoozed"
         const val KEY_FOUND = "found"
     }
