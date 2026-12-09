@@ -266,12 +266,13 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
                 session.fsync(output)
             }
             val answer = Intent(ACTION_INSTALL_ANSWER).setPackage(context.packageName)
-            val pending = PendingIntent.getBroadcast(
-                context,
-                0,
-                answer,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
+            // Android writes the outcome into this intent before it sends it, so the receiver
+            // has to be mutable on Android 12 and later. An immutable one is refused before
+            // the install starts: "the commit() status receiver should come from a mutable
+            // PendingIntent".
+            val flags = PendingIntent.FLAG_UPDATE_CURRENT or
+                (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
+            val pending = PendingIntent.getBroadcast(context, 0, answer, flags)
             session.commit(pending.intentSender)
         }
     }

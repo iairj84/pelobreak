@@ -12,8 +12,10 @@ android {
         applicationId = "app.pelobreak"
         minSdk = 26
         targetSdk = 36
-        versionCode = 58
-        versionName = "0.8.26"
+        // scripts/release.sh sets these for the release it is building. The fallback is
+        // the last phone release, so a hand build still says something true.
+        versionCode = (System.getenv("APP_VERSION_CODE") ?: "827").toInt()
+        versionName = System.getenv("APP_VERSION") ?: "0.8.27"
 
         vectorDrawables {
             useSupportLibrary = true

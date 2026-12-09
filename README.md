@@ -128,8 +128,12 @@ keeps its setup, and **Check my bike** finds what is still in place.
 Requires JDK 21, Android SDK platform 37.2, build-tools 37.0.0, and
 `PELOBREAK_KEYSTORE_PASS` in the environment.
 
+The phone app and the bike app release apart, so the script takes the app to build:
+
 ```sh
-PELOBREAK_KEYSTORE_PASS=… ./scripts/release.sh
+PELOBREAK_KEYSTORE_PASS=… ./scripts/release.sh phone   # the phone app
+PELOBREAK_KEYSTORE_PASS=… ./scripts/release.sh ride    # the bike app alone
+PELOBREAK_KEYSTORE_PASS=… ./scripts/release.sh both    # a change that touches both
 ```
 
 By hand, that is:
