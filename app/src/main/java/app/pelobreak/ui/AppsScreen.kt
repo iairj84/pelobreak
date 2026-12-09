@@ -134,6 +134,10 @@ fun AppsScreen(vm: PeloBreakViewModel) {
         // so a bike that already has a home screen needs this button.
         val homeInstalled = HomeApp.ids.any { id -> ui.bikeInfo?.has(id) == true }
         val homeIsHome = ui.bikeInfo?.homePackage == HomeApp.PACKAGE
+        // What the bike holds against what this phone carries, so an old copy is visible.
+        val homeHeld = ui.bikeVersions[HomeApp.PACKAGE]
+        val homeCarried = ui.bundledVersions[HomeApp.PACKAGE]
+        val homeNeedsUpdate = homeHeld != null && homeCarried != null && !alreadyHasVersion(homeHeld, homeCarried)
         val legacyIsHome = ui.bikeInfo?.homePackage == HomeApp.LEGACY_PACKAGE
         // Whether the bike already starts on a launcher of its own. The sentence below says
         // which of the two setups this bike is on instead of assuming one of them.
@@ -150,6 +154,10 @@ fun AppsScreen(vm: PeloBreakViewModel) {
                         Spacer(Modifier.width(5.dp))
                         Pill("On bike", Moss)
                     }
+                }
+                if (homeNeedsUpdate) {
+                    Spacer(Modifier.width(5.dp))
+                    Pill("Update ready", Orange)
                 }
             }
             Spacer(Modifier.height(6.dp))
@@ -173,9 +181,18 @@ fun AppsScreen(vm: PeloBreakViewModel) {
             Spacer(Modifier.height(10.dp))
             // A bike that already starts on PeloBreak Home still needs a way to take a
             // newer copy of it, so the button stays live and sends the copy in this build.
+            if (homeNeedsUpdate) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "The bike has $homeHeld. This phone carries $homeCarried.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+            Spacer(Modifier.height(10.dp))
             SecondaryButton(
                 text = when {
                     ui.homeBusy -> "Sending…"
+                    homeNeedsUpdate -> "Update PeloBreak Home"
                     homeIsHome -> "Send it again"
                     legacyIsHome -> "Replace the old home screen"
                     homeInstalled -> "Make it the bike's Home"
@@ -196,11 +213,21 @@ fun AppsScreen(vm: PeloBreakViewModel) {
         // The class app: it lives on the bike's own screen, so it is sent rather than
         // offered for the phone, and it never changes what the bike starts into.
         val rideInstalled = ui.bikeInfo?.has(RideApp.PACKAGE) == true
+        val rideHeld = ui.bikeVersions[RideApp.PACKAGE]
+        val rideCarried = ui.bundledVersions[RideApp.PACKAGE]
+        val rideNeedsUpdate = rideHeld != null && rideCarried != null && !alreadyHasVersion(rideHeld, rideCarried)
         Panel {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SectionLabel("The class app")
                 Spacer(Modifier.width(8.dp))
-                Pill(if (rideInstalled) "On bike" else "Recommended", if (rideInstalled) Moss else Orange)
+                Pill(
+                    when {
+                        rideNeedsUpdate -> "Update ready"
+                        rideInstalled -> "On bike"
+                        else -> "Recommended"
+                    },
+                    if (rideInstalled && !rideNeedsUpdate) Moss else Orange
+                )
             }
             Spacer(Modifier.height(6.dp))
             Text(
@@ -210,10 +237,18 @@ fun AppsScreen(vm: PeloBreakViewModel) {
                     "bike, so it is not installed on the phone.",
                 style = MaterialTheme.typography.bodyMedium
             )
+            if (rideNeedsUpdate) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "The bike has $rideHeld. This phone carries $rideCarried.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
             Spacer(Modifier.height(10.dp))
             SecondaryButton(
                 text = when {
                     ui.rideBusy -> "Sending…"
+                    rideNeedsUpdate -> "Update PeloBreak Ride"
                     rideInstalled -> "Send it again"
                     else -> "Send PeloBreak Ride to the bike"
                 },

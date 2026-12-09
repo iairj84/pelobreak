@@ -249,6 +249,10 @@ data class UiState(
     // What the bike says each app's version is, read once when connecting. A package the
     // bike would not describe has no entry here, and nothing is assumed from that.
     val bikeVersions: Map<String, String> = emptyMap(),
+    // The versions of the two apps this phone carries inside it (Home and Ride), read from
+    // the files themselves. The bike's version is compared with these, so the Apps screen
+    // can say an update is ready instead of leaving the rider to guess.
+    val bundledVersions: Map<String, String> = emptyMap(),
     // Nothing is ticked until the bike has been read: what is already on it decides
     // that, so a stored default would tick apps the bike already runs.
     val selected: Set<String> = emptySet(),

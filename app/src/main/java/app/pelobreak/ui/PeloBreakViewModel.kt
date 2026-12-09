@@ -721,8 +721,10 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
         // Read what the bike holds, and how old it is, so the picker can say an update
         // exists instead of leaving the rider to guess. One shell call per app; a
         // package that is not there has no entry.
+        // The two apps this phone carries are asked for as well: without their versions the
+        // Apps screen cannot tell whether the bike's copy is older than the one here.
         val versions = runCatching {
-            adb.installedVersions(client, APPS.mapNotNull { it.packageId })
+            adb.installedVersions(client, APPS.mapNotNull { it.packageId } + RideApp.PACKAGE + HomeApp.PACKAGE)
         }.getOrDefault(emptyMap())
         // What the bike says is off, kept for Undo: a phone that was wiped still has to
         // be able to put the bike back.
@@ -741,6 +743,7 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
             port = port.toString(),
             bikeInfo = info,
             bikeVersions = versions,
+            bundledVersions = carriedVersions(),
             bikeDisabled = disabledNow,
             savedBike = saved,
             busy = null,
@@ -762,6 +765,24 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
 
         loadCatalog()
         askForPlainPort()
+    }
+
+    /**
+     * The versions of the two apps carried inside this APK, read from the files themselves
+     * rather than from a constant, so they cannot drift from what is actually shipped.
+     */
+    private suspend fun carriedVersions(): Map<String, String> = withContext(Dispatchers.IO) {
+        listOf(HomeApp.PACKAGE to HomeApp.ASSET, RideApp.PACKAGE to RideApp.ASSET).mapNotNull { (packageId, asset) ->
+            runCatching {
+                val file = File(getApplication<Application>().cacheDir, asset)
+                getApplication<Application>().assets.open(asset).use { input ->
+                    file.outputStream().use { output -> input.copyTo(output) }
+                }
+                @Suppress("DEPRECATION")
+                getApplication<Application>().packageManager
+                    .getPackageArchiveInfo(file.absolutePath, 0)?.versionName
+            }.getOrNull()?.let { version -> packageId to version }
+        }.toMap()
     }
 
     /**
