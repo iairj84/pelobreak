@@ -215,6 +215,38 @@ class AdbRepository {
         kadb.install(apk, "-r", "-g")
     }
 
+    /**
+     * Installs an APK, and when Android refuses it because the bike's copy is signed with a
+     * different key, removes that copy and installs again.
+     *
+     * PeloBreak rotated its signing key on 2026-12-08, so a bike set up before then holds
+     * builds that Android will not update across keys. The old copy has to go first. Returns
+     * true when the old copy had to be removed.
+     */
+    suspend fun installReplacingKey(kadb: Kadb, apk: File, packageId: String): Boolean =
+        withContext(Dispatchers.IO) {
+            try {
+                kadb.install(apk, "-r", "-g")
+                false
+            } catch (error: Throwable) {
+                val text = error.message.orEmpty()
+                val keyChanged = text.contains("UPDATE_INCOMPATIBLE", true) ||
+                    text.contains("signatures do not match", true)
+                if (!keyChanged) throw error
+                kadb.uninstall(packageId)
+                try {
+                    kadb.install(apk, "-r", "-g")
+                } catch (second: Throwable) {
+                    // The old copy is gone, so say plainly what the bike is left with.
+                    throw IllegalStateException(
+                        "the old copy was removed, but the new one did not install (${second.message}). " +
+                            "Send it again."
+                    )
+                }
+                true
+            }
+        }
+
     /** Kadb's install() only throws; it never says whether the package is really there. */
     suspend fun isInstalled(kadb: Kadb, packageId: String): Boolean = withContext(Dispatchers.IO) {
         kadb.shell("pm path $packageId").output.contains("package:")

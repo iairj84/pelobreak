@@ -771,6 +771,11 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
      * The versions of the two apps carried inside this APK, read from the files themselves
      * rather than from a constant, so they cannot drift from what is actually shipped.
      */
+    /** What the bike says each app's version is now, after something was sent to it. */
+    private suspend fun readVersions(bike: Kadb): Map<String, String> = runCatching {
+        adb.installedVersions(bike, APPS.mapNotNull { it.packageId } + RideApp.PACKAGE + HomeApp.PACKAGE)
+    }.getOrDefault(ui.bikeVersions)
+
     private suspend fun carriedVersions(): Map<String, String> = withContext(Dispatchers.IO) {
         listOf(HomeApp.PACKAGE to HomeApp.ASSET, RideApp.PACKAGE to RideApp.ASSET).mapNotNull { (packageId, asset) ->
             runCatching {
@@ -1892,8 +1897,10 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
         getApplication<Application>().assets.open(HomeApp.ASSET).use { input ->
             apk.outputStream().use { output -> input.copyTo(output) }
         }
-        // Always sent: the copy on the bike should match the copy in this build.
-        adb.install(bike, apk)
+        // Always sent: the copy on the bike should match the copy in this build. A bike set
+        // up before the key changed holds a copy Android will not update, so that one is
+        // removed first.
+        adb.installReplacingKey(bike, apk, HomeApp.PACKAGE)
         if (!adb.isInstalled(bike, HomeApp.PACKAGE)) return false
         // The home screen is the one place on the bike that can install an app, so it is
         // allowed to. Granted here because the bike offers no way to grant it there.
@@ -1901,7 +1908,8 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
         ui = ui.copy(
             bikeInfo = ui.bikeInfo?.let { info ->
                 info.copy(installed = info.installed + HomeApp.PACKAGE)
-            }
+            },
+            bikeVersions = readVersions(bike),
         )
         return true
     }
@@ -1930,10 +1938,14 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
                 }
                 prefs.rememberInstalled(HomeApp.PACKAGE, HomeApp.LABEL)
 
-                if (ui.bikeInfo?.homePackage == HomeApp.PACKAGE) {
+                // Read fresh: an install that replaced an old copy can leave the bike's
+                // Home pointing at nothing, and the copy in ui is from before the send.
+                val currentHome = runCatching { adb.homeActivity(bike) }.getOrNull()?.substringBefore('/')
+                if (currentHome == HomeApp.PACKAGE) {
                     ui = ui.copy(
                         homeBusy = false,
-                        homeSendMessage = "${HomeApp.LABEL} is on the bike and already its home screen."
+                        homeSendMessage = "${HomeApp.LABEL} ${ui.bundledVersions[HomeApp.PACKAGE] ?: ""} " +
+                            "is on the bike and already its home screen."
                     )
                     return@launch
                 }
@@ -1962,14 +1974,16 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
             apk.outputStream().use { output -> input.copyTo(output) }
         }
         // Always sent: the copy on the bike should match the copy in this build, and a bike
-        // that never had it gets it the same way.
-        adb.install(bike, apk)
+        // that never had it gets it the same way. A bike set up before the key changed holds
+        // a copy Android will not update, so that one is removed first.
+        adb.installReplacingKey(bike, apk, RideApp.PACKAGE)
         if (!adb.isInstalled(bike, RideApp.PACKAGE)) return false
         prefs.rememberInstalled(RideApp.PACKAGE, RideApp.LABEL)
         ui = ui.copy(
             bikeInfo = ui.bikeInfo?.let { info ->
                 info.copy(installed = info.installed + RideApp.PACKAGE)
-            }
+            },
+            bikeVersions = readVersions(bike),
         )
         return true
     }
@@ -1989,8 +2003,8 @@ class PeloBreakViewModel(application: Application) : AndroidViewModel(applicatio
                 ui = ui.copy(
                     rideBusy = false,
                     rideSendMessage = if (sent) {
-                        "${RideApp.LABEL} is on the bike. Open it from the bike's app list, " +
-                            "or from the tile on PeloBreak Home."
+                        "${RideApp.LABEL} ${ui.bundledVersions[RideApp.PACKAGE] ?: ""} is on the bike. " +
+                            "Open it from the bike's app list, or from the tile on PeloBreak Home."
                     } else {
                         "The bike did not take ${RideApp.LABEL}, so nothing changed."
                     }
