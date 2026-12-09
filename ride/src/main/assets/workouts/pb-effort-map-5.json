@@ -1,0 +1,76 @@
+{
+  "id": "pb-effort-map-5",
+  "name": "5 min Find Your Effort Numbers",
+  "description": "Five minutes to find what each effort feels like on your bike, and save it. Ride each step, then press Save. Run it again whenever your fitness changes.",
+  "category": "power_zone",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 20,
+      "resistance": [25, 30],
+      "cadence": [80, 90],
+      "cue": "Easy spin. Find a smooth pedal stroke."
+    },
+    {
+      "name": "Effort 2",
+      "seconds": 30,
+      "effort": 2,
+      "cue": "Effort 2-3, zones 1-2. You can hold a full conversation."
+    },
+    {
+      "name": "Effort 3",
+      "seconds": 30,
+      "effort": 3,
+      "cue": "Effort 3, zones 1-2. Still easy. Press Save when it feels right."
+    },
+    {
+      "name": "Effort 4",
+      "seconds": 30,
+      "effort": 4,
+      "cue": "Effort 4-5, zones 2-3. You can talk in sentences, but you don't want to."
+    },
+    {
+      "name": "Effort 5",
+      "seconds": 30,
+      "effort": 5,
+      "cue": "Effort 5, zones 2-3. Steady work you could hold a while."
+    },
+    {
+      "name": "Effort 6",
+      "seconds": 30,
+      "effort": 6,
+      "cue": "Effort 6-7, zones 3-4. You can manage only short phrases."
+    },
+    {
+      "name": "Effort 7",
+      "seconds": 30,
+      "effort": 7,
+      "cue": "Effort 7, zones 3-4. Uncomfortable, but you can hold it."
+    },
+    {
+      "name": "Effort 8",
+      "seconds": 30,
+      "effort": 8,
+      "cue": "Effort 8-9, zone 5. You can say a word or two."
+    },
+    {
+      "name": "Effort 9",
+      "seconds": 30,
+      "effort": 9,
+      "cue": "Effort 9, zone 5. Hard. Hold it to the end of the step."
+    },
+    {
+      "name": "Effort 10",
+      "seconds": 20,
+      "effort": 10,
+      "cue": "Effort 10, zones 6-7. All out, and only for seconds."
+    },
+    {
+      "name": "Cool down",
+      "seconds": 20,
+      "resistance": [20, 25],
+      "cadence": [70, 80],
+      "cue": "Easy. Your numbers are saved."
+    }
+  ]
+}

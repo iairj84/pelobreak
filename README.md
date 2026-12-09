@@ -152,6 +152,29 @@ cp dist/PeloBreak-<version>.apk site/public/PeloBreak.apk
 `dist/` is build output and is not tracked; `site/public/PeloBreak.apk` is the
 only APK in version control, and the GitHub release uploads that same file.
 
+### Targets for a YouTube class
+
+A YouTube class has no resistance or cadence data, so the bike shows nothing to
+follow. `scripts/youtube-callouts.py` reads the class captions and builds the
+targets from the callouts ("find seven", "in the 80s", "add one up to an eight"):
+
+```sh
+python -m pip install yt-dlp        # once
+python scripts/youtube-callouts.py "https://www.youtube.com/watch?v=…" --minutes 30
+```
+
+It prints a review grid of time, gear, cadence and the words it used. Read every
+row before you keep it: dips, drills and music can fool the parser. Add
+`--name "30 min …" --write ride/src/main/assets/workouts/pb-….json` to save the
+class; the file name must equal the class id, and the name's first two words must
+be "<minutes> min".
+
+A class that speaks in gears up to ten is saved as `"effort": 8`, not as a knob
+number, so the bike shows the rider's own numbers for that effort. Those come
+from **5 min Find Your Effort Numbers**, which the rider runs and re-runs: it
+walks effort 2 to 10 and the rider presses Save at each step. Use `--resistance`
+if you want knob numbers in the file instead.
+
 The signing key is not in the repository on purpose: with it, anyone could sign
 an APK that Android accepts as an update to an installed PeloBreak. See
 `keystore/README.txt`.

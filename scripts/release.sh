@@ -20,8 +20,8 @@ esac
 
 # One number per release, whatever it carries: the tag names the release, and the app
 # inside it takes that number. The other app keeps the number it was last given.
-VERSION="0.8.27"
-ALREADY_PUBLISHED_RIDE="0.8.26"
+VERSION="0.8.28"
+ALREADY_PUBLISHED_RIDE="0.8.28"
 
 version_code() { echo "$1" | awk -F. '{printf "%d%02d%02d", $1, $2, $3}'; }
 VERSION_CODE=$(version_code "$VERSION")

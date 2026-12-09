@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+"""Read a YouTube class's captions and turn the instructor's callouts into targets.
+
+A YouTube class has no resistance or cadence data, so the bike shows nothing to
+follow. This script reads the auto captions instead, finds the callouts ("find
+seven", "eight out", "add one up to an eight", "pace in the 80s", "5 10 RPMs")
+and builds the segments they describe:
+
+    0:09-0:31  Ride    R 42  C 80-86  exact      Find seven. Turn it up here.
+    0:31-1:25  Ride    R 42  C 85-96  relative   speed. 5 10 RPMs.
+
+It prints the plan as a review grid. Read the grid, note what it got wrong, then
+add --write to save a class file. Nothing is saved without that flag.
+
+Usage, from the project root, with Python 3 and yt-dlp installed:
+
+    python scripts/youtube-callouts.py "https://www.youtube.com/watch?v=YcJgZ0vZlgg"
+
+    # keep the plan as a class the bike can load:
+    python scripts/youtube-callouts.py <link> --name "30 min Classic Power" \\
+        --minutes 30 --write ride/src/main/assets/workouts/pb-youtube-classic-power-30.json
+
+    # reuse captions you already have, with no network:
+    python scripts/youtube-callouts.py --transcript captions.json3
+
+Notes for the class file it writes:
+  * the name's first two words must be "<minutes> min" for the app's own tests,
+  * the file name must equal the class id,
+  * resistance is written on the bike's 0-100 knob scale, never above 70.
+
+Scale: single numbers up to ten are read as a one-to-ten effort scale (Kaleigh
+Cohen and most YouTube spin classes use it). Those are written as "effort", not
+as resistance, so the bike shows the rider's own saved numbers from the effort
+class. The knob numbers in the grid come from EFFORT_TO_KNOB, a starting point
+for a rider who has not saved any yet. A class that says "resistance 45" is read
+as the knob number and left alone; --resistance writes knob numbers for a 1-10
+class instead of efforts.
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+# A one-to-ten effort scale, mapped to the bike's knob. The steps come from what
+# instructors publish: six is "moderately light", eight is "moderately heavy",
+# ten is "very heavy" but still smooth. Her ten is not the top of the knob,
+# because nobody holds 100 for a song.
+EFFORT_TO_KNOB = {1: 14, 2: 18, 3: 22, 4: 26, 5: 30, 6: 36, 7: 42, 8: 48, 9: 56, 10: 64}
+KNOB_LOW, KNOB_HIGH = 12, 70
+CADENCE_LOW, CADENCE_HIGH = 50, 120
+
+# A change that arrives sooner than this after the last one is folded into the
+# same segment, so a spoken repeat ("eight ... eight out") does not split it.
+MIN_SEGMENT_SECONDS = 12
+
+WORDS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20,
+}
+DECADES = {"sixties": 60, "seventies": 70, "eighties": 80, "nineties": 90}
+
+# Words that name a segment. Only warm up and cool down: they mark a real
+# phase, and they are said in a way that is hard to misread. Drill words like
+# "sprint" and "climb" are left out on purpose, because they also turn up in
+# ordinary talk and a wrong name costs more than a plain one.
+NAMES = [
+    ("cool down", "Cool down"), ("cooldown", "Cool down"), ("cool it down", "Cool down"),
+    ("warm up", "Warm up"), ("warmup", "Warm up"),
+]
+
+
+# ---------------------------------------------------------------- captions ---
+
+def fetch_captions(url, keep_dir=None):
+    """Download the English captions as JSON3 and return the file path."""
+    if not url:
+        sys.exit("Give a YouTube link, or --transcript with captions you already have.")
+    out_dir = keep_dir or tempfile.mkdtemp(prefix="pb-captions-")
+    os.makedirs(out_dir, exist_ok=True)
+    command = [
+        sys.executable, "-m", "yt_dlp",
+        "--skip-download", "--write-auto-subs", "--write-subs",
+        "--sub-langs", "en.*", "--sub-format", "json3/vtt/best",
+        "-o", os.path.join(out_dir, "captions.%(ext)s"), url,
+    ]
+    print("Reading the captions from YouTube ...")
+    result = subprocess.run(command, capture_output=True, text=True, errors="replace")
+    files = sorted(name for name in os.listdir(out_dir) if name.startswith("captions."))
+    if files:
+        return os.path.join(out_dir, files[0])
+    tail = (result.stderr or result.stdout).strip().splitlines()[-6:]
+    sys.exit("yt-dlp found no English captions for this video:\n  " + "\n  ".join(tail))
+
+
+def video_duration(url):
+    """The video's length in seconds, or 0 when YouTube will not say."""
+    result = subprocess.run(
+        [sys.executable, "-m", "yt_dlp", "--skip-download", "-O", "%(duration)s", url],
+        capture_output=True, text=True, errors="replace",
+    )
+    try:
+        return float(result.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return 0.0
+
+
+def read_transcript(path):
+    """Return [(seconds, text)] from a JSON3, VTT or SRT file."""
+    raw = open(path, encoding="utf-8", errors="replace").read()
+    if raw.lstrip().startswith("{"):
+        return read_json3(raw)
+    if "-->" in raw:
+        return read_cues(raw)
+    sys.exit("This file is not JSON3, VTT or SRT captions.")
+
+
+def read_json3(raw):
+    data = json.loads(raw)
+    lines = []
+    for event in data.get("events", []):
+        text = "".join(piece.get("utf8", "") for piece in event.get("segs") or [])
+        text = text.replace("\n", " ")
+        if text.strip():
+            lines.append((event.get("tStartMs", 0) / 1000.0, text))
+    return lines
+
+
+def read_cues(raw):
+    lines = []
+    for block in re.split(r"\n\s*\n", raw.replace("\r\n", "\n")):
+        stamp = re.search(r"(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->", block)
+        if not stamp:
+            continue
+        hours, minutes, seconds, millis = (int(part) for part in stamp.groups())
+        body = " ".join(
+            line.strip() for line in block.splitlines()
+            if line.strip() and "-->" not in line and not line.strip().isdigit()
+        )
+        if body:
+            lines.append((hours * 3600 + minutes * 60 + seconds + millis / 1000.0, body))
+    return lines
+
+
+# ------------------------------------------------------------------ parsing ---
+
+def normalise(text):
+    """Lower case, number words as digits, and junk removed."""
+    text = text.lower()
+    text = re.sub(r"\[[^\]]*\]", " ", text)          # [music], [sighs]
+    text = text.replace(">>", " ")
+    text = re.sub(r"\b\w+'s\b", " ", text)             # "one's heavy" is not a gear
+    text = re.sub(r"\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\b\s*(?:one|position|gear)?\b", " ", text)
+    text = re.sub(r"\b(\w+?)ies\b", lambda m: " %ds" % DECADES[m.group(1) + "ies"] if (m.group(1) + "ies") in DECADES else m.group(0), text)
+    text = re.sub(r"\b(" + "|".join(DECADES) + r")\b", lambda m: str(DECADES[m.group(1)]), text)
+    text = re.sub(r"\b(" + "|".join(WORDS) + r")\b", lambda m: str(WORDS[m.group(1)]), text)
+    text = text.replace("%", " percent ")
+    text = re.sub(r"[^a-z0-9 ]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def sentences(lines):
+    """Join caption chunks into sentences, split on pauses, ">>" and length."""
+    out, start, words = [], None, []
+    last_end = 0.0
+    for seconds, text in lines:
+        gap = seconds - last_end
+        for piece in re.split(r"(>>)", text):
+            if piece == ">>":
+                if words:
+                    out.append((start, " ".join(words)))
+                words, start = [], None
+                continue
+            if not piece.strip():
+                continue
+            if start is None:
+                start = seconds
+            words.extend(piece.split())
+        last_end = seconds + 1.5
+        if words and (len(words) > 20 or gap > 2.0):
+            out.append((start, " ".join(words)))
+            words, start = [], None
+    if words:
+        out.append((start, " ".join(words)))
+    return out
+
+
+def callouts(lines):
+    """Return [(seconds, kind, value, spoken words)] in time order."""
+    found = []
+    for seconds, raw in sentences(lines):
+        text = normalise(raw)
+        if text:
+            for kind, value in read_targets(text):
+                found.append((seconds, kind, value, raw.strip()))
+    return found
+
+
+def read_targets(text):
+    """Pull every target out of one sentence as (kind, value) pairs."""
+    results = []
+    # "4 3 2 1" is a countdown, "1 2" is a pedal stroke, "45 seconds" a duration
+    # and "95 percent" a heart rate. None of them is a gear.
+    text = re.sub(r"\b\d+(?:st|nd|rd|th)\b", " ", text)          # "third one" is not a gear
+    text = re.sub(r"\b\d\b(?:\s+\d\b)+", " ", text)
+    text = re.sub(r"\b\d{1,3}\s*(seconds?|minutes?|secs?|mins?|percent|to go)\b", " ", text)
+
+    name = read_name(text)
+    if name:
+        results.append(("name", name))
+
+    cadence = read_cadence(text)
+    if cadence:
+        results.append(("cad", cadence))
+
+    resistance = read_resistance(text)
+    if resistance:
+        results.append(("res", resistance))
+    return results
+
+
+def read_name(text):
+    """A segment name, only from the start of a short sentence."""
+    words = text.split()
+    if len(words) > 5:
+        return None
+    head = " ".join(words[:3])
+    for key, label in NAMES:
+        if key in head:
+            return label
+    return None
+
+
+def read_cadence(text):
+    """A cadence range, or a change to the current one, in rpm."""
+    pair = re.search(r"\b(?:add|increase|pick it up|up)?\s*(\d{1,2})\s+(?:to\s+)?(\d{1,2})\s*rpms?\b", text)
+    if pair:
+        return ("add", int(pair.group(1)), int(pair.group(2)))
+    single = re.search(r"\b(\d{1,2})\s*rpms?\b", text)
+    if single:
+        value = int(single.group(1))
+        if value >= 40:
+            return ("range", value, value + 5)
+        return ("add", value, value)
+    decade = re.search(r"\b(\d0) s\b|\b(\d0)s\b", text)
+    if decade:
+        value = int(decade.group(1) or decade.group(2))
+        return ("range", value, value + 6)
+    return None
+
+
+# A bare number is only a gear when no noun makes it something else.
+NOT_A_GEAR = re.compile(r"\b(?:thing|things|song|songs|second|seconds|minute|minutes|more|percent|time|times|way|ways|set|sets|round|rounds)\b")
+
+
+def is_drill(text, weak=True):
+    """True for a movement drill: "up two, back two", "take it back".
+
+    Those count pedal strokes, change position or rewind the song. They are not
+    gears. The weak rule (a number next to "up" or "back") is only checked after
+    the plain callouts, so "back up, back, up. Find eight" still reads.
+    """
+    if "take it back" in text or "position" in text or "switch" in text:
+        return True
+    if not weak:
+        return False
+    return bool(re.search(r"(?:\b(?:up|back)\b\s*\d)|(?:\d\s*(?:up|back)\b)", text))
+
+
+def read_resistance(text):
+    """A resistance number, or a step from the current one, in the video's scale."""
+    if is_drill(text, weak=False):
+        return None
+    explicit = re.search(r"\b(?:resistance|gear|tension|knob)\s*(?:at|to|of|is)?\s*(\d{1,3})\b", text)
+    if explicit:
+        return ("set", int(explicit.group(1)))
+    exact_pair = re.search(r"\bresistance\s+(\d{1,3})\s*(?:to|-)\s*(\d{1,3})\b", text)
+    if exact_pair:
+        low, high = sorted((int(exact_pair.group(1)), int(exact_pair.group(2))))
+        return ("range", low, high)
+
+    for pattern in (
+        r"\b(?:find|hold|set|take it up to|turn it up to|up to|down to|into|reach|next is|next up|here comes|we're at|back to)\s+(?:an?\s+)?(\d{1,3})\b",
+        r"\b(\d{1,2})\s+out\b",
+        r"\badd\s+(?:\d{1,2}\s+)?(?:up\s+)?to\s+(?:an?\s+)?(\d{1,2})\b",
+    ):
+        hit = re.search(pattern, text)
+        if hit and 1 <= int(hit.group(1)) <= 100:
+            return ("set", int(hit.group(1)))
+
+    if is_drill(text):
+        return None
+
+    if re.search(r"\b(?:take it off|take one off|back it off|ease off|take it down)\b", text):
+        return ("add", -1)
+    step = re.search(r"\b(?:add|take it up|turn it up|pick it up)\s+(?:another\s+)?(\d{1,2})\b", text)
+    if step:
+        return ("add", int(step.group(1)))
+    if re.search(r"\b(?:add another|one more|add one)\b", text):
+        return ("add", 1)
+
+    # No verb: take the number of a short sentence, or the first number of a
+    # longer one ("10 and third now"). A number over twelve needs the word
+    # "resistance" or "gear", so a cut "20 out" is dropped and a 0-100 class
+    # still reads its callout.
+    numbers = re.findall(r"\b(\d{1,3})\b", text)
+    words = text.split()
+    leading = (words[0].isdigit() or len(words) <= 4) if words else False
+    if numbers and leading and not NOT_A_GEAR.search(text):
+        value = int(numbers[-1] if len(words) <= 4 else numbers[0])
+        if 1 <= value <= 12:
+            return ("set", value)
+    return None
+
+
+# ----------------------------------------------------------------- building ---
+
+def knob_for(value, small_scale):
+    """The bike's knob number for a resistance callout."""
+    if small_scale:
+        return EFFORT_TO_KNOB[max(1, min(10, value))]
+    return max(KNOB_LOW, min(KNOB_HIGH, value))
+
+
+def uses_small_scale(callout_list):
+    """True when the class speaks in gears up to ten, not in knob numbers."""
+    values = sorted(value[1] for _, kind, value, _ in callout_list
+                    if kind == "res" and value[0] in ("set", "range"))
+    return bool(values) and values[len(values) // 2] <= 10
+
+
+def build(callout_list, end_seconds, min_seconds):
+    """Walk the callouts and return the segments between them."""
+    small = uses_small_scale(callout_list)
+    segments = []
+    current = {"start": 0.0, "name": "Ride", "knob": None, "cadence": None, "effort": None,
+               "spoken": "", "conf": "none"}
+
+    def close_at(stop):
+        stop = min(stop, end_seconds)
+        segments.append(dict(
+            start=current["start"], end=stop, seconds=max(0, round(stop - current["start"])),
+            name=current["name"], knob=current["knob"], cadence=current["cadence"],
+            effort=current["effort"], spoken=current["spoken"], conf=current["conf"],
+        ))
+
+    for seconds, kind, value, spoken in callout_list:
+        if kind == "name":
+            if seconds - current["start"] >= 30:
+                close_at(seconds)
+                current = dict(current, start=seconds, name=value)
+            else:
+                current["name"] = value
+            continue
+
+        if kind == "res":
+            effort = None
+            if value[0] == "set":
+                # A spoken gear is one number, but the knob has room, so give the
+                # rider a two point window either side.
+                point = knob_for(value[1], small)
+                low = max(KNOB_LOW, point - 2)
+                high = min(KNOB_HIGH, point + 2)
+                effort = value[1] if small else None
+                conf = "exact"
+            elif value[0] == "range":
+                first, second = knob_for(value[1], small), knob_for(value[2], small)
+                low, high = min(first, second), max(first, second)
+                conf = "exact"
+            else:
+                # A step: one effort point is about seven knob points on a
+                # one-to-ten class, and one point on a 0-100 class.
+                base = current["knob"][0] if current["knob"] else 40
+                step = value[1] * 7 if small else value[1]
+                low = high = max(KNOB_LOW, min(KNOB_HIGH, base + step))
+                if small:
+                    effort = max(1, min(10, (current["effort"] or 5) + value[1]))
+                conf = "relative"
+            if (current["knob"], current["effort"]) != ((low, high), effort):
+                current = advance(current, seconds, min_seconds, close_at,
+                                  knob=(low, high), effort=effort, conf=conf, spoken=spoken)
+            continue
+
+        if kind == "cad":
+            base = current["cadence"] or (80, 85)
+            if value[0] == "add":
+                low, high = base[0] + value[1], base[1] + value[2]
+            else:
+                low, high = value[1], value[2]
+            low, high = max(CADENCE_LOW, low), min(CADENCE_HIGH, high)
+            if current["cadence"] != (low, high):
+                current = advance(current, seconds, min_seconds, close_at,
+                                  cadence=(low, high), conf="exact" if value[0] == "range" else "relative",
+                                  spoken=spoken)
+
+    close_at(end_seconds)
+    return carry_forward([segment for segment in segments if segment["seconds"] >= 1])
+
+
+def advance(current, seconds, min_seconds, close_at, **change):
+    """Start a new segment, or fold the change into the one that is running."""
+    if seconds - current["start"] < min_seconds:
+        return dict(current, **change)
+    close_at(seconds)
+    return dict(current, start=seconds, **change)
+
+
+def carry_forward(segments):
+    """A rider keeps the last gear until the next callout, so fill the gaps."""
+    for index, segment in enumerate(segments):
+        if segment["knob"] or segment["cadence"] or index == 0:
+            continue
+        previous = segments[index - 1]
+        segment["knob"] = previous["knob"]
+        segment["cadence"] = previous["cadence"]
+        segment["effort"] = previous["effort"]
+        segment["conf"] = "carried"
+    return segments
+
+
+# ------------------------------------------------------------------- output ---
+
+def clock(seconds):
+    return "%d:%02d" % (int(seconds) // 60, int(seconds) % 60)
+
+
+def grid(segments):
+    lines = []
+    for segment in segments:
+        gear = spread(segment["knob"], "R")
+        if segment["effort"]:
+            gear = "E%d %s" % (segment["effort"], gear)
+        lines.append("%-13s %-9s %-12s %-8s %-9s %s" % (
+            "%s-%s" % (clock(segment["start"]), clock(segment["end"])),
+            segment["name"],
+            gear,
+            spread(segment["cadence"], "C"),
+            segment["conf"],
+            short(segment["spoken"], 40),
+        ))
+    return lines
+
+
+def spread(pair, label):
+    if not pair:
+        return "-"
+    return "%s %d" % (label, pair[0]) if pair[0] == pair[1] else "%s %d-%d" % (label, pair[0], pair[1])
+
+
+def short(text, limit):
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[:limit - 3] + "..."
+
+
+def you_tube_id(link):
+    """The 11-character video id from any YouTube link, or "" when there is none."""
+    match = re.search(r"(?:v=|youtu\.be/|embed/|shorts/|live/)([A-Za-z0-9_-]{11})", link or "")
+    if match:
+        return match.group(1)
+    return link if re.fullmatch(r"[A-Za-z0-9_-]{11}", link or "") else ""
+
+
+def as_class(segments, name, class_id, use_effort=True, video_id="", category="custom"):
+    """The class file. A gear on a one-to-ten scale is written as an effort, so the
+    bike shows the rider's own saved numbers for it instead of a guess."""
+    body = []
+    for segment in segments:
+        entry = {"name": segment["name"], "seconds": max(5, segment["seconds"])}
+        if use_effort and segment["effort"]:
+            entry["effort"] = segment["effort"]
+        elif segment["knob"]:
+            entry["resistance"] = [segment["knob"][0], segment["knob"][1]]
+        if segment["cadence"]:
+            entry["cadence"] = [segment["cadence"][0], segment["cadence"][1]]
+        if segment["spoken"]:
+            entry["cue"] = short(segment["spoken"], 60)
+        body.append(entry)
+    data = {
+        "id": class_id,
+        "name": name,
+        "description": "Targets read from the class captions. Check each segment before you ride.",
+        "category": category,
+        "segments": body,
+    }
+    if video_id:
+        data["video"] = {"youtube": video_id}
+    return data
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Read a YouTube class's captions and set its targets.")
+    parser.add_argument("url", nargs="?", help="YouTube link or video id")
+    parser.add_argument("--transcript", help="captions you already have (json3, vtt or srt)")
+    parser.add_argument("--name", default="", help='class name; first two words must be "<minutes> min"')
+    parser.add_argument("--id", dest="class_id", default="", help="class id (file name without .json)")
+    parser.add_argument("--write", help="save the class file here")
+    parser.add_argument("--minutes", type=float, default=0, help="class length in minutes, for the last segment")
+    parser.add_argument("--min-seconds", type=int, default=MIN_SEGMENT_SECONDS,
+                        help="changes closer together than this stay in one segment")
+    parser.add_argument("--resistance", action="store_true",
+                        help="write knob numbers instead of effort numbers for a 1-10 class")
+    parser.add_argument("--category", default="custom",
+                        help="class category; a built-in class must not be custom")
+    args = parser.parse_args()
+
+    lines = read_transcript(args.transcript) if args.transcript else read_transcript(fetch_captions(args.url))
+    if not lines:
+        sys.exit("The captions are empty.")
+
+    if args.minutes:
+        end = args.minutes * 60
+    elif args.transcript:
+        end = lines[-1][0] + 45
+    else:
+        end = video_duration(args.url) or (lines[-1][0] + 45)
+    segments = build(callouts(lines), end, args.min_seconds)
+
+    print("\n%d caption lines, %d segments\n" % (len(lines), len(segments)))
+    print("%-13s %-9s %-8s %-8s %-9s %s" % ("TIME", "SEGMENT", "GEAR", "CADENCE", "CONF", "SPOKEN"))
+    for line in grid(segments):
+        print(line)
+    print("\n%d of %d segments have a resistance target." % (
+        sum(1 for segment in segments if segment["knob"]), len(segments)))
+
+    if args.write:
+        name = args.name or "Custom class"
+        class_id = args.class_id or os.path.splitext(os.path.basename(args.write))[0]
+        data = as_class(segments, name, class_id, use_effort=not args.resistance,
+                        video_id="" if args.transcript else you_tube_id(args.url),
+                        category=args.category)
+        with open(args.write, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+        print("Wrote %s (%d segments, id %s)" % (args.write, len(data["segments"]), class_id))
+
+
+if __name__ == "__main__":
+    main()

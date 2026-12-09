@@ -160,6 +160,7 @@ class MainActivity : ComponentActivity() {
                         hide = app.settings::toggleRidePiece,
                         setAutoFollow = app.ride::setAutoFollow,
                         setErg = app.ride::setErg,
+                        saveEffort = app.ride::saveEffort,
                         resistanceMotor = app.bike.hasResistanceMotor,
                         music = MusicActions(
                             track = track,

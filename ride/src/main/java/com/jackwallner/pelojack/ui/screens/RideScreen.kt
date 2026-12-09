@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -52,6 +53,8 @@ import com.jackwallner.pelojack.ui.clock
 import com.jackwallner.pelojack.ui.oneDecimal
 import com.jackwallner.pelojack.ui.video.FileVideo
 import com.jackwallner.pelojack.ui.video.YouTubeVideo
+import com.jackwallner.pelojack.profile.EffortPoint
+import com.jackwallner.pelojack.workout.EffortZones
 import com.jackwallner.pelojack.workout.PowerZones
 import com.jackwallner.pelojack.workout.Video
 import kotlin.math.abs
@@ -71,6 +74,8 @@ class RideActions(
     val music: MusicActions,
     /** False on the original Bike, where the knob is the only resistance control. */
     val resistanceMotor: Boolean,
+    /** Keeps what the rider is doing now as their number for that effort level. */
+    val saveEffort: (Int) -> Unit,
 )
 
 class MusicActions(
@@ -211,8 +216,11 @@ private fun MetricColumnOrRow(
     val cadence = state.telemetry.cadenceRpm
     val power = state.telemetry.powerWatts
     val resistance = state.telemetry.resistance
-    val cadenceTarget = segment?.cadence
-    val resistanceTarget = segment?.resistance
+    // A segment that names an effort uses the rider's own saved numbers for it, so the same
+    // class asks a strong rider for more and a new rider for less.
+    val saved = segment?.effort?.let { state.effortMap[it] }
+    val cadenceTarget = segment?.cadence ?: saved?.let { (it.cadence - 3)..(it.cadence + 3) }
+    val resistanceTarget = segment?.resistance ?: saved?.let { (it.resistance - 2)..(it.resistance + 2) }
     val wattTarget = state.targetWatts
     val targetZone = segment?.zone ?: wattTarget?.let { PowerZones.zoneOf(it, state.ftp) }
     val liveZone = PowerZones.zoneOf(power, state.ftp)
@@ -497,6 +505,9 @@ private fun BottomRow(state: RideState, actions: RideActions) {
                 }
             }
         }
+        position?.segment?.effort?.let { effort ->
+            EffortCard(effort, state.effortMap[effort], { actions.saveEffort(effort) })
+        }
         if (showMusic) {
             if (Piece.MUSIC in actions.hidden) {
                 MinimizedTile("Music", music.track?.title, Modifier.width(300.dp).height(100.dp).align(Alignment.Bottom)) {
@@ -508,6 +519,38 @@ private fun BottomRow(state: RideState, actions: RideActions) {
                     onHide = { actions.hide(Piece.MUSIC) },
                 )
             }
+        }
+    }
+}
+
+/**
+ * The effort the class asks for, and the rider's own numbers for it.
+ *
+ * The effort class walks through the levels, and the rider presses Save at each one. Later, a
+ * class that says "effort 8" shows these numbers, so the target is the rider's own.
+ */
+@Composable
+private fun EffortCard(effort: Int, saved: EffortPoint?, onSave: () -> Unit) {
+    Card(
+        Modifier.width(470.dp).fillMaxHeight(),
+        padding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
+    ) {
+        Row(Modifier.fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Effort $effort", style = Type.Heading, fontSize = 28.sp, maxLines = 1)
+                Text(EffortZones.label(effort), style = Type.BodyDim, maxLines = 1)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    saved?.let { "R ${it.resistance} · ${it.cadence} rpm · ${it.watts} W" }
+                        ?: "Not saved yet",
+                    style = Type.Label,
+                    color = if (saved == null) Palette.Dim else Palette.Good,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            PrimaryButton("Save", onSave, icon = Glyphs.Check)
         }
     }
 }

@@ -46,6 +46,11 @@ data class Segment(
     val cue: String? = null,
     /** The effort an FTP test measures. */
     val test: Boolean = false,
+    /**
+     * Effort 1-10 on the rider's own scale, for classes that ask for a feel rather than a
+     * number. The rider's saved numbers say what it is on this bike; see [EffortZones].
+     */
+    val effort: Int? = null,
 ) {
     val powerShare: Double? get() = ftpShare ?: zone?.let(PowerZones::midShare)
     val resistanceTarget: Int? get() = resistance?.let { (it.first + it.last) / 2 }
@@ -53,6 +58,7 @@ data class Segment(
     /** Best guess at this segment's intensity as a share of FTP. */
     val intensity: Double
         get() = powerShare
+            ?: effort?.let(EffortZones::midShare)
             ?: resistanceTarget?.let(PowerZones::shareForResistance)
             ?: if (test) 1.0 else 0.6
 
@@ -63,6 +69,7 @@ data class Segment(
         cadence?.let { put("cadence", JSONArray(listOf(it.first, it.last))) }
         zone?.let { put("zone", it) }
         ftpShare?.let { put("ftp", it) }
+        effort?.let { put("effort", it) }
         cue?.let { put("cue", it) }
         if (test) put("test", true)
     }
@@ -144,6 +151,7 @@ data class Workout(
             ftpShare = if (item.has("ftp")) item.getDouble("ftp") else null,
             cue = item.optString("cue").ifBlank { null },
             test = item.optBoolean("test"),
+            effort = if (item.has("effort")) item.getInt("effort").coerceIn(1, 10) else null,
         )
 
         private fun parseVideo(item: JSONObject): Video? = when {

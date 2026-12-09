@@ -1,0 +1,74 @@
+{
+  "id": "pb-youtube-tabata-10",
+  "name": "10 min Tabata Ride",
+  "description": "Kaleigh Cohen's 10 minute Tabata ride. The callouts are read from the class captions and set as efforts, so the bike shows your own numbers for each one.",
+  "category": "hiit",
+  "segments": [
+    {
+      "name": "Warm up",
+      "seconds": 71,
+      "resistance": [25, 30],
+      "cadence": [80, 86],
+      "cue": "Warm up. Easy spin in the 80s."
+    },
+    {
+      "name": "Effort 7",
+      "seconds": 29,
+      "effort": 7,
+      "cadence": [80, 86],
+      "cue": "Effort 7, zones 3-4. Short phrases only."
+    },
+    {
+      "name": "Effort 8",
+      "seconds": 64,
+      "effort": 8,
+      "cadence": [80, 86],
+      "cue": "Effort 8, zone 5. A word or two."
+    },
+    {
+      "name": "Effort 9",
+      "seconds": 61,
+      "effort": 9,
+      "cadence": [80, 86],
+      "cue": "Effort 9, zone 5. Hold it, then ease back."
+    },
+    {
+      "name": "Effort 10",
+      "seconds": 108,
+      "effort": 10,
+      "cadence": [70, 76],
+      "cue": "Effort 10, zones 6-7. All out, in the 70s."
+    },
+    {
+      "name": "Effort 7",
+      "seconds": 123,
+      "effort": 7,
+      "cadence": [70, 76],
+      "cue": "Round two. Effort 7, still in the 70s."
+    },
+    {
+      "name": "Effort 8",
+      "seconds": 60,
+      "effort": 8,
+      "cadence": [70, 76],
+      "cue": "Effort 8. Hold the 70s."
+    },
+    {
+      "name": "Effort 9",
+      "seconds": 52,
+      "effort": 9,
+      "cadence": [70, 76],
+      "cue": "Effort 9. Sprint to the line."
+    },
+    {
+      "name": "Effort 10",
+      "seconds": 44,
+      "effort": 10,
+      "cadence": [70, 76],
+      "cue": "Effort 10. Empty the tank."
+    }
+  ],
+  "video": {
+    "youtube": "g3ZdqBdyoU8"
+  }
+}

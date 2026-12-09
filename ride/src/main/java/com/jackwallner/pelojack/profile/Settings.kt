@@ -6,6 +6,27 @@ import kotlinx.coroutines.flow.StateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 
+/**
+ * What one effort level felt like on this bike: the knob, the legs and the watts.
+ *
+ * Saved from the effort class, so a class that asks for "effort 8" can show the number this
+ * rider found, not a number someone else picked.
+ */
+data class EffortPoint(val resistance: Int, val cadence: Int, val watts: Int) {
+    fun toJson(): JSONObject = JSONObject()
+        .put("resistance", resistance)
+        .put("cadence", cadence)
+        .put("watts", watts)
+
+    companion object {
+        fun fromJson(json: JSONObject) = EffortPoint(
+            resistance = json.optInt("resistance"),
+            cadence = json.optInt("cadence"),
+            watts = json.optInt("watts"),
+        )
+    }
+}
+
 data class Settings(
     val name: String = "",
     val ftp: Int = 150,
@@ -30,6 +51,8 @@ data class Settings(
     /** Ride screen pieces the rider minimized, e.g. "cadence", "clock" or "music". */
     val hiddenOnRide: Set<String> = emptySet(),
     val hideSystemBars: Boolean = true,
+    /** Effort 1-10 to the numbers this rider found for it, from the effort class. */
+    val effortMap: Map<Int, EffortPoint> = emptyMap(),
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("name", name)
@@ -48,6 +71,12 @@ data class Settings(
         .put("programStartedAt", programStartedAt)
         .put("hiddenOnRide", JSONArray(hiddenOnRide.sorted()))
         .put("hideSystemBars", hideSystemBars)
+        .put(
+            "effortMap",
+            JSONObject().apply {
+                effortMap.forEach { (effort, point) -> put(effort.toString(), point.toJson()) }
+            },
+        )
 
     companion object {
         fun fromJson(json: JSONObject): Settings {
@@ -69,6 +98,11 @@ data class Settings(
                 programStartedAt = json.optLong("programStartedAt"),
                 hiddenOnRide = json.optJSONArray("hiddenOnRide").strings().toSet(),
                 hideSystemBars = json.optBoolean("hideSystemBars", defaults.hideSystemBars),
+                effortMap = json.optJSONObject("effortMap")?.let { map ->
+                    map.keys().asSequence()
+                        .mapNotNull { key -> key.toIntOrNull()?.let { it to EffortPoint.fromJson(map.getJSONObject(key)) } }
+                        .toMap()
+                } ?: emptyMap(),
             )
         }
 

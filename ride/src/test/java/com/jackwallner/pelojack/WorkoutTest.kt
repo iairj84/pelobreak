@@ -1,6 +1,7 @@
 package com.jackwallner.pelojack
 
 import com.jackwallner.pelojack.workout.Category
+import com.jackwallner.pelojack.workout.EffortZones
 import com.jackwallner.pelojack.workout.PowerZones
 import com.jackwallner.pelojack.workout.Program
 import com.jackwallner.pelojack.workout.Video
@@ -72,6 +73,32 @@ class WorkoutTest {
             "https://www.youtube.com/live/dQw4w9WgXcQ",
             "dQw4w9WgXcQ",
         ).forEach { assertEquals(it, "dQw4w9WgXcQ", Workout.youTubeId(it)) }
+    }
+
+    @Test
+    fun readsAndWritesEffortSegments() {
+        val effort = Workout.parse(
+            """{"id": "e", "name": "5 min Effort", "category": "power_zone",
+                "segments": [{"name": "Effort 8", "seconds": 30, "effort": 8}]}""",
+        )
+        assertEquals(8, effort.segments[0].effort)
+        assertEquals(effort, Workout.parse(effort.toJson().toString()))
+    }
+
+    @Test
+    fun effortZonesFollowTheTalkTest() {
+        assertEquals(1..1, EffortZones.zonesFor(1))
+        assertEquals(1..2, EffortZones.zonesFor(2))
+        assertEquals(1..2, EffortZones.zonesFor(3))
+        assertEquals(2..3, EffortZones.zonesFor(4))
+        assertEquals(2..3, EffortZones.zonesFor(5))
+        assertEquals(3..4, EffortZones.zonesFor(6))
+        assertEquals(3..4, EffortZones.zonesFor(7))
+        assertEquals(5..5, EffortZones.zonesFor(8))
+        assertEquals(5..5, EffortZones.zonesFor(9))
+        assertEquals(6..7, EffortZones.zonesFor(10))
+        // Zone 5 at FTP 200 is 212..241 W, and effort 8 is zone 5 alone.
+        assertEquals(212..241, EffortZones.watts(8, 200))
     }
 
     @Test

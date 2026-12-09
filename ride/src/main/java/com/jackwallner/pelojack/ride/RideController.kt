@@ -4,11 +4,14 @@ import android.os.SystemClock
 import com.jackwallner.pelojack.bike.Bike
 import com.jackwallner.pelojack.bike.MAX_RESISTANCE
 import com.jackwallner.pelojack.bike.MIN_RESISTANCE
+import com.jackwallner.pelojack.bike.PowerCurve
 import com.jackwallner.pelojack.bike.Telemetry
 import com.jackwallner.pelojack.hr.HeartRate
 import com.jackwallner.pelojack.hr.RideCommand
+import com.jackwallner.pelojack.profile.EffortPoint
 import com.jackwallner.pelojack.profile.SettingsStore
 import com.jackwallner.pelojack.profile.Stats
+import com.jackwallner.pelojack.workout.EffortZones
 import com.jackwallner.pelojack.workout.Segment
 import com.jackwallner.pelojack.workout.Workout
 import com.jackwallner.pelojack.workout.WorkoutLibrary
@@ -47,6 +50,8 @@ data class RideState(
     val upNext: Workout?,
     /** Output over the last few minutes, one value per second. */
     val recentPower: List<Int> = emptyList(),
+    /** The rider's saved numbers for each effort level, 1 to 10. */
+    val effortMap: Map<Int, EffortPoint> = emptyMap(),
 ) {
     val title: String get() = workout?.name ?: "Just Ride"
 
@@ -187,6 +192,22 @@ class RideController(
         bike.setResistance(target)
     }
 
+    /**
+     * Saves what the rider is doing now as their number for [effort].
+     *
+     * The effort class calls this at each step, so a later class that asks for "effort 8" can
+     * show this rider's resistance, cadence and watts instead of a guess.
+     */
+    fun saveEffort(effort: Int) {
+        val telemetry = bike.telemetry.value
+        if (telemetry.cadenceRpm <= 0) return
+        val watts = telemetry.powerWatts.takeIf { it > 0 }
+            ?: PowerCurve.watts(telemetry.cadenceRpm, telemetry.resistance)
+        val point = EffortPoint(telemetry.resistance, telemetry.cadenceRpm, watts)
+        settings.update { it.copy(effortMap = it.effortMap + (effort.coerceIn(1, 10) to point)) }
+        publish()
+    }
+
     /** Ends the ride and shows its summary, or returns home if it never started. */
     fun finish() {
         job?.cancel()
@@ -288,6 +309,7 @@ class RideController(
                 versusBest = bestSamples.getOrNull(totals.seconds - 1)?.let { recorder.joules / 1000 - it },
                 upNext = if (fromStack) nextInStack() else null,
                 recentPower = recorder.samples.takeLast(RECENT_SECONDS).map { it.power },
+                effortMap = settings.current.effortMap,
             ),
         )
     }
@@ -296,6 +318,10 @@ class RideController(
 
     private fun targetWatts(segment: Segment): Int? =
         segment.powerShare?.let { (it * settings.current.ftp).roundToInt() }
+            ?: segment.effort?.let { effort ->
+                settings.current.effortMap[effort]?.watts
+                    ?: EffortZones.watts(effort, settings.current.ftp).let { (it.first + it.last) / 2 }
+            }
 
     private fun nextInStack(): Workout? =
         if (fromStack) settings.current.stack.drop(1).firstNotNullOfOrNull(library::find) else null
