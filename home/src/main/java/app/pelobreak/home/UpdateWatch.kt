@@ -7,11 +7,13 @@ import android.content.pm.PackageInstaller
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import app.pelobreak.data.APPS
 import app.pelobreak.data.RIDE_APP
 import app.pelobreak.data.ApkIdentity
 import app.pelobreak.data.Fdroid
 import app.pelobreak.data.alreadyHasVersion
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
@@ -88,6 +90,7 @@ class UpdateWatch(private val context: Context) {
             }
 
             val reached = installed.isEmpty() || answered > 0
+            Log.i("PeloBreakHome", "Checked ${installed.size} app(s), ${answered} answered, ${found.size} update(s)")
             val now = System.currentTimeMillis()
             prefs.edit()
                 .putLong(KEY_CHECKED, if (reached) now else now - INTERVAL + RETRY)
@@ -275,27 +278,47 @@ class UpdateWatch(private val context: Context) {
         return Release(listed.versionName, listed.url)
     }
 
+    /**
+     * The newest release that carries a file for this app.
+     *
+     * Not simply the newest release: PeloBreak publishes the phone app and the bike app as
+     * separate releases, and the newest one is often the phone's, which carries no bike
+     * file. Reading only the newest release is why the bike stopped offering PeloBreak Ride
+     * the moment a phone release landed.
+     */
     private fun fromGitHub(repo: String, pattern: Regex): Release? {
-        val connection = open("https://api.github.com/repos/$repo/releases/latest").apply {
+        val connection = open("https://api.github.com/repos/$repo/releases?per_page=30").apply {
             connectTimeout = 12_000
             readTimeout = 20_000
             setRequestProperty("Accept", "application/vnd.github+json")
         }
         return try {
-            if (connection.responseCode !in 200..299) return null
-            val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
-            val tag = json.optString("tag_name").trim()
-            if (tag.isBlank()) return null
-            val assets = json.optJSONArray("assets") ?: return null
-            for (index in 0 until assets.length()) {
-                val asset = assets.getJSONObject(index)
-                val name = asset.optString("name")
-                if (name.contains("apksigner", true) || !pattern.matches(name)) continue
-                return Release(tag, asset.getString("browser_download_url"))
+            val code = connection.responseCode
+            if (code !in 200..299) {
+                Log.w("PeloBreakHome", "$repo answered $code")
+                return null
             }
+            val releases = JSONArray(connection.inputStream.bufferedReader().use { it.readText() })
+            for (index in 0 until releases.length()) {
+                val json = releases.optJSONObject(index) ?: continue
+                if (json.optBoolean("draft") || json.optBoolean("prerelease")) continue
+                val tag = json.optString("tag_name").trim()
+                if (tag.isBlank()) continue
+                val assets = json.optJSONArray("assets") ?: continue
+                for (assetIndex in 0 until assets.length()) {
+                    val asset = assets.getJSONObject(assetIndex)
+                    val name = asset.optString("name")
+                    if (name.contains("apksigner", true) || !pattern.matches(name)) continue
+                    return Release(tag, asset.getString("browser_download_url"))
+                }
+            }
+            Log.w("PeloBreakHome", "No release in $repo carries a file for $pattern")
             null
-        } catch (_: Throwable) {
-            // No Wi-Fi, no answer, rate limited: no update offered, no error on screen.
+        } catch (error: Throwable) {
+            // No Wi-Fi, no answer, rate limited: no update offered, no error on screen. It is
+            // written to the log, because a check that never reaches anyone looks exactly
+            // like a bike that is up to date.
+            Log.w("PeloBreakHome", "Could not read $repo: ${error.message}")
             null
         } finally {
             connection.disconnect()
