@@ -824,32 +824,58 @@ def pack_classes(pack_path):
         return json.load(handle).get("classes", [])
 
 
-def write_pack(pack_path, items):
-    """Put the classes in the pack, one more version, and fix the index."""
+def write_index(pack_path, pack, count):
+    """Point this pack's row in packs/index.json at its version and count."""
+    index_path = os.path.join(os.path.dirname(pack_path), "index.json")
+    if not os.path.exists(index_path):
+        return
+    with open(index_path, encoding="utf-8") as handle:
+        index = json.load(handle)
+    for entry in index.get("packs", []):
+        if entry.get("id") == pack.get("id"):
+            entry["version"] = pack.get("version")
+            entry["classes"] = count
+            entry["updated"] = pack.get("updated")
+    with open(index_path, "w", encoding="utf-8") as handle:
+        json.dump(index, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+
+
+def store_pack(pack_path, items, bump=True):
+    """Put the classes at the front of the pack and fix the index.
+
+    bump=False keeps the version, so a batch can save each class as it is read
+    and bump once at the end.
+    """
     with open(pack_path, encoding="utf-8") as handle:
         pack = json.load(handle)
     new = {item["id"] for item in items}
     classes = items + [item for item in pack.get("classes", []) if item.get("id") not in new]
     pack["classes"] = classes
-    pack["version"] = int(pack.get("version", 0)) + 1
-    pack["updated"] = datetime.date.today().isoformat()
+    if bump:
+        pack["version"] = int(pack.get("version", 0)) + 1
+        pack["updated"] = datetime.date.today().isoformat()
     with open(pack_path, "w", encoding="utf-8") as handle:
         json.dump(pack, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
+    write_index(pack_path, pack, len(classes))
+    return pack, classes
 
-    index_path = os.path.join(os.path.dirname(pack_path), "index.json")
-    if os.path.exists(index_path):
-        with open(index_path, encoding="utf-8") as handle:
-            index = json.load(handle)
-        for entry in index.get("packs", []):
-            if entry.get("id") == pack.get("id"):
-                entry["version"] = pack["version"]
-                entry["classes"] = len(classes)
-                entry["updated"] = pack["updated"]
-        with open(index_path, "w", encoding="utf-8") as handle:
-            json.dump(index, handle, indent=2, ensure_ascii=False)
-            handle.write("\n")
+
+def write_pack(pack_path, items):
+    """Put the classes in the pack, one more version, and fix the index."""
+    pack, classes = store_pack(pack_path, items)
     print("Wrote %s: %d classes, version %d" % (pack_path, len(classes), pack["version"]))
+
+
+def save_now(pack_path, data):
+    """Put one class in the pack file at once, so an error does not lose it.
+
+    The version is not bumped here. run_batch bumps it once, at the end.
+    """
+    if not pack_path or not os.path.exists(pack_path):
+        return
+    store_pack(pack_path, [data], bump=False)
 
 
 def run_batch(args):
@@ -857,11 +883,17 @@ def run_batch(args):
 
     Each line of the list is a link or an id, and may add a class id and a
     category: id|kaleigh-after-party-11|hiit
+
+    A class is saved as soon as it is read, so a block or a crash keeps the
+    rides that came before it. A ride that fails is tried once more after
+    --retry-wait seconds, because YouTube sometimes refuses one file and then
+    answers the next.
     """
     with open(args.batch, encoding="utf-8") as handle:
         rows = [line.strip() for line in handle if line.strip() and not line.startswith("#")]
     have = {item.get("video", {}).get("youtube") for item in pack_classes(args.pack_file)}
     made, no_numbers, failed, too_unread, started = [], [], [], [], time.time()
+    in_a_row = 0
 
     for number, row in enumerate(rows, start=1):
         pieces = [piece.strip() for piece in row.split("|")]
@@ -874,14 +906,36 @@ def run_batch(args):
         args.class_id = pieces[1] if len(pieces) > 1 else ""
         args.category = pieces[2] if len(pieces) > 2 else "intervals"
         args.name = ""
+        if args.pace and number > 1:
+            time.sleep(args.pace)
         began = time.time()
         folder = os.path.join(tempfile.gettempdir(), "pb-splash", video_id)
-        try:
-            runs, unknown, title, duration = read_video(url, folder, args)
-        except Exception as error:  # a private video, a block, a missing file
-            failed.append("%s: %s" % (video_id, error))
-            print("%2d. %s  failed: %s" % (number, video_id, error), flush=True)
+        read_ok = False
+        for attempt in (1, 2):
+            try:
+                runs, unknown, title, duration = read_video(url, folder, args)
+                read_ok = True
+                break
+            # SystemExit too: a refused download stops the script, and one
+            # blocked ride must not throw away the rides after it.
+            except (Exception, SystemExit) as error:  # a private video, a block, a missing file
+                # A block answers every ride the same way, so a second wait
+                # buys nothing. Three rides in a row ends the batch.
+                if attempt == 2 or in_a_row:
+                    failed.append("%s: %s" % (video_id, error))
+                    print("%2d. %s  failed: %s" % (number, video_id, str(error)[:120]), flush=True)
+                    break
+                print("%2d. %s  refused, waiting %ds: %s" % (
+                    number, video_id, args.retry_wait, str(error)[:80]), flush=True)
+                time.sleep(args.retry_wait)
+        if not read_ok:
+            in_a_row += 1
+            if in_a_row >= 3:
+                print("3 rides in a row failed. Stopping here: YouTube may be blocking this "
+                      "address. The classes read so far are in the pack.", flush=True)
+                break
             continue
+        in_a_row = 0
         changes = without_spikes(changes_of(runs))
         took = time.time() - began
         if len(changes) < args.min_parts:
@@ -895,6 +949,7 @@ def run_batch(args):
             continue
         data = as_class(url, title, duration, changes, args)
         made.append(data)
+        save_now(args.pack_file, data)
         print("%2d. %-44s %2d parts  %2d min  %d unread  %4.0fs" % (
             number, data["name"][:44], len(data["segments"]),
             sum(part["seconds"] for part in data["segments"]) // 60, len(unknown), took), flush=True)
@@ -918,7 +973,9 @@ def main():
     parser.add_argument("--probe", default="", help="file of rides to look at, one minute each: id|seconds|title")
     parser.add_argument("--probe-report", default="", help="where the probe writes its table")
     parser.add_argument("--pace", type=float, default=0.0,
-                        help="--probe: seconds to wait between rides; YouTube blocks a fast run")
+                        help="seconds to wait between rides; YouTube blocks a fast run")
+    parser.add_argument("--retry-wait", type=int, default=180,
+                        help="--batch: seconds to wait before a refused ride is tried again")
     parser.add_argument("--height", type=int, default=480, help="pixels tall to download; 480 is enough")
     parser.add_argument("--min-parts", type=int, default=8, help="--batch: fewest parts a class may have")
     parser.add_argument("--allow-unread", action="store_true",

@@ -195,6 +195,22 @@ python scripts/splash-targets.py --batch rides.txt \
 Each line is a link or an id, and may add a class id and a category:
 `l4kx-EgI6Hk|kaleigh-mental-reset-21|intervals`.
 
+For a whole channel, `scripts/add-rides.py` runs that batch over and over. Each
+pass rebuilds the list: the rides the probe could read, that are not in the pack,
+and that no earlier pass tried. A pass that gains nothing and shows YouTube's
+block message waits 30 minutes and tries the same rides again. Ids are made once
+per ride, so a second pass cannot rename a class:
+
+```sh
+python scripts/add-rides.py --pace 45
+```
+
+It reads `probe-all.json` in the temp folder by default; `--probe`, `--list`,
+`--tried` and `--log` put those files somewhere else. A ride is saved as soon as
+it is read, and the version goes up once when the pass ends. A ride with no
+title in the probe never gets an id: it is left out, and its video id goes to
+the log.
+
 Before a big run, find out which overlay each ride uses. The probe takes one
 minute from the middle of a ride and says what it saw, so a ride that does not
 work is found in under a minute instead of after a full read:
@@ -206,6 +222,25 @@ python scripts/splash-targets.py --probe rides.txt --probe-report probe.json --p
 Each line is `id|seconds|title`. `--pace` waits between rides, because YouTube
 starts a bot check after a dozen quick downloads. A blocked ride is reported as
 "failed", and a second run picks up where the first stopped.
+
+Two more scripts keep a pack tidy after a big run. `scripts/tidy-kaleigh.py`
+puts one true length at the front of each new name ("21 min 20-minute STRONG
+BODY" becomes "21 min STRONG BODY") and rebuilds the id from that name. A class
+whose name has no whole minutes is kept and printed, never dropped, and the
+classes that were in the pack at the last commit are left alone:
+
+```sh
+python scripts/tidy-kaleigh.py
+```
+
+`scripts/check-pack.py` checks the pack before a release: each name starts with
+the minutes its parts add up to, ids and videos appear once, every part but the
+warm up has an effort from 5 to 9, the warm up comes first, and
+`packs/index.json` agrees with the pack. It exits 1 when it finds a problem:
+
+```sh
+python scripts/check-pack.py
+```
 
 When the instructor does not show the target, `scripts/youtube-callouts.py` reads
 the captions instead and builds the targets from the callouts ("find seven", "in
