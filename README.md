@@ -155,16 +155,69 @@ only APK in version control, and the GitHub release uploads that same file.
 ### Targets for a YouTube class
 
 A YouTube class has no resistance or cadence data, so the bike shows nothing to
-follow. `scripts/youtube-callouts.py` reads the class captions and builds the
-targets from the callouts ("find seven", "in the 80s", "add one up to an eight"):
+follow. Kaleigh Cohen puts the target on the screen at each callout: a white box
+in the top right corner with a big teal number and the word "RESISTANCE" under
+it. `scripts/splash-targets.py` reads that box, so the target comes from her own
+screen and not from what she says:
 
 ```sh
-python -m pip install yt-dlp        # once
+python -m pip install yt-dlp imageio-ffmpeg rapidocr-onnxruntime   # once
+python scripts/splash-targets.py "https://www.youtube.com/watch?v=…" --show
+```
+
+It prints one row per target change, with the second her box showed the number.
+Check a few rows against the video. Then save the class into a pack:
+
+```sh
+python scripts/splash-targets.py <link> --id kaleigh-after-party-11 \
+    --name "11 min The After-Party, Tabata HIIT Cardio" \
+    --pack-file packs/kaleigh-short.json --pack-name "Kaleigh Cohen · Up to 25 min"
+```
+
+The numbers are matched by shape against `scripts/splash-digits.json`, which
+holds one shape or more per digit. A box the script cannot read is saved as
+`unknown-NN.png` and printed with its second; label it in a file with one line
+per second (`78 5`) and run again with `--learn labels.txt`. The big full-screen
+"10" cards and the thin ring round the timer are not targets and are ignored.
+
+Her box sits in the top right corner of older rides and on a card in the top
+left of the newest ones, so both corners are read.
+
+A ride is only added to a pack when nearly every number on screen was read, so
+more than one frame in five unread keeps it out. A class built on a guess is
+worse than no class. To read a list of rides unattended:
+
+```sh
+python scripts/splash-targets.py --batch rides.txt \
+    --pack-file packs/kaleigh-short.json --pack-name "Kaleigh Cohen · Up to 25 min"
+```
+
+Each line is a link or an id, and may add a class id and a category:
+`l4kx-EgI6Hk|kaleigh-mental-reset-21|intervals`.
+
+Before a big run, find out which overlay each ride uses. The probe takes one
+minute from the middle of a ride and says what it saw, so a ride that does not
+work is found in under a minute instead of after a full read:
+
+```sh
+python scripts/splash-targets.py --probe rides.txt --probe-report probe.json --pace 20
+```
+
+Each line is `id|seconds|title`. `--pace` waits between rides, because YouTube
+starts a bot check after a dozen quick downloads. A blocked ride is reported as
+"failed", and a second run picks up where the first stopped.
+
+When the instructor does not show the target, `scripts/youtube-callouts.py` reads
+the captions instead and builds the targets from the callouts ("find seven", "in
+the 80s", "add one up to an eight"):
+
+```sh
 python scripts/youtube-callouts.py "https://www.youtube.com/watch?v=…" --minutes 30
 ```
 
 It prints a review grid of time, gear, cadence and the words it used. Read every
-row before you keep it: dips, drills and music can fool the parser. Add
+row before you keep it: dips, drills and music fool the parser, and a countdown
+"5 4 3 2 1" can come out as a gear. Add
 `--name "30 min …" --write ride/src/main/assets/workouts/pb-….json` to save the
 class; the file name must equal the class id, and the name's first two words must
 be "<minutes> min".

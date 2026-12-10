@@ -1,5838 +1,853 @@
 {
   "id": "kaleigh-short",
   "name": "Kaleigh Cohen · Up to 25 min",
-  "version": 1,
+  "version": 8,
   "updated": "2026-12-09",
   "source": "https://www.youtube.com/@kaleigh/videos",
   "classes": [
     {
-      "id": "kaleigh-stationary-bike-workout-for-beginners-20",
-      "name": "20 min Stationary Bike Workout for Beginners",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "endurance",
+      "id": "kaleigh-mental-reset-21",
+      "name": "21 min MENTAL RESET Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
       "segments": [
         {
-          "name": "Ride",
-          "seconds": 176
+          "name": "Warm up",
+          "seconds": 53
         },
         {
           "name": "Ride",
-          "seconds": 24,
-          "effort": 6,
-          "cue": "[Music] almost there [Music] four three two one slow it b..."
+          "seconds": 22,
+          "effort": 7
         },
         {
           "name": "Ride",
-          "seconds": 103,
-          "effort": 6,
-          "cue": "hill it's a it's a a flat road but again a little bit of ..."
+          "seconds": 349,
+          "effort": 8
         },
         {
           "name": "Ride",
-          "seconds": 96,
-          "effort": 6,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "a little bit faster than that warm-up 90s if you can [Mus..."
+          "seconds": 29,
+          "effort": 7
         },
         {
           "name": "Ride",
-          "seconds": 38,
-          "effort": 1,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "one if you can that was called a rolling hill so that is ..."
+          "seconds": 98,
+          "effort": 8
         },
         {
           "name": "Ride",
-          "seconds": 140,
-          "effort": 1,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "70s up to 80s one two one two remember your form get a fo..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 21,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "for a short push where we turn it up to eight turn it up ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 127,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "down to a seven right here turn it down [Music] [Music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 33,
-          "effort": 7,
-          "cadence": [
-            75,
-            81
-          ],
-          "cue": "little bit come on right here pick it up just a little bi..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 55,
-          "effort": 8,
-          "cadence": [
-            75,
-            81
-          ],
-          "cue": "from your ear light grip on your handlebar [Applause] com..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 110,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "you were riding 70s 80s not catching the beat but we're j..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 48,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "control of this down to a 6. build it just a little bit h..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 95,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "here we are four three two one slow it back slow it back ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 30,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "70s then we're going to take it down to the 60s and that ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 112,
-          "effort": 5,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "five again i am a certified form"
-        }
-      ],
-      "video": {
-        "youtube": "rEqRmKAQ5xM"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 2200000
-    },
-    {
-      "id": "kaleigh-cycling-workout-for-beginners-21",
-      "name": "21 min Cycling Workout for Beginners",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "endurance",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 102
-        },
-        {
-          "name": "Ride",
-          "seconds": 18,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "resistance on we are running right around the mid 60s for..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 76,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "let's add one more [Music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 71,
-          "effort": 6,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "mid 60s"
-        },
-        {
-          "name": "Ride",
-          "seconds": 66,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "up to mid 80s but we're focusing we're here we are in all..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 15,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "back to mid-70s [Music] we're gonna pick it up again"
-        },
-        {
-          "name": "Ride",
-          "seconds": 71,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "pick it up mid 80s [Applause] [Music] remember your form ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 115,
-          "effort": 7,
-          "cadence": [
-            50,
-            56
-          ],
-          "cue": "slow it back and we are going to slow it down add one to ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 15,
-          "effort": 6,
-          "cadence": [
-            50,
-            56
-          ],
-          "cue": "[Music] good hold it here and have a seat that was it so ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 71,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "back to a six [Music] always feel resistance make sure yo..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 30,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "slow it back slow it back slowing the legs amazing job yo..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 71,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "[Music] find the five again five building it a little bit..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 31,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "good take it up to a seven so we're adding two from where..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 252,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "we're in the 60s"
-        },
-        {
-          "name": "Ride",
-          "seconds": 63,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "building come on 80. you've got this and we're gonna take..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 15,
-          "effort": 5,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "mid 70s amazing job on that sprint we have one left"
-        },
-        {
-          "name": "Ride",
-          "seconds": 51,
-          "effort": 5,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "you are doing awesome down to that six [Music] pick it up..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 28,
-          "effort": 1,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "one you"
-        },
-        {
-          "name": "Ride",
-          "seconds": 86,
-          "effort": 1,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "holding your six slowing down mid 60s and then we're goin..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 54,
-          "effort": 1,
-          "cadence": [
-            50,
-            56
-          ],
-          "cue": "breathing the heart rate should be coming down now slowin..."
-        }
-      ],
-      "video": {
-        "youtube": "YKCy0HlH55M"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 1800000
-    },
-    {
-      "id": "kaleigh-beginner-hip-hop-indoor-cycling-21",
-      "name": "21 min Beginner Hip Hop Indoor Cycling Class",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "endurance",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 76
-        },
-        {
-          "name": "Ride",
-          "seconds": 40,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "for a speed increase right now for our rpms we're 70s 80s..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 85,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "on our form so we can maintain that through the whole wor..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 102,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[Music] in the 60s i'll give you a one two count two whic..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 59,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "up to eight ooh that hill is getting a little bit steeper"
-        },
-        {
-          "name": "Ride",
-          "seconds": 30,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "gonna be short but i want you to challenge yourself turn ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 186,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "turn it down now back to a seven got another challenge fo..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 109,
-          "effort": 6,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[Music] six breathe grab a drink dry"
-        },
-        {
-          "name": "Ride",
-          "seconds": 174,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "breathing we're gonna get ready to pick it up right now 7..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 54,
-          "effort": 6,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "two songs a climb in a sprint these are a little bit quic..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 100,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "we're gonna find 10 today that is the top of your mountai..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 93,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "one find seven amazing job that is a tough tough one"
-        },
-        {
-          "name": "Ride",
-          "seconds": 149,
-          "effort": 6,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "breathe ten more turn it down find six get ready this is it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 40,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "well let's take it down to a five we haven't been to a fi..."
-        }
-      ],
-      "video": {
-        "youtube": "NvCMWEWckw8"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 1100000
-    },
-    {
-      "id": "kaleigh-fat-burning-beginner-stationary-bike-20",
-      "name": "20 min FAT BURNING Beginner Stationary Bike Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "endurance",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 58
-        },
-        {
-          "name": "Ride",
-          "seconds": 172,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "workout and this is your time so we're gonna make it coun..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 51,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "it will get easier so right now we're going to turn it up..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 106,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "resistance a little bit we're gonna add one turn it up co..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 122,
-          "effort": 5,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "are doing the work we're going to turn it down to a five ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 127,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "eighties"
-        },
-        {
-          "name": "Ride",
-          "seconds": 89,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "[Music] hold that seven"
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "get ready rpm in the 70s here we go right come on push it..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 50,
-          "effort": 1,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "one both legs back in it together"
+          "seconds": 205,
+          "effort": 9
         },
         {
           "name": "Ride",
           "seconds": 78,
-          "effort": 1,
-          "cadence": [
-            77,
-            83
-          ],
-          "cue": "[Music] one both legs [Music] come on push it right in he..."
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 429,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 34,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "l4kx-EgI6Hk"
+      },
+      "pack": "Kaleigh Cohen · Up to 25 min"
+    },
+    {
+      "id": "kaleigh-metcon-22",
+      "name": "22 min METCON Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 16
+        },
+        {
+          "name": "Ride",
+          "seconds": 180,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 163,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 134,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 119,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 251,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 182,
+          "effort": 8
         },
         {
           "name": "Ride",
           "seconds": 21,
-          "effort": 1,
-          "cadence": [
-            77,
-            83
-          ],
-          "cue": "are slow and heavy and then we take it down and we just g..."
+          "effort": 7
         },
         {
           "name": "Ride",
-          "seconds": 60,
-          "effort": 1,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "slowing the legs down in the 60s here one two one two tak..."
+          "seconds": 179,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 70,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 23,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "sdClkZYCtUs"
+      },
+      "pack": "Kaleigh Cohen · Up to 25 min"
+    },
+    {
+      "id": "kaleigh-max-out-metcon-19",
+      "name": "19 min MAX OUT METCON Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 20
+        },
+        {
+          "name": "Ride",
+          "seconds": 139,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 62,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 140,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 39,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 36,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 74,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 125,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 217,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 15,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 33,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 7
         },
         {
           "name": "Ride",
           "seconds": 35,
-          "effort": 2,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "two we're gonna get ready to bring it out to third here w..."
+          "effort": 8
         },
         {
           "name": "Ride",
-          "seconds": 256,
-          "effort": 1,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "one"
+          "seconds": 131,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "ehr1_qNC664"
+      },
+      "pack": "Kaleigh Cohen · Up to 25 min"
+    },
+    {
+      "id": "kaleigh-fat-burning-beginner-stationary-bi",
+      "name": "20 min FAT BURNING Beginner Stationary Bike Workout | 20 Minute",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 42
+        },
+        {
+          "name": "Ride",
+          "seconds": 192,
+          "effort": 5
+        },
+        {
+          "name": "Ride",
+          "seconds": 51,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 26,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 27,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 5
+        },
+        {
+          "name": "Ride",
+          "seconds": 13,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 43,
+          "effort": 5
+        },
+        {
+          "name": "Ride",
+          "seconds": 333,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 42,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 35,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 22,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 132,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 94,
+          "effort": 5
         }
       ],
       "video": {
         "youtube": "ETEUzBDJNS8"
       },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 700000
+      "pack": "Kaleigh Cohen · Up to 25 min"
     },
     {
-      "id": "kaleigh-hiit-for-fat-loss-21",
-      "name": "21 min HIIT for Fat Loss",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
+      "id": "kaleigh-15-min-metabolic-boosting-cycling-",
+      "name": "14 min METABOLIC BOOSTING cycling workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
       "segments": [
         {
-          "name": "Ride",
-          "seconds": 94
-        },
-        {
-          "name": "Ride",
-          "seconds": 44,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "[Music] blow it back back mid 70s one two one two and the..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 23,
-          "effort": 5,
-          "cadence": [
-            75,
-            86
-          ],
-          "cue": "at five almost there"
-        },
-        {
-          "name": "Ride",
-          "seconds": 63,
-          "effort": 6,
-          "cadence": [
-            75,
-            86
-          ],
-          "cue": "nice job heart rate is already coming up turn it up one f..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 23,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "right out of the gate we're going this is what hit is abo..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 140,
-          "effort": 6,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "six find a six pick it up pick it up and go [Music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 50,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "to one add one up to a seven so this is that mid-heel you..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 114,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "sprinting right now 70s 80s at that seven [Music] let's r..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 71,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "chest out helps you breathe here turn it down one find si..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 22,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "saddle can you want to challenge you're trying to try to ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 275,
-          "effort": 7,
-          "cadence": [
-            75,
-            86
-          ],
-          "cue": "can be plus or minus there 5 10 rpm good light on your bars"
+          "name": "Warm up",
+          "seconds": 15
         },
         {
           "name": "Ride",
           "seconds": 37,
-          "effort": 7,
-          "cadence": [
-            55,
-            60
-          ],
-          "cue": "try not to go below 55 rpms if you do"
+          "effort": 6
         },
         {
           "name": "Ride",
-          "seconds": 93,
-          "effort": 2,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "sprints are going to be at a six we're going to push ridi..."
+          "seconds": 31,
+          "effort": 7
         },
         {
           "name": "Ride",
-          "seconds": 58,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "and i want you to make the most of it come on let's start..."
+          "seconds": 32,
+          "effort": 6
         },
         {
           "name": "Ride",
-          "seconds": 58,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "though hold it right here oh my gosh hold the stick slowi..."
+          "seconds": 53,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 37,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 263,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 66,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 97,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 266,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "JAsQGn2rzmY"
+      },
+      "pack": "Kaleigh Cohen · Up to 25 min"
+    },
+    {
+      "id": "kaleigh-20-minute-full-seated-beginner-ind",
+      "name": "23 min FULL SEATED Beginner Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 46
+        },
+        {
+          "name": "Ride",
+          "seconds": 57,
+          "effort": 5
+        },
+        {
+          "name": "Ride",
+          "seconds": 132,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 26,
+          "effort": 5
+        },
+        {
+          "name": "Ride",
+          "seconds": 23,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 24,
+          "effort": 5
+        },
+        {
+          "name": "Ride",
+          "seconds": 14,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 23,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 25,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 36,
+          "effort": 8
         },
         {
           "name": "Ride",
           "seconds": 17,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "starts jumbling when they [ __ ] up [Music] but let's slo..."
+          "effort": 7
         },
         {
           "name": "Ride",
-          "seconds": 47,
-          "effort": 5,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "we're holding the stick we're gonna take it down to a fiv..."
+          "seconds": 19,
+          "effort": 9
         },
         {
           "name": "Ride",
-          "seconds": 81,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "to our five legs are slowing down now in the 60s [Music]"
-        }
-      ],
-      "video": {
-        "youtube": "-nrEEXkod-s"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 663000
-    },
-    {
-      "id": "kaleigh-full-seated-beginner-indoor-cycling-23",
-      "name": "23 min FULL SEATED Beginner Indoor Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "endurance",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 61
+          "seconds": 27,
+          "effort": 7
         },
         {
           "name": "Ride",
           "seconds": 38,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "so glad that you are here joining me for this ride but ri..."
+          "effort": 6
         },
         {
           "name": "Ride",
-          "seconds": 133,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "two one slow it back add one find your six"
+          "seconds": 25,
+          "effort": 7
         },
         {
           "name": "Ride",
-          "seconds": 147,
-          "effort": 5,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "discouraged just keep going down to a five come on pick i..."
+          "seconds": 86,
+          "effort": 6
         },
         {
           "name": "Ride",
-          "seconds": 270,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "it back down in the 60s how you doing"
+          "seconds": 127,
+          "effort": 7
         },
         {
           "name": "Ride",
-          "seconds": 39,
-          "effort": 5,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "riding in the 80s again the rpm is at range so you can ha..."
+          "seconds": 27,
+          "effort": 8
         },
         {
           "name": "Ride",
-          "seconds": 130,
-          "effort": 1,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "one right leg just focusing on this"
+          "seconds": 18,
+          "effort": 7
         },
         {
           "name": "Ride",
-          "seconds": 35,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "slow it back slow it back find seven once more and then w..."
+          "seconds": 24,
+          "effort": 8
         },
         {
           "name": "Ride",
-          "seconds": 35,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "in the sixties one two one [Music]"
+          "seconds": 31,
+          "effort": 9
         },
         {
           "name": "Ride",
-          "seconds": 89,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "through a tent that is the top of your hill come on down ..."
+          "seconds": 46,
+          "effort": 8
         },
         {
           "name": "Ride",
-          "seconds": 219,
-          "effort": 8,
-          "cadence": [
-            65,
-            76
-          ],
-          "cue": "it up at your eight this is a challenge this is working o..."
+          "seconds": 30,
+          "effort": 9
         },
         {
           "name": "Ride",
-          "seconds": 196,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "those legs in the 60s"
+          "seconds": 32,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 64,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 124,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 158,
+          "effort": 5
         }
       ],
       "video": {
         "youtube": "W9sHnLwgz3o"
       },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 416000
+      "pack": "Kaleigh Cohen · Up to 25 min"
     },
     {
-      "id": "kaleigh-fun-fierce-fat-burner-cycling-21",
-      "name": "21 min FUN & FIERCE FAT BURNER cycling workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "endurance",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 14
-        },
-        {
-          "name": "Ride",
-          "seconds": 176,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "got both of them find your seven riding 80s 90s here now ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 126,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "reach down five nine Pace in the 60s seated climb first w..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 106,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "sprinting at your seven [Music] ten seconds out have a seat"
-        },
-        {
-          "name": "Ride",
-          "seconds": 168,
-          "effort": 7,
-          "cadence": [
-            95,
-            106
-          ],
-          "cue": "off from there try to give it 5 10 RPM from where you are..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 129,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "position first [Music] am I working in the 90s here try t..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 74,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "quicker Pace 80s 90s [Music] can't believe we're almost h..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 104,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "still working here so those Sprints you push yourself com..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 172,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "it's such a fun combo we're getting ready up and push it ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 13,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "in the 60s speed over now two songs the same this ride"
-        },
-        {
-          "name": "Ride",
-          "seconds": 137,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "nine right now come on nine [Music] here come on"
-        },
-        {
-          "name": "Ride",
-          "seconds": 67,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[Music] oh my drop it find seven breathe here you're not ..."
-        }
-      ],
-      "video": {
-        "youtube": "8PJMYSB1kxQ"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 372000
-    },
-    {
-      "id": "kaleigh-full-seated-bike-workout-for-20",
-      "name": "20 min FULL SEATED Bike Workout for BEGINNERS",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "endurance",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 37
-        },
-        {
-          "name": "Ride",
-          "seconds": 58,
-          "effort": 5,
-          "cue": "five I use a five to ten scale so you can think about tha..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 28,
-          "effort": 5,
-          "cadence": [
-            85,
-            90
-          ],
-          "cue": "was like we gotta go pick it up here just a little bit if..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 34,
-          "effort": 6,
-          "cadence": [
-            85,
-            90
-          ],
-          "cue": "so use this as a recovery it's a short recovery next we'r..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 53,
-          "effort": 6,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "we're gonna feel so amazing by the end of this ride slow ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 66,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "we're gonna get ready add one come on seven turn it up fe..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 175,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "listen to your body again we're getting ready to add one ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 47,
-          "effort": 6,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "hold the six just hold six because this"
-        },
-        {
-          "name": "Ride",
-          "seconds": 31,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "work it in the 80s if you can so let's go for it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 117,
-          "effort": 7,
-          "cadence": [
-            85,
-            96
-          ],
-          "cue": "try to pick up your pace maybe 5 10 RPMs this is getting ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 21,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "breathing slow that pace down now in the 70s holding seve..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 59,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "your pace down here actually we're in the 60s not in the ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 80,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "then on that way down you sprinted out so we're back to t..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 150,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "so turn it up here finding your seven Pace in the 70s so ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 29,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "four three two one slow it back find seven quick recovery"
-        },
-        {
-          "name": "Ride",
-          "seconds": 59,
-          "effort": 1,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "one here though right here right now hey come on keep tha..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 91,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "nine and then we'll find the ten that nine is coming up s..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 93,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "back looking if you have your computer with the RPM looki..."
-        }
-      ],
-      "video": {
-        "youtube": "HY6ut9OaAHI"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 351000
-    },
-    {
-      "id": "kaleigh-quickly-burn-fat-rhythmic-indoor-25",
-      "name": "25 min QUICKLY BURN FAT, Rhythmic Indoor Cycling",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
+      "id": "kaleigh-beginner-hip-hop-21",
+      "name": "21 min Beginner Hip Hop Indoor Cycling Class",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
       "category": "intervals",
       "segments": [
         {
-          "name": "Ride",
-          "seconds": 24
+          "name": "Warm up",
+          "seconds": 48
         },
         {
           "name": "Ride",
-          "seconds": 36,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "riding right around 90s 80s 90s we're gonna pick up the p..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 292,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "slowing it back back 80s 90s"
-        },
-        {
-          "name": "Ride",
-          "seconds": 54,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "[Music] breathing we're gonna take it down in just a seco..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 353,
-          "effort": 4,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "four"
-        },
-        {
-          "name": "Ride",
-          "seconds": 102,
-          "effort": 4,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "climb let's go [Music] in the 60s one two one two thirds ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 74,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "nine and down"
-        },
-        {
-          "name": "Ride",
-          "seconds": 49,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "nine down to an eight"
-        },
-        {
-          "name": "Ride",
-          "seconds": 31,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "seven go"
-        },
-        {
-          "name": "Ride",
-          "seconds": 18,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "four three two one slowly back find eight so i don't know..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 60,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "now come on 80s 90s 100 that sprint one more sprint for this"
-        },
-        {
-          "name": "Ride",
-          "seconds": 32,
-          "effort": 10,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "[Music] all right add two"
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "nine breathe"
-        },
-        {
-          "name": "Ride",
-          "seconds": 393,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "two one two in the sixties right now seated climb"
-        }
-      ],
-      "video": {
-        "youtube": "Ug4YawIWfuc"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 254000
-    },
-    {
-      "id": "kaleigh-tabata-indoor-cycling-class-19",
-      "name": "19 min TABATA Indoor Cycling Class",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 336
-        },
-        {
-          "name": "Ride",
-          "seconds": 114,
-          "effort": 7,
-          "cue": "we gotta turn it up to a seven add a"
-        },
-        {
-          "name": "Ride",
-          "seconds": 57,
-          "effort": 1,
-          "cue": "one slow it back one minute recovery find your sticks if ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 58,
-          "effort": 8,
-          "cue": "find eight come on turn it up to eight seated climb let's..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "effort": 9,
-          "cue": "we go we've gotta turn it up to a nine seated nine we're ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 57,
-          "effort": 1,
-          "cue": "one fold it up or slow it back bring it up when you're re..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 33,
-          "effort": 10,
-          "cue": "three two one here we are turn it up to a ten"
-        },
-        {
-          "name": "Ride",
-          "seconds": 44,
-          "effort": 1,
-          "cue": "one i'm gonna take a little bit of resistance off [Music]..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 16,
-          "effort": 9,
-          "cue": "nine come on challenge yourself you"
-        },
-        {
-          "name": "Ride",
-          "seconds": 48,
-          "effort": 1,
-          "cue": "one down one minute [Music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 58,
-          "effort": 6,
-          "cue": "find six now if you're not there make sure it's heavy eno..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 64,
-          "effort": 7,
-          "cue": "have four three two one slow it back find seven find seven"
-        },
-        {
-          "name": "Ride",
-          "seconds": 39,
-          "effort": 1,
-          "cue": "one bring it up to third or stay in the"
-        },
-        {
-          "name": "Ride",
-          "seconds": 225,
-          "effort": 9,
-          "cue": "find nine come on standing or over the saddle let's go [M..."
-        }
-      ],
-      "video": {
-        "youtube": "I_kbZS2LxQM"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 251000
-    },
-    {
-      "id": "kaleigh-hiit-cardio-cycling-workout-15",
-      "name": "15 min HIIT Cardio Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 43,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "I am so glad you did not skip this ride today. Reach down..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 40,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "And then I really want you to push that pace working 80s,..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 58,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "eight. Breathing. Shoulders relaxed. Head is up. Core is ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 259,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven. DROP IT TO BUILD IT. All in. Four, three, two, one."
-        },
-        {
-          "name": "Ride",
-          "seconds": 41,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Three to go. Climb. Inverted sprint. Climb. So, moving on..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 10,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "1 5 10 LET'S GO OVER THAT SADDLE."
-        },
-        {
-          "name": "Ride",
-          "seconds": 60,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "We're going to get ready to go back up. THIRD. FIND THAT ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 23,
-          "effort": 3,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Three. 70s, 80s, 90s We were at five. Four."
-        },
-        {
-          "name": "Ride",
-          "seconds": 100,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "sprints, we turn up to an eight. Take off. This song is c..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 28,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Last sprint of the day. Here we go. Eight. Slow it back. ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 85,
-          "effort": 1,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "ONE OF THEM. I KNEW WE HAD TO END WITH ALL THAT POWER. Th..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 152,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Five seconds. Here we go. 10."
-        }
-      ],
-      "video": {
-        "youtube": "Pte7Jcp3IcQ"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 227000
-    },
-    {
-      "id": "kaleigh-hiit-cardio-indoor-cycling-workout-17",
-      "name": "17 min HIIT CARDIO INDOOR CYCLING WORKOUT",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 34
-        },
-        {
-          "name": "Ride",
-          "seconds": 35,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "are going to get going you're at your six we're pushing a..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 67,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "90s here we go four three two one let's go above the beat"
-        },
-        {
-          "name": "Ride",
-          "seconds": 164,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "right into jumps turn it up to an eight"
-        },
-        {
-          "name": "Ride",
-          "seconds": 166,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "down to a down to a seven we're sprinting come on 80s 90s"
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "nine up two [Music] in the seventies one two one two we'r..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 117,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "[Music] four three two one down breathing [Music] yes com..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 46,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "come on back two three four up back up hold it here we're..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 74,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "three two one breathing take it down to your seven we're ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 14,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "seven take it down breathing here"
-        },
-        {
-          "name": "Ride",
-          "seconds": 36,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "make it count and that's what we have today nine rolling ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 77,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "then we sprint find 10. have a seat"
-        },
-        {
-          "name": "Ride",
-          "seconds": 159,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "seven you're at 100 right now come on take the whole city..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 62,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "five come on breathe [Music] and don't just feel like you..."
-        }
-      ],
-      "video": {
-        "youtube": "VrdrnXIpECU"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 194000
-    },
-    {
-      "id": "kaleigh-mood-boosting-indoor-cycling-workout-21",
-      "name": "21 min MOOD-BOOSTING Indoor Cycling Workout!",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 17
-        },
-        {
-          "name": "Ride",
-          "seconds": 28,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "let's do this right here in the 60s we are starting out f..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 28,
-          "cadence": [
-            80,
-            96
-          ],
-          "cue": "going to drop it to a six and then I want you to pick it ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 87,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "1 five your seven back in the 60s push"
-        },
-        {
-          "name": "Ride",
-          "seconds": 35,
-          "effort": 7,
-          "cadence": [
-            80,
-            96
-          ],
-          "cue": "seven and you pick it up that 20 30 RPM let's go come on ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 257,
-          "effort": 3,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "sets pick it up now come on 8 90s even up to 100 these ar..."
+          "seconds": 72,
+          "effort": 5
         },
         {
           "name": "Ride",
           "seconds": 84,
-          "effort": 3,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "it out to third hold your nine and out to third in the 60..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 45,
-          "effort": 1,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "one w party has begun no joke right we"
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "10 and a saddle 10 here it comes turn it over 4 3 2 1 [Mu..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 90,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "nine I"
-        },
-        {
-          "name": "Ride",
-          "seconds": 55,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[Music] 10 who know you can have so much fun in a 10 in t..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 69,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "eight it's all in here weaz I feel"
-        },
-        {
-          "name": "Ride",
-          "seconds": 14,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "to lose control ain't got no time to slow we lose control..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 19,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "seven we're going to take this right to"
-        },
-        {
-          "name": "Ride",
-          "seconds": 12,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "amazing 4 3 2 1 hold eight slow it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 145,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "70s we have got switch back into freezes"
-        },
-        {
-          "name": "Ride",
-          "seconds": 15,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "woo drop it about 10 RPMs turn it up to a nine come"
-        },
-        {
-          "name": "Ride",
-          "seconds": 37,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven just hold your hand on the dial get comfy there get..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 231,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "on back in the 60s"
-        }
-      ],
-      "video": {
-        "youtube": "4GtsF-TyyHA"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 180000
-    },
-    {
-      "id": "kaleigh-happy-pop-music-20",
-      "name": "20 min HAPPY POP MUSIC",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 17
-        },
-        {
-          "name": "Ride",
-          "seconds": 37,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "want to track your workout you can start that now as well..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 47,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "one there it is turn it back up find eight back in the 60..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 37,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[Music] beat and just stay nice and light on your bars ne..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 66,
-          "effort": 6,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "a seat again we're going to find six and we're going to p..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 154,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "and we are going to do jogging speed increases so right n..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 39,
-          "effort": 1,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "one"
-        },
-        {
-          "name": "Ride",
-          "seconds": 15,
-          "effort": 10,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "10"
-        },
-        {
-          "name": "Ride",
-          "seconds": 21,
-          "effort": 2,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "two oh hello we have"
-        },
-        {
-          "name": "Ride",
-          "seconds": 57,
-          "effort": 10,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "here 20 seconds [Music] out check your form head up shoul..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 170,
-          "effort": 1,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "1 turn it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 33,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "four three two one and drop it down find eight"
-        },
-        {
-          "name": "Ride",
-          "seconds": 292,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "when it gets tough working here 90s 9s we have got three"
-        },
-        {
-          "name": "Ride",
-          "seconds": 76,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "on this one going on so stay focused but keep it heavy in..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 16,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "turning it up to a 10 right here"
-        },
-        {
-          "name": "Ride",
-          "seconds": 64,
-          "effort": 4,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "push four"
-        },
-        {
-          "name": "Ride",
-          "seconds": 80,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "there it is Drop It find seven"
-        }
-      ],
-      "video": {
-        "youtube": "EKEyfzoM5l0"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 164000
-    },
-    {
-      "id": "kaleigh-high-burn-rhythm-indoor-cycling-23",
-      "name": "23 min HIGH-BURN Rhythm Indoor Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 161,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "we are going to make it count today so reach down and fin..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 29,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "need here to get warm and then we give it everything we'r..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 40,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "seven all in all in with that pace try to catch that beat..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 38,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "breathe back up find nine Pace in the"
-        },
-        {
-          "name": "Ride",
-          "seconds": 13,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "10 one final Sprint elbows tucked in head up chest up her..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 186,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "breathing 10 out we're going to have a seat we're going t..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "eight oh that's right oh my I told you we are getting it ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 138,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "in the 90s build that pace we go in eight I'm going to co..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 240,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Pace but we're not easing up on intensity mid 70s all rig..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 54,
-          "effort": 2,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "up out one and two and and two out and two back two there..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 123,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "[Music] 90s inted Sprint we're going to turn it up to an ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 21,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "but this time heavy bring your pace [Music] down into the..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 77,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "you we got this add one find that nine we're starting with"
-        },
-        {
-          "name": "Ride",
-          "seconds": 77,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "our Pace find nine and [Music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 37,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "third 10 and over to"
-        },
-        {
-          "name": "Ride",
-          "seconds": 154,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "seat breathe find eight let's start lowering"
-        }
-      ],
-      "video": {
-        "youtube": "DLfF_5sW-5w"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 162000
-    },
-    {
-      "id": "kaleigh-quick-intense-10-minute-cycling-9",
-      "name": "9 min Quick & INTENSE 10-minute Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 18,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "through the spectrum of speed and resistance this is our ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 33,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "and find 10 this is our journey right here sign 10 Pace i..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 58,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "70s here it comes 4 3 2 1 right now find your nine pick it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 47,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Sprint and we're getting ready for that next change it's ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 73,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "getting ready to find seven and pick it up in the 90s les..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 58,
-          "effort": 5,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "comes Build It Build It come on five out you're going to ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 44,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "it back up to a seven and in the '90s we're right here co..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 38,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "up to an [Music] eight come on push and pull get ready"
-        },
-        {
-          "name": "Ride",
-          "seconds": 33,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "80s drive it home now Less Than 3"
-        },
-        {
-          "name": "Ride",
-          "seconds": 16,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "one-of-a-kind Journey song just by the way how awesome is..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 60,
-          "effort": 5,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "get ready 5"
-        },
-        {
-          "name": "Ride",
-          "seconds": 62,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "here come on Final 10 is going to be a standing 10 out in"
-        },
-        {
-          "name": "Ride",
-          "seconds": 45,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "saddle find seven breathe right here you are the bomb com..."
-        }
-      ],
-      "video": {
-        "youtube": "r1Nw0vNWh1Q"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 149000
-    },
-    {
-      "id": "kaleigh-full-seated-hiit-15",
-      "name": "15 min FULL SEATED HIIT",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 26
-        },
-        {
-          "name": "Ride",
-          "seconds": 16,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "around the 80s if you don't have a computer that shows yo..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 36,
-          "cadence": [
-            85,
-            96
-          ],
-          "cue": "about five 10 rpm oh and here it is let's go one two one ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 92,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "everything in the 80s let's talk about form before"
-        },
-        {
-          "name": "Ride",
-          "seconds": 320,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "squadron quads are starting slow it back good turn it up ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 70,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "but slow it down a little bit oh yeah oh eight in the six..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 76,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "helps me get through whatever and then after you're feeli..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 211,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[Music] all right last and final working song sprint's co..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 75,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "will be down in the description you can find those there ..."
-        }
-      ],
-      "video": {
-        "youtube": "SoRw4HDfxEQ"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 148000
-    },
-    {
-      "id": "kaleigh-hiit-cardio-indoor-cycling-workout-23",
-      "name": "23 min HIIT CARDIO Indoor Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 166,
-          "effort": 7,
-          "cadence": [
-            80,
-            85
-          ],
-          "cue": "your water bottle get your towel and let's do this find s..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 153,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "know keep your pace in the 90s give it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 33,
-          "effort": 6,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "[Music] six the is"
-        },
-        {
-          "name": "Ride",
-          "seconds": 67,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "breath find seven back up right here ' 80s 90s now in bet..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 67,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "now because we're gonna need it we're almost halfway thro..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 55,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "down we turn it up to a [Music] 10 so it's coming up you'..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 12,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "nine fine"
-        },
-        {
-          "name": "Ride",
-          "seconds": 162,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "[Music] 90s This song is called get it done and that is w..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 164,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "mid 70s"
-        },
-        {
-          "name": "Ride",
-          "seconds": 28,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "hold 10"
-        },
-        {
-          "name": "Ride",
-          "seconds": 87,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "[Music] nine so in 10 we're going to turn it up"
-        },
-        {
-          "name": "Ride",
-          "seconds": 39,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "[Music] in there it [Music] is back it off turn it up by ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 39,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "two3 10 is"
-        },
-        {
-          "name": "Ride",
-          "seconds": 135,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "seven take"
-        },
-        {
-          "name": "Ride",
-          "seconds": 229,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "[Music] down saddle nine"
-        }
-      ],
-      "video": {
-        "youtube": "GaGKG_fHvfs"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 144000
-    },
-    {
-      "id": "kaleigh-tabata-ride-10",
-      "name": "10 min TABATA Ride",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 22
-        },
-        {
-          "name": "Ride",
-          "seconds": 49,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "beach so first things first remember that right now we're..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 29,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven we're going to go again here we go four 3 2 20 on c..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 64,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven we're going to turn it up to an eight 20 seconds al..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 17,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "nine and Jog turn it up and let's go 20 shoulders over hi..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 44,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "two one hold nine slow it back 5 Seconds we go"
-        },
-        {
-          "name": "Ride",
-          "seconds": 108,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "four 2 10 push come on work get 70s plus"
-        },
-        {
-          "name": "Ride",
-          "seconds": 123,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "ready sprinting again we're going to hold seven we've got..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 60,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "three two one hold eight jogging Sprint"
-        },
-        {
-          "name": "Ride",
-          "seconds": 52,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "got here's two one hold nine Sprint to"
-        },
-        {
-          "name": "Ride",
-          "seconds": 45,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "10 breathe"
-        }
-      ],
-      "video": {
-        "youtube": "g3ZdqBdyoU8"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 129000
-    },
-    {
-      "id": "kaleigh-quick-burn-hiit-cardio-indoor-22",
-      "name": "22 min QUICK BURN HIIT CARDIO Indoor Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 19
-        },
-        {
-          "name": "Ride",
-          "seconds": 70,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Pace up here in the 80s so if you have a computer I'm goi..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 37,
-          "effort": 5,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "your work here it comes five Out start building it let's"
-        },
-        {
-          "name": "Ride",
-          "seconds": 18,
-          "effort": 1,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "one so you're going to see our second"
-        },
-        {
-          "name": "Ride",
-          "seconds": 157,
-          "effort": 1,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "90s so a quicker Pace from that warmup 1 two one two gett..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 73,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "up eight out turn that whole thing up top of your"
-        },
-        {
-          "name": "Ride",
-          "seconds": 52,
-          "effort": 9,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "it down to a nine hold third right here nine and third el..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 20,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "whatever find an eight the heaviness was taking over my b..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 156,
-          "effort": 10,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "up keep it light 10 out Pace in the 90s so again this is ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 38,
-          "effort": 4,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "six build it four out 5 six let's [Music] go"
-        },
-        {
-          "name": "Ride",
-          "seconds": 48,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven you just take off let's go [Music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 42,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven let's do it come [Music] on"
-        },
-        {
-          "name": "Ride",
-          "seconds": 37,
-          "effort": 1,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "1 breathe turn it up you feel this intensity remember at ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 31,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "pull go into your working leg we're going to turn it up t..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 17,
-          "effort": 5,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "nine push it five"
-        },
-        {
-          "name": "Ride",
-          "seconds": 58,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "other side so back up to a nine keep that beat work that"
-        },
-        {
-          "name": "Ride",
-          "seconds": 41,
-          "effort": 2,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "two shoulders over hips light on your bars"
-        },
-        {
-          "name": "Ride",
-          "seconds": 128,
-          "effort": 2,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Sprint try to push your pace here so keep your seven here..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 321,
-          "effort": 3,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "[Applause] Speedo add one turn it up already N9 in the 70..."
-        }
-      ],
-      "video": {
-        "youtube": "opJJpkwTBC0"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 125000
-    },
-    {
-      "id": "kaleigh-this-is-way-more-fun-21",
-      "name": "21 min This is WAY more fun than a normal Spin class",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 118,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "to have fun so find your six and pick your pace up here t..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 21,
-          "effort": 1,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "1 blow it back back"
-        },
-        {
-          "name": "Ride",
-          "seconds": 13,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "ready 10 more we're going to turn it up to a seven now th..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "effort": 1,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "[Music] [Applause] one final speed increase 2 second push..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 49,
-          "effort": 2,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "back woo Pace in the 70s add one come on and pull we're w..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 98,
-          "effort": 4,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "four and saddle two three four back up"
-        },
-        {
-          "name": "Ride",
-          "seconds": 47,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "on we're going to add one up to that nine for our final s..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 97,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "more in the 60s oh man that slow down should feel good bu..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 29,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "10 woo first 10 of the day it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 43,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "seven let's"
-        },
-        {
-          "name": "Ride",
-          "seconds": 48,
-          "effort": 9,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "we're working 90s so pick it up add one come on eight thr..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 109,
-          "effort": 2,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "two and saddle at let's go three four"
-        },
-        {
-          "name": "Ride",
-          "seconds": 51,
-          "effort": 2,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "focused it's 3 minutes we're getting ready Pace in the 60..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 13,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "nine heavy here we go Tick Tock back for"
-        },
-        {
-          "name": "Ride",
-          "seconds": 27,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "eight and up back two 4 6 eight and up"
-        },
-        {
-          "name": "Ride",
-          "seconds": 36,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "nine we're going to have a seat in four"
-        },
-        {
-          "name": "Ride",
-          "seconds": 56,
-          "effort": 4,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "four"
-        },
-        {
-          "name": "Ride",
-          "seconds": 20,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "that comfort zone you take off for the Sprint and then yo..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 53,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "that six please ensure you have resistance you do the wor..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 81,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "hold six find seven keep that pace 80s 90s push it think ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 18,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "one wo breathe hold seven you're going"
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "down and find nine I was giving you as long of a break as..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 126,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "it up to a 10 and we're going to pick our Pace up right n..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 73,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "all eight [Music]"
-        }
-      ],
-      "video": {
-        "youtube": "NllmLQhW4Dc"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 122000
-    },
-    {
-      "id": "kaleigh-intense-intervals-cycling-workout-21",
-      "name": "21 min INTENSE INTERVALS cycling workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 28
-        },
-        {
-          "name": "Ride",
-          "seconds": 101,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "in the description all about how I call out resistance we..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 155,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "eight and we Sprint it out it's all in [Music] 80s 90s he..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 82,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "so I went back in the 70s whole day for"
-        },
-        {
-          "name": "Ride",
-          "seconds": 91,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "now we're gonna turn it up to a ten and then we'll take i..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 169,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "slow the pace back in the 60s now"
-        },
-        {
-          "name": "Ride",
-          "seconds": 24,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "breathe reach down add one find eight the all Power Beats..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 142,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "our toes alligators pushing in the 90s"
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "like you are chasing your dreams you're not gonna let the..."
+          "effort": 6
         },
         {
           "name": "Ride",
           "seconds": 107,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven and drop it drop that pace drop that resistance"
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 7,
-          "cadence": [
-            50,
-            56
-          ],
-          "cue": "so breathe and just get ready for that push now [Music] b..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 39,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "60s fine nine come on [Music] one two one two just ten in..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 94,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "find find eight because I Want You to Breathe 15 seconds ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 44,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "10 and up [Music] four three two one come on huh [Music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 136,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "fine seven and breathe oh my God you're seven yeah oh my ..."
-        }
-      ],
-      "video": {
-        "youtube": "v1TEezdfir8"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 116000
-    },
-    {
-      "id": "kaleigh-pop-music-indoor-cycling-workout-22",
-      "name": "22 min POP Music Indoor Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 14
-        },
-        {
-          "name": "Ride",
-          "seconds": 35,
-          "effort": 8,
-          "cue": "Find eight. Here we go. Start your watch if [music] you w..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 17,
-          "effort": 2,
-          "cadence": [
-            100,
-            115
-          ],
-          "cue": "it up. 15 on. Now push it up about 20, 30 RPMs, 80s, 90s ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 19,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Next, we're going to find nine in third."
-        },
-        {
-          "name": "Ride",
-          "seconds": 22,
-          "effort": 2,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "two. Here [music] we go. Nine and third."
-        },
-        {
-          "name": "Ride",
-          "seconds": 43,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "10 out. We saddle and we go. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 148,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Pick up your pace in the 90s. [music] body. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 182,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "four 3 and drop it. Seven. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 42,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Hold eight. [music] Grab a drink. Dry off if you need it...."
-        },
-        {
-          "name": "Ride",
-          "seconds": 156,
-          "effort": 9,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "nine. [music] [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 199,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Eight. Keep it heavy."
-        },
-        {
-          "name": "Ride",
-          "seconds": 80,
-          "effort": 9,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Nine. Here we go."
-        },
-        {
-          "name": "Ride",
-          "seconds": 49,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Next is 10 and 30 in 10. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 145,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Seven. Let's go. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 184,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Here comes 10. 10. And a final"
-        }
-      ],
-      "video": {
-        "youtube": "n5FmSIoPVhQ"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 111000
-    },
-    {
-      "id": "kaleigh-hiit-indoor-cycling-for-beginners-16",
-      "name": "16 min HIIT Indoor Cycling for BEGINNERS",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 87
-        },
-        {
-          "name": "Ride",
-          "seconds": 62,
-          "cadence": [
-            85,
-            90
-          ],
-          "cue": "pick it up a little bit maybe 5 rpms maybe 10 rpm working..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 66,
-          "cadence": [
-            90,
-            100
-          ],
-          "cue": "pick it up right above that beat about five ten rpms agai..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 38,
-          "effort": 6,
-          "cadence": [
-            90,
-            100
-          ],
-          "cue": "the bike slow it back slow it back hold six hit training ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 113,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "riding 80s 90s then i want you to push that speed and try..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 29,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "reach down you gotta add two now i told"
-        },
-        {
-          "name": "Ride",
-          "seconds": 117,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "we're getting ready for second position get ready up one ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 97,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "70s 80s 90s we're gonna do an inverted sprint where we tu..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 63,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "drop it down to a six again here 70s 80s 90s recovering m..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 23,
-          "effort": 6,
-          "cadence": [
-            50,
-            56
-          ],
-          "cue": "we are going for a climb [Music] if you're catching that ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 100,
-          "effort": 8,
-          "cadence": [
-            50,
-            56
-          ],
-          "cue": "third to climb you're gonna increase resistance but right..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 21,
-          "effort": 9,
-          "cadence": [
-            50,
-            56
-          ],
-          "cue": "down add one last and final push all the way to the top t..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 42,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "now we're hitting just a little bit quicker in the 70s bu..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 122,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "i gotta say in about 10 seconds we're gonna turn it down ..."
-        }
-      ],
-      "video": {
-        "youtube": "GzEpFWfFWiQ"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 103000
-    },
-    {
-      "id": "kaleigh-happy-rhythm-ride-19",
-      "name": "19 min HAPPY Rhythm Ride",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 17,
-          "effort": 7,
-          "cue": "time and of course so first things first find seven start..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 137,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "80s so if you have a computer with RPMs you can follow th..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 138,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "more seconds four three two one [Music] turn it up two ri..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 81,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "the end of the song so I want you to maximize this push d..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 81,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "team Climb come on one two one two this is a quicker Pace..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 159,
-          "effort": 10,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "10 RPMs I want you to push it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 197,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven turn it up the reason it's your last Sprint in this..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 66,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "[Music] hello down almost there this is it Holden [Music]..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "eight we Sprint at an eight I want you to push that 90s 1..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 135,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "number to shoot for right here at seven oh we need to try..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 140,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "we're gonna find six do not do not skip the cool down thi..."
-        }
-      ],
-      "video": {
-        "youtube": "I2YhtKMrcDM"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 102000
-    },
-    {
-      "id": "kaleigh-to-feel-great-rhythm-indoor-22",
-      "name": "22 min to FEEL GREAT!, Rhythm Indoor Cycling Class",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 22
-        },
-        {
-          "name": "Ride",
-          "seconds": 173,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "eight we're starting heavy we're starting at a nice slow ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 489,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "what drop it seven pick it up 80s 90s inverted Sprint tha..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 20,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "[Music] Pace 10 seconds and then we're going to turn down..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 64,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "90s time to go team Sprint come on get ready team"
-        },
-        {
-          "name": "Ride",
-          "seconds": 62,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "mind slow it back ' 80s 90s seven turn it back up we've g..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 118,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "90s 20 seconds out check your seven check for that heavy ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 305,
-          "effort": 10,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Fant standing 10 so we're going to take it up to a 10 and..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 73,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "seven towel twirl come"
-        }
-      ],
-      "video": {
-        "youtube": "gYm0Wf8hi4k"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 101000
-    },
-    {
-      "id": "kaleigh-mood-boosting-indoor-cycling-workout-20",
-      "name": "20 min MOOD BOOSTING Indoor Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 46,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "are ready to kick butt get your water get your towel and ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "cadence": [
-            85,
-            96
-          ],
-          "cue": "want you to give about 5 10 RPMs from [Music] here get a ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 68,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "then we're going to scroll right back down there it is bl..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 65,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "talk four we're going to add one and then we've got one m..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 51,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "come on let that music push you one two one two we're goi..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 166,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "your seven All In"
-        },
-        {
-          "name": "Ride",
-          "seconds": 50,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Pace I goty is in the90s you keep that beat keep it if yo..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 98,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "on the lot look at me look at me everybody jaw drop cuz t..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 48,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "inverted Sprint is the Sprint flipped up we're seven we c..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 32,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "seven check your form when I do an"
-        },
-        {
-          "name": "Ride",
-          "seconds": 69,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "[Music] eight so bring it on"
-        },
-        {
-          "name": "Ride",
-          "seconds": 118,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "[Music] eight if you were adding during the bring it on b..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 10,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "here 10 out high knees come on core"
-        },
-        {
-          "name": "Ride",
-          "seconds": 69,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "eyes yes breathe hold eight keep your pace 880s 90s again..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 36,
-          "effort": 1,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "one slow it"
+          "effort": 7
         },
         {
           "name": "Ride",
           "seconds": 58,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "this eight out remember drop it to a seven try and catch ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 12,
-          "effort": 9,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "1 breathe we're going to get ready to turn it up add to n..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 186,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "it in the 70s out to third now come off the r flers come ..."
-        }
-      ],
-      "video": {
-        "youtube": "cgVYIBJGZNg"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 92000
-    },
-    {
-      "id": "kaleigh-go-hard-ride-fast-21",
-      "name": "21 min GO HARD, RIDE FAST!",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 20
-        },
-        {
-          "name": "Ride",
-          "seconds": 126,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "so commit yourself to the 20 minutes if you can hear ever..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 32,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven [Music] right here seven we pushing five"
-        },
-        {
-          "name": "Ride",
-          "seconds": 169,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "breathe back in the 60s we're gonna reach down and we're ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 41,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "nine pull me back turn it up find that beat"
-        },
-        {
-          "name": "Ride",
-          "seconds": 142,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "you've got to pull all the power you maxed out your Pacer..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 14,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[Music] so we're gonna work ten over the saddle that is a..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 70,
-          "effort": 8,
-          "cadence": [
-            65,
-            71
-          ],
-          "cue": "when we take it over that saddle I want you to give it wh..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 36,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Pace in the mid 60s now if you do not"
-        },
-        {
-          "name": "Ride",
-          "seconds": 58,
-          "effort": 1,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "one for it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 120,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "eight smack dab it's heavy you gotta work for it speed"
-        },
-        {
-          "name": "Ride",
-          "seconds": 32,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "so right here in the 80s and then we"
-        },
-        {
-          "name": "Ride",
-          "seconds": 199,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "and you said you'd go all in say let's go almost there fi..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 51,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "10. you sprint that 10 in the saddle try to get it above ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 2,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "two in the 60s"
-        },
-        {
-          "name": "Ride",
-          "seconds": 172,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "clock try to get it in the 70s if you can here it comes f..."
-        }
-      ],
-      "video": {
-        "youtube": "2IOb6QRX_Uk"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 91000
-    },
-    {
-      "id": "kaleigh-hiit-to-the-beat-indoor-20",
-      "name": "20 min HIIT to the BEAT Indoor Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 26
-        },
-        {
-          "name": "Ride",
-          "seconds": 149,
-          "cadence": [
-            85,
-            96
-          ],
-          "cue": "pick our Pace up already ready here it comes pick it up g..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 143,
-          "effort": 5,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "jump R down add one now you're going to see a little"
-        },
-        {
-          "name": "Ride",
-          "seconds": 372,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "back way back in the 60s we're going to get ready third"
-        },
-        {
-          "name": "Ride",
-          "seconds": 39,
-          "effort": 2,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "two out two third leap it out two three four down we're g..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 16,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "a lot I know but you push through it we made it hold nine..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 18,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "song out to start hold nine up 30 second climb before our..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 54,
-          "effort": 2,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "seven with that seven make sure you feel that [Music] Res..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 23,
-          "effort": 1,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "1 breathe slow it back in the 60s 5 nine we're getting re..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 39,
-          "effort": 5,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "five"
-        },
-        {
-          "name": "Ride",
-          "seconds": 44,
-          "effort": 1,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "1 Breathe It Out add one five nine now we're getting"
-        },
-        {
-          "name": "Ride",
-          "seconds": 133,
-          "effort": 5,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "you pick up your pace here high knees building right into..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 33,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "coming this first one comes up quick so get ready find ei..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 148,
-          "effort": 5,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "it five"
-        }
-      ],
-      "video": {
-        "youtube": "wQR2bBlfrpU"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 87000
-    },
-    {
-      "id": "kaleigh-low-intensity-interval-training-liit-21",
-      "name": "21 min Low Intensity Interval Training (LIIT)",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 15
-        },
-        {
-          "name": "Ride",
-          "seconds": 46,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "right here and about 5 Seconds we're going to pick our Pa..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 57,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "back with that beat in the 70s just"
-        },
-        {
-          "name": "Ride",
-          "seconds": 57,
-          "effort": 1,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "nine so right here find one up that's your seven push and..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 168,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "under your feet for that third position let's go find eig..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 54,
-          "effort": 4,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "four and"
-        },
-        {
-          "name": "Ride",
-          "seconds": 159,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "seven is mid Hill if you think about your seven mid Hill ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 57,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "to catch that beat upper 90s maybe low hundreds but again..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "effort": 5,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "five here it is six pick it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 20,
-          "effort": 5,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "slowing those legs back 80s 90s and then"
-        },
-        {
-          "name": "Ride",
-          "seconds": 15,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "got a big old smile more got a big old smile got a [Music..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 29,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "here breathing we're going to slow our Pace down now for ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 184,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "up to an eight so again make sure you feel that but tryin..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "in the [Music] 60s all right breathing here so you'll not..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 22,
-          "effort": 5,
-          "cadence": [
-            65,
-            76
-          ],
-          "cue": "eight and I want you to just pick up your pace a little b..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 130,
-          "effort": 8,
-          "cadence": [
-            65,
-            76
-          ],
-          "cue": "resistance eight more four three two drop it back seven"
-        },
-        {
-          "name": "Ride",
-          "seconds": 196,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "trying to work upper 70s with your pace or right with tha..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 43,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "out there let's slow the legs back and let's find [Music]..."
-        }
-      ],
-      "video": {
-        "youtube": "2YljhPwK158"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 87000
-    },
-    {
-      "id": "kaleigh-the-after-party-tabata-hiit-11",
-      "name": "11 min The After-Party, Tabata HIIT Cardio, Indoor",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 105
-        },
-        {
-          "name": "Ride",
-          "seconds": 53,
-          "effort": 5,
-          "cue": "five"
-        },
-        {
-          "name": "Ride",
-          "seconds": 19,
-          "effort": 6,
-          "cue": "tucked in you've got enough resistance you gotta push let..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 83,
-          "effort": 8,
-          "cue": "eight and push now come on whatever you've got at your a ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 141,
-          "effort": 7,
-          "cue": "seven breathe"
-        },
-        {
-          "name": "Ride",
-          "seconds": 65,
-          "effort": 10,
-          "cue": "we're gonna turn it up to a ten"
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 6,
-          "cue": "we're going to turn into a six and go"
+          "effort": 8
         },
         {
           "name": "Ride",
           "seconds": 24,
-          "effort": 3,
-          "cue": "rest three"
+          "effort": 9
         },
         {
           "name": "Ride",
-          "seconds": 61,
-          "effort": 7,
-          "cue": "training max it out slow it back find seven last two at a..."
+          "seconds": 223,
+          "effort": 7
         },
         {
           "name": "Ride",
-          "seconds": 47,
-          "effort": 4,
-          "cue": "four push three you can two and one you did it"
+          "seconds": 113,
+          "effort": 6
         },
         {
           "name": "Ride",
-          "seconds": 71,
-          "effort": 4,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "70s here now we're breathing we want that heart rate to c..."
+          "seconds": 24,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 33,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 26,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 46,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 112,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 26,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 44,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 24,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 148,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 38,
+          "effort": 5
+        }
+      ],
+      "video": {
+        "youtube": "NvCMWEWckw8"
+      },
+      "pack": "Kaleigh Cohen · Up to 25 min"
+    },
+    {
+      "id": "kaleigh-stationary-bike-beginners-20",
+      "name": "20 min Stationary Bike Workout for Beginners",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "endurance",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 78
+        },
+        {
+          "name": "Ride",
+          "seconds": 112,
+          "effort": 5
+        },
+        {
+          "name": "Ride",
+          "seconds": 86,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 12,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 92,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 151,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 21,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 68,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 87,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 27,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 9,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 51,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 39,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 53,
+          "effort": 5
+        },
+        {
+          "name": "Ride",
+          "seconds": 125,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 103,
+          "effort": 5
+        }
+      ],
+      "video": {
+        "youtube": "rEqRmKAQ5xM"
+      },
+      "pack": "Kaleigh Cohen · Up to 25 min"
+    },
+    {
+      "id": "kaleigh-after-party-11",
+      "name": "11 min The After-Party, Tabata HIIT Cardio",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 55
+        },
+        {
+          "name": "Ride",
+          "seconds": 117,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 8,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 21,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 8,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 22,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 8,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 21,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 8,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 24,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 57,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 109,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 11,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 51,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 92,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 80,
+          "effort": 6
         }
       ],
       "video": {
         "youtube": "zus6t02H8oM"
       },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 86000
-    },
-    {
-      "id": "kaleigh-of-fat-burning-fun-intense-20",
-      "name": "20 min of FAT BURNING FUN!, Intense Indoor Cycling",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "endurance",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 173
-        },
-        {
-          "name": "Ride",
-          "seconds": 26,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "I want you to add one"
-        },
-        {
-          "name": "Ride",
-          "seconds": 32,
-          "effort": 4,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "four and repeat [Music] [Music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 13,
-          "effort": 5,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "so Creo is next that's second third second down we gotta ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 106,
-          "effort": 10,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "tough but we got it we're getting ready for trio 10 out c..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 91,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven [Music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 214,
-          "effort": 2,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "two [Music] foreign"
-        },
-        {
-          "name": "Ride",
-          "seconds": 39,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "find eight"
-        },
-        {
-          "name": "Ride",
-          "seconds": 129,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "90s we try to push above that I can make time up"
-        },
-        {
-          "name": "Ride",
-          "seconds": 22,
-          "effort": 3,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "[Music] three"
-        },
-        {
-          "name": "Ride",
-          "seconds": 182,
-          "effort": 9,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "yes fine nine"
-        },
-        {
-          "name": "Ride",
-          "seconds": 16,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "in the 60s"
-        },
-        {
-          "name": "Ride",
-          "seconds": 38,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "third as we do crank it up to a 10. check form relax thos..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 154,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "sign seven go [Music] burning"
-        }
-      ],
-      "video": {
-        "youtube": "hb8sJOC5aEQ"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 77000
-    },
-    {
-      "id": "kaleigh-hot-heavy-hiit-indoor-cycling-20",
-      "name": "20 min HOT & HEAVY HIIT Indoor Cycling Class",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "hiit",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 22
-        },
-        {
-          "name": "Ride",
-          "seconds": 51,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "now we're riding 80s 90s then we're gonna try to pick it ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 68,
-          "effort": 10,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "10 rpms [Music] halfway [Music] four three two one slowin..."
-        },
-        {
-          "name": "Warm up",
-          "seconds": 186,
-          "effort": 10,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "10 rpms [Music] halfway [Music] four three two one slowin..."
-        },
-        {
-          "name": "Warm up",
-          "seconds": 152,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "one two one two sixties"
-        },
-        {
-          "name": "Warm up",
-          "seconds": 31,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "staying in the 60s we're gonna get ready to take it down to"
-        },
-        {
-          "name": "Warm up",
-          "seconds": 193,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "sprinting at your seven"
-        },
-        {
-          "name": "Warm up",
-          "seconds": 140,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "i've been obsessed lately we turn it up to an eight and w..."
-        },
-        {
-          "name": "Warm up",
-          "seconds": 175,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "[Music] two minutes and 30 seconds before that cool down ..."
-        },
-        {
-          "name": "Warm up",
-          "seconds": 107,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "push and pull we're gonna find seven"
-        },
-        {
-          "name": "Warm up",
-          "seconds": 112,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "down into the 60s [Music] breathing still remembering our..."
-        }
-      ],
-      "video": {
-        "youtube": "fWcG4n2nnX8"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 77000
-    },
-    {
-      "id": "kaleigh-quick-burn-indoor-cycling-workout-21",
-      "name": "21 min QUICK BURN Indoor Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 36,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "your water, get your towel, and let's do this by nine. Yo..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 107,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Here we go. 10 out."
-        },
-        {
-          "name": "Ride",
-          "seconds": 113,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[music] Almost there. Settle down. Eight. Drop it. Find e..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 95,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Eight out. Come on. Come get it today."
-        },
-        {
-          "name": "Ride",
-          "seconds": 92,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "go. We [music] only have two this song. Here we go. Find ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 10,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "out there. And we're getting ready to go hard again. Spri..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 51,
-          "effort": 10,
-          "cadence": [
-            91,
-            97
-          ],
-          "cue": "15 seconds, pick it up. Just one RPM. [music] Just a litt..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 75,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Quick climb. 70s. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 67,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "[music] Nine. Breathe. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 76,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "10 in the saddle. Now, this is one of the absolute toughe..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 79,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Find eight. Get it. Come on. Remember [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 70,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Seven."
-        },
-        {
-          "name": "Ride",
-          "seconds": 54,
-          "effort": 7,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "a freeze. So, I need you to turn it up. 70s freeze."
-        },
-        {
-          "name": "Ride",
-          "seconds": 24,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Eight out. We freeze. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 28,
-          "effort": 3,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Three. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 56,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "The same. Here we [music] go. Eight out. Up for"
-        },
-        {
-          "name": "Ride",
-          "seconds": 50,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Eight. I want you to breathe here. Find"
-        },
-        {
-          "name": "Ride",
-          "seconds": 18,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "90s. If you got it"
-        },
-        {
-          "name": "Ride",
-          "seconds": 21,
-          "effort": 10,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "10 out. Light on those bars. All knees."
-        },
-        {
-          "name": "Ride",
-          "seconds": 14,
-          "effort": 1,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Last one. 15 seconds. We go. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 22,
-          "effort": 4,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "In four go."
-        },
-        {
-          "name": "Ride",
-          "seconds": 141,
-          "effort": 5,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Last five."
-        }
-      ],
-      "video": {
-        "youtube": "xaOlHUV_Sao"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 76000
-    },
-    {
-      "id": "kaleigh-happy-pop-themed-cycling-workout-20",
-      "name": "20 min Happy POP Themed Cycling Workout",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 14
-        },
-        {
-          "name": "Ride",
-          "seconds": 53,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "bottle get your towel and let's go kick some butt five si..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 35,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "but I want you to hold seven right now blow it back I got..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 54,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "up to eight we're gonna hold a and then we're gonna do ou..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 34,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "slow it back breathe nice steady Pace here in the 60s bre..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 126,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "we've got about 10 out and we're gonna turn it up one let..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 96,
-          "effort": 4,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "four and third"
-        },
-        {
-          "name": "Ride",
-          "seconds": 215,
-          "effort": 4,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "hey come on go get it [Music] seven breathe back 80s 90s"
-        },
-        {
-          "name": "Ride",
-          "seconds": 98,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "next we're gonna find nine and we're gonna take it and ta..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 152,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "seven make sure it's a heavy seven and all in five seven ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 127,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "get to turn it up from this seven add one hey [Music] her..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 52,
-          "effort": 3,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "three okay"
-        },
-        {
-          "name": "Ride",
-          "seconds": 45,
-          "effort": 3,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[Applause] [Music] [Applause] there it is saddle cold nig..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 84,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "[Music] nine and down"
-        },
-        {
-          "name": "Ride",
-          "seconds": 49,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "[Music] so good come into life right now bye five seven b..."
-        }
-      ],
-      "video": {
-        "youtube": "NbiZXB5w3EE"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 74000
-    },
-    {
-      "id": "kaleigh-rebel-24",
-      "name": "24 min REBEL",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 53,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "(upbeat music) - Find your six. Writing right here, eight..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 42,
-          "effort": 4,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Four,"
-        },
-        {
-          "name": "Ride",
-          "seconds": 17,
-          "effort": 4,
-          "cadence": [
-            85,
-            96
-          ],
-          "cue": "♪ I'm a rebel for life ♪ Lets go, come on. Five, ten RPMs..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 61,
-          "effort": 7,
-          "cadence": [
-            85,
-            96
-          ],
-          "cue": "♪ I'm a rebel for life ♪ Four, three, two, one. Slow bit ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 13,
-          "effort": 8,
-          "cadence": [
-            85,
-            96
-          ],
-          "cue": "listen to your body and do that. This is your ride. Find ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 105,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "one, two. This is the sixties right here for your RPM. If..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 88,
-          "effort": 10,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "but find 10 now. Come on. Good, stick with this speed. St..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 169,
-          "effort": 6,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "♪ Yeah, these days are mine. ♪ Find six, right here. Feel..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 52,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Almost there. Slow it back. Breathe. Hold seven. Oh, yes...."
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Breathe. ♪ I just ran away, from the truth ♪ Right here. ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 20,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Find eight. Let's go. (upbeat sentimental music) ♪ That's..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 36,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Slow it back, find seven."
-        },
-        {
-          "name": "Ride",
-          "seconds": 69,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Here we go. Find eight. Come on, lets go. (upbeat sentime..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 25,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Amazing, amazing. Find seven, you are rocking this out. B..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 71,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "But you are one tough cookie. So, let's get ready. We're ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 95,
-          "effort": 10,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Ten, less than ten."
-        },
-        {
-          "name": "Ride",
-          "seconds": 32,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Hold it down. Find seven, breathe. Grab a drink. I have a..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 35,
-          "effort": 6,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "You're done with it for now. We've got a sprint. Find six..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 55,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "two, one, slow it back. Find seven. Slow your legs down, ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 42,
-          "effort": 6,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "We've gotta change it. You make the choice. Oh, come on. ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 15,
-          "effort": 7,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "Slow it back. Breathe. Find seven. I want you to recover ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 24,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "upper sixties, low seventies."
-        },
-        {
-          "name": "Ride",
-          "seconds": 48,
-          "effort": 8,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Come on, check em' out. Where are you at? Eight, come on...."
-        },
-        {
-          "name": "Ride",
-          "seconds": 60,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Find nine."
-        },
-        {
-          "name": "Ride",
-          "seconds": 17,
-          "effort": 9,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Seventies again. Upper sixties, below seventies."
-        },
-        {
-          "name": "Ride",
-          "seconds": 127,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Third. Reach down, ten."
-        },
-        {
-          "name": "Ride",
-          "seconds": 98,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "show it off, come on. (woman hoots) We are proud, that wa..."
-        }
-      ],
-      "video": {
-        "youtube": "CWvNLUVcp-I"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 74000
-    },
-    {
-      "id": "kaleigh-intervals-rhythm-ride-23",
-      "name": "23 min INTERVALS Rhythm Ride",
-      "description": "Targets read from the class captions. Check each segment before you ride.",
-      "category": "intervals",
-      "segments": [
-        {
-          "name": "Ride",
-          "seconds": 31
-        },
-        {
-          "name": "Ride",
-          "seconds": 174,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "form talk also right now. This is a quick warm-up [music]..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 84,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Good. In the 80s. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 60,
-          "effort": 6,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "about this. Last and final push. Add [music] one. So, thi..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 33,
-          "effort": 7,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "back a little bit. Bring it down to a seven. Drop it too...."
-        },
-        {
-          "name": "Ride",
-          "seconds": 52,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "on you. I want you to push and then we're going to add it..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 120,
-          "effort": 8,
-          "cadence": [
-            90,
-            96
-          ],
-          "cue": "RPM for that sprint because I want you to take it to your..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 20,
-          "effort": 8,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "back. You made it. Hold. Eight, but slow it down. In the ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 160,
-          "effort": 10,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "saddle. Get that beat though. [music] One, two, one, two,..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 222,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "Our surprise [music] is a sprint that is 1 minute and 15 ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 81,
-          "effort": 8,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Low 80s, mid 80s."
-        },
-        {
-          "name": "Ride",
-          "seconds": 42,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "always here if you ever need to come back [music] and go ..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 77,
-          "effort": 9,
-          "cadence": [
-            80,
-            86
-          ],
-          "cue": "Hold. Nine. Hold it. Unless you have to take it down. Tak..."
-        },
-        {
-          "name": "Ride",
-          "seconds": 40,
-          "effort": 9,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "it back. 60s. One, two, one, two. Out to third."
-        },
-        {
-          "name": "Ride",
-          "seconds": 118,
-          "effort": 7,
-          "cadence": [
-            60,
-            66
-          ],
-          "cue": "Seven. [music]"
-        },
-        {
-          "name": "Ride",
-          "seconds": 122,
-          "effort": 6,
-          "cadence": [
-            70,
-            76
-          ],
-          "cue": "the 70s, maybe you're still riding in the 80s. And that's..."
-        }
-      ],
-      "video": {
-        "youtube": "ZnKy1iWJH1o"
-      },
-      "pack": "Kaleigh Cohen · Up to 25 min",
-      "views": 73000
+      "pack": "Kaleigh Cohen · Up to 25 min"
     }
   ]
 }
