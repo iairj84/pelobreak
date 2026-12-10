@@ -1,10 +1,111 @@
 {
   "id": "kaleigh-long",
   "name": "Kaleigh Cohen · Over 25 min",
-  "version": 3,
+  "version": 5,
   "updated": "2026-12-10",
   "source": "https://www.youtube.com/@kaleigh/videos",
   "classes": [
+    {
+      "id": "kaleigh-intense-sweaty-classic-29",
+      "name": "29 min INTENSE & SWEATY Classic Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 23
+        },
+        {
+          "name": "Ride",
+          "seconds": 164,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 32,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 56,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 49,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 46,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 205,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 174,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 67,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 13,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 56,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 178,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 86,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 80,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 179,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 47,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 161,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 142,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "D15vYL6Kef0"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
     {
       "id": "kaleigh-trisets-25",
       "name": "25 min TRISETS Indoor Cycling Workout",
