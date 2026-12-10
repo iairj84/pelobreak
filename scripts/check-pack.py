@@ -7,6 +7,10 @@ Rules:
   - the warm up comes first;
   - packs/index.json agrees with the pack.
 
+Two of those rules are Kaleigh's: her warm up carries no effort, and she calls
+the gears 5 to 9. A pack built another way, like the GCN packs with their 1 to
+10 gears and no warm up part, does not follow them and will report problems.
+
     python scripts/check-pack.py
     python scripts/check-pack.py --pack packs/kaleigh-short.json
 """
