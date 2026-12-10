@@ -1,0 +1,1698 @@
+{
+  "id": "kaleigh-long",
+  "name": "Kaleigh Cohen · Over 25 min",
+  "version": 3,
+  "updated": "2026-12-10",
+  "source": "https://www.youtube.com/@kaleigh/videos",
+  "classes": [
+    {
+      "id": "kaleigh-trisets-25",
+      "name": "25 min TRISETS Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 10
+        },
+        {
+          "name": "Ride",
+          "seconds": 60,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 14,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 26,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 50,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 11,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 318,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 470,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 24,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 17,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 36,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 33,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 33,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 25,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 38,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 29,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 166,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "w2ZKUhressg"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-feel-good-31",
+      "name": "31 min FEEL GOOD Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 16
+        },
+        {
+          "name": "Ride",
+          "seconds": 171,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 115,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 188,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 37,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 31,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 84,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 398,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 140,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 188,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 46,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 38,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 72,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 60,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 196,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 54,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "K1no7mQ8HBc"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-supersets-28",
+      "name": "28 min SUPERSETS Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 11
+        },
+        {
+          "name": "Ride",
+          "seconds": 123,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 15,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 24,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 318,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 351,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 400,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 10,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 61,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 33,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 106,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 33,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 46,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 25,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 60,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 8
+        }
+      ],
+      "video": {
+        "youtube": "R8EgDQH1-e0"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-metabolic-conditioning-31",
+      "name": "31 min METABOLIC CONDITIONING Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 17
+        },
+        {
+          "name": "Ride",
+          "seconds": 162,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 66,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 184,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 80,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 300,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 79,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 72,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 73,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 288,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 202,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 123,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 157,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 68,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "dMI3fHDSmSg"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-powerful-hiit-29",
+      "name": "29 min POWERFUL HIIT Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 130,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 187,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 91,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 5,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 66,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 140,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 232,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 106,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 58,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 38,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 160,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 84,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 98,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 60,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 26,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 49,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 19,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 146,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 66,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "YB1zYVf5uhI"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-happy-hiit-pop-25",
+      "name": "25 min Happy HIIT Pop Rhythm Ride Cycling Class",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 26
+        },
+        {
+          "name": "Ride",
+          "seconds": 71,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 264,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 87,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 6,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 59,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 58,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 124,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 136,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 47,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 107,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 43,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 49,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 59,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 158,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 150,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 61,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "yDYJWpK4VqI"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-hiit-supersets-32",
+      "name": "32 min HIIT Supersets Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 32
+        },
+        {
+          "name": "Ride",
+          "seconds": 104,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 66,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 52,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 72,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 106,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 12,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 42,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 145,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 60,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 112,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 458,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 6,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 43,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 36,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 44,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 138,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 46,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 209,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 76,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 84,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "uj_IV_DvuZo"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-max-out-burn-32",
+      "name": "32 min MAX OUT BURN Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 34
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 53,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 139,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 8,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 56,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 157,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 143,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 58,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 36,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 61,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 33,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 242,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 210,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 6,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 6,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 27,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 6,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 50,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 8,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 36,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 58,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 58,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 207,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 128,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "UwsF1_9nS70"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-superset-hiit-26",
+      "name": "26 min Superset HIIT Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 17
+        },
+        {
+          "name": "Ride",
+          "seconds": 107,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 72,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 45,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 6,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 174,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 6,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 249,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 205,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 9,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 19,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 29,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 67,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 54,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 321,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 104,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "V0DeVBwJne8"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-calorie-crushing-hiit-26",
+      "name": "26 min Calorie Crushing HIIT Cardio Indoor Cycling Class",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 16
+        },
+        {
+          "name": "Ride",
+          "seconds": 55,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 60,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 53,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 25,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 34,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 218,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 191,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 95,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 47,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 62,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 77,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 61,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 62,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 181,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 59,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 34,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 43,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 164,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "027aJc4iWAc"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-full-seated-great-28",
+      "name": "28 min FULL SEATED Stationary Bike Workout | Great for Beginners [Pregnancy Safe]",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 19
+        },
+        {
+          "name": "Ride",
+          "seconds": 302,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 6,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 111,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 53,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 53,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 25,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 32,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 60,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 123,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 66,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 70,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 34,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 181,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 32,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 196,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 77,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "vl95BKnIGIY"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-mood-boosting-hiit-32",
+      "name": "32 min MOOD-BOOSTING HIIT CARDIO indoor cycling workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 19
+        },
+        {
+          "name": "Ride",
+          "seconds": 156,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 120,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 72,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 15,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 20,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 42,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 60,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 258,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 172,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 18,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 49,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 126,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 223,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 22,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 31,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 56,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 65,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 190,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 79,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "sYXtCyfcvUc"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-calorie-burn-to-28",
+      "name": "28 min Calorie Burn to the Max! | Indoor Cycling Class",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 13
+        },
+        {
+          "name": "Ride",
+          "seconds": 176,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 131,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 268,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 31,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 65,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 40,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 185,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 11,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 61,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 61,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 17,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 37,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 38,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 42,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 78,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 35,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 29,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 43,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 28,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 147,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "khN0AS5XLM4"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-feel-good-hiit-25",
+      "name": "25 min FEEL GOOD HIIT Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 15
+        },
+        {
+          "name": "Ride",
+          "seconds": 67,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 165,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 32,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 24,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 16,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 73,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 86,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 146,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 10,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 32,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 72,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 32,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 17,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 113,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 128,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 31,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 31,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 266,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 90,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "UbtR3deElU8"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    }
+  ]
+}

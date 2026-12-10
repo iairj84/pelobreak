@@ -10,6 +10,15 @@
       "source": "https://www.youtube.com/@kaleigh/videos"
     },
     {
+      "id": "kaleigh-long",
+      "name": "Kaleigh Cohen · Over 25 min",
+      "version": 3,
+      "classes": 14,
+      "updated": "2026-12-10",
+      "file": "kaleigh-long.json",
+      "source": "https://www.youtube.com/@kaleigh/videos"
+    },
+    {
       "id": "gcn-long",
       "name": "GCN Training · Over 20 min",
       "version": 1,
