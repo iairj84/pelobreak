@@ -305,6 +305,15 @@ def read_resistance(text):
 
     for pattern in (
         r"\b(?:find|hold|set|take it up to|turn it up to|up to|down to|into|reach|next is|next up|here comes|we're at|back to)\s+(?:an?\s+)?(\d{1,3})\b",
+        # "at your six", "bring it to your seven": her usual way of naming a gear.
+        r"\b(?:at|to|on|into)\s+your\s+(\d{1,2})\b",
+        # "find that nine", "hold the eight", "maintain seven".
+        r"\b(?:find|hold|maintain|keep|stay at)\s+(?:that|your|the)\s+(\d{1,2})\b",
+        # "drop it to a six", "turn it down to a five".
+        r"\b(?:drop|bring|ease|take|turn)\s+it\s+(?:down\s+)?(?:to\s+)?(?:an?\s+)?(\d{1,2})\b",
+        r"\bup\s+one\s+to\s+(?:your\s+)?(\d{1,2})\b",
+        # "find nine" is often written "fine nine" by the captions.
+        r"\bfine\s+(\d{1,2})\b",
         r"\b(\d{1,2})\s+out\b",
         r"\badd\s+(?:\d{1,2}\s+)?(?:up\s+)?to\s+(?:an?\s+)?(\d{1,2})\b",
     ):
@@ -323,17 +332,16 @@ def read_resistance(text):
     if re.search(r"\b(?:add another|one more|add one)\b", text):
         return ("add", 1)
 
-    # No verb: take the number of a short sentence, or the first number of a
-    # longer one ("10 and third now"). A number over twelve needs the word
-    # "resistance" or "gear", so a cut "20 out" is dropped and a 0-100 class
-    # still reads its callout.
+    # No verb: only the number a sentence opens with counts ("seven right now").
+    # A number at the end of a longer sentence is usually a time ("go only 10"),
+    # and a bare one, two or three is usually the tail of a countdown, so both
+    # come back as "bare" and build() decides.
     numbers = re.findall(r"\b(\d{1,3})\b", text)
     words = text.split()
-    leading = (words[0].isdigit() or len(words) <= 4) if words else False
-    if numbers and leading and not NOT_A_GEAR.search(text):
-        value = int(numbers[-1] if len(words) <= 4 else numbers[0])
+    if len(words) > 1 and numbers and words[0].isdigit() and not NOT_A_GEAR.search(text):
+        value = int(numbers[0])
         if 1 <= value <= 12:
-            return ("set", value)
+            return ("bare", value)
     return None
 
 
@@ -349,7 +357,7 @@ def knob_for(value, small_scale):
 def uses_small_scale(callout_list):
     """True when the class speaks in gears up to ten, not in knob numbers."""
     values = sorted(value[1] for _, kind, value, _ in callout_list
-                    if kind == "res" and value[0] in ("set", "range"))
+                    if kind == "res" and value[0] in ("set", "range", "bare"))
     return bool(values) and values[len(values) // 2] <= 10
 
 
@@ -378,6 +386,13 @@ def build(callout_list, end_seconds, min_seconds):
             continue
 
         if kind == "res":
+            if value[0] == "bare":
+                # A bare number is often the last word of a countdown ("four three
+                # two one"). In a one-to-ten class, a bare one, two or three is
+                # that countdown, not a gear, so the rider keeps the gear he has.
+                if small and value[1] <= 3:
+                    continue
+                value = ("set", value[1])
             # A one-to-ten class cannot hold a gear of thirty, so a number that big
             # is something else in the sentence (a song, a time) and is dropped.
             # A step bigger than three is read the same way.
@@ -600,6 +615,9 @@ def review_flags(segments, duration):
     geared = [segment for segment in segments if segment["knob"]]
     if len(geared) * 10 < len(segments) * 7:
         flags.append("gear on %d of %d segments" % (len(geared), len(segments)))
+    paced = sum(1 for segment in segments if segment["cadence"])
+    if paced * 2 < len(segments):
+        flags.append("cadence on %d of %d segments" % (paced, len(segments)))
     longest = max(segments, key=lambda segment: segment["seconds"])
     if longest["seconds"] > 360:
         flags.append("%s-%s runs %s with one callout" % (
@@ -607,9 +625,16 @@ def review_flags(segments, duration):
     if segments and not segments[0]["knob"] and (geared[0]["start"] if geared else duration) > 300:
         flags.append("no gear before %s" % clock(geared[0]["start"] if geared else duration))
     for before, after in zip(segments, segments[1:]):
-        if before["effort"] and after["effort"] and abs(before["effort"] - after["effort"]) >= 4:
-            flags.append("effort %d to %d at %s" % (
-                before["effort"], after["effort"], clock(after["start"])))
+        if not (before["effort"] and after["effort"]):
+            continue
+        if abs(before["effort"] - after["effort"]) < 4:
+            continue
+        # A big step is normal in an interval class. It is only odd here when the
+        # script worked it out from a step instead of hearing the number itself.
+        if before["conf"] == "exact" and after["conf"] == "exact":
+            continue
+        flags.append("effort %d to %d at %s" % (
+            before["effort"], after["effort"], clock(after["start"])))
     return flags
 
 
@@ -618,7 +643,8 @@ def build_pack(args):
     listing = channel_rides(args.channel, args.list_limit)
     rides = [item for item in listing if is_ride(item[3]) and item[2] >= 300]
     limit = args.max_minutes * 60 + args.slack
-    rides = [item for item in rides if item[2] <= limit]
+    floor = args.min_minutes * 60 - args.slack
+    rides = [item for item in rides if floor <= item[2] <= limit]
     rides.sort(key=lambda item: -item[1])
     chosen = rides[:args.top] if args.top else rides
     print("%d videos listed, %d rides, %d chosen (views %s down to %s)" % (
@@ -664,8 +690,14 @@ def build_pack(args):
             skipped.append((title, "same id as an earlier class"))
             print("  %2d. %-46s id clash" % (number, title[:46]), flush=True)
             continue
-        classes.append(built)
         flags = review_flags(segments, seconds)
+        if flags and args.drop_flagged:
+            skipped.append((built["name"], "flagged: " + flags[0]))
+            print("  %2d. %-46s dropped, %s" % (number, built["name"][:46], flags[0]), flush=True)
+            flagged.append((built, segments, flags))
+            time.sleep(args.sleep)
+            continue
+        classes.append(built)
         if flags:
             flagged.append((built, segments, flags))
         print("  %2d. %-46s %2d seg  %2d min  gear %d%%%s" % (
@@ -734,7 +766,10 @@ def main():
     parser.add_argument("--channel", help="build a whole pack from a channel link, e.g. https://www.youtube.com/@kaleigh/videos")
     parser.add_argument("--pack-id", default="", help="pack id for --channel, e.g. kaleigh-short")
     parser.add_argument("--top", type=int, default=45, help="--channel: how many of the most watched rides to read")
+    parser.add_argument("--min-minutes", type=float, default=0, help="--channel: shortest ride to take, in minutes")
     parser.add_argument("--max-minutes", type=float, default=25, help="--channel: longest ride to take, in minutes")
+    parser.add_argument("--drop-flagged", action="store_true",
+                        help="--channel: leave out any class the review flags as odd")
     parser.add_argument("--slack", type=int, default=90, help="--channel: seconds a ride may run over --max-minutes")
     parser.add_argument("--list-limit", type=int, default=900, help="--channel: how many videos to list")
     parser.add_argument("--min-segments", type=int, default=8, help="--channel: fewest segments a class may have")
