@@ -20,6 +20,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACK = os.path.join(ROOT, "packs", "kaleigh-short.json")
 
 
+def is_warm(part):
+    return part.get("name", "").lower().startswith("warm")
+
+
 def check(pack_path):
     """(pack, problems) for one pack file."""
     with open(pack_path, encoding="utf-8") as handle:
@@ -43,16 +47,15 @@ def check(pack_path):
         if not segments:
             problems.append("%s: no parts" % class_id)
             continue
-        if not segments[0].get("name", "").lower().startswith("warm"):
+        if not is_warm(segments[0]):
             problems.append("%s: the first part is not a warm up" % class_id)
         graded = 0
         for part in segments:
             if (part.get("seconds") or 0) <= 0:
                 problems.append("%s: a part has no seconds" % class_id)
                 break
-            warm = part.get("name", "").lower().startswith("warm")
             effort = part.get("effort")
-            if effort is None and warm:
+            if effort is None and is_warm(part):
                 continue
             graded += 1
             if not isinstance(effort, int) or not 5 <= effort <= 9:

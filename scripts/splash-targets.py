@@ -824,7 +824,7 @@ def pack_classes(pack_path):
         return json.load(handle).get("classes", [])
 
 
-def write_index(pack_path, pack, count):
+def write_index(pack_path, pack):
     """Point this pack's row in packs/index.json at its version and count."""
     index_path = os.path.join(os.path.dirname(pack_path), "index.json")
     if not os.path.exists(index_path):
@@ -834,7 +834,7 @@ def write_index(pack_path, pack, count):
     for entry in index.get("packs", []):
         if entry.get("id") == pack.get("id"):
             entry["version"] = pack.get("version")
-            entry["classes"] = count
+            entry["classes"] = len(pack["classes"])
             entry["updated"] = pack.get("updated")
     with open(index_path, "w", encoding="utf-8") as handle:
         json.dump(index, handle, indent=2, ensure_ascii=False)
@@ -858,14 +858,14 @@ def store_pack(pack_path, items, bump=True):
     with open(pack_path, "w", encoding="utf-8") as handle:
         json.dump(pack, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
-    write_index(pack_path, pack, len(classes))
-    return pack, classes
+    write_index(pack_path, pack)
+    return pack
 
 
 def write_pack(pack_path, items):
     """Put the classes in the pack, one more version, and fix the index."""
-    pack, classes = store_pack(pack_path, items)
-    print("Wrote %s: %d classes, version %d" % (pack_path, len(classes), pack["version"]))
+    pack = store_pack(pack_path, items)
+    print("Wrote %s: %d classes, version %d" % (pack_path, len(pack["classes"]), pack["version"]))
 
 
 def save_now(pack_path, data):

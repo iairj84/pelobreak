@@ -20,6 +20,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+READER = os.path.join(HERE, "splash-targets.py")
 TEMP = tempfile.gettempdir()
 FILLER = {"indoor", "cycling", "workout", "class", "ride", "min", "minute",
           "minutes", "cardio", "stationary", "bike"}
@@ -36,11 +37,13 @@ def say(log_path, text):
 def tried(tried_path):
     if not os.path.exists(tried_path):
         return set()
-    return {line.strip() for line in open(tried_path, encoding="utf-8") if line.strip()}
+    with open(tried_path, encoding="utf-8") as handle:
+        return {line.strip() for line in handle if line.strip()}
 
 
 def slug(title):
-    trimmed = re.sub(r"^\s*\d+\s*[- ]?\s*(?:minutes?|min)\b[\s\-:|.]*", "", title, flags=re.I)
+    """The three words an id is made from: no length word, no filler word."""
+    trimmed = re.sub(r"^\s*\d+\s*-?\s*(?:minutes?|mins?)\b[\s.:|-]*", "", title, flags=re.I)
     words = [word for word in re.sub(r"[^A-Za-z0-9]+", " ", trimmed).split()
              if word.lower() not in FILLER]
     return "-".join(words[:3]).lower() or "ride"
@@ -56,31 +59,32 @@ def category(title):
 
 
 def build_list(args):
-    """The rides left to read, best read ratio first.
+    """(lines, untitled) for the rides left to read, best read ratio first.
 
-    Returns (lines, untitled). A ride with no title is left out: an id built from
-    a blank title says nothing about the ride.
+    A ride with no title is left out: an id built from a blank title says
+    nothing about the ride. A ride where more than one number in ten was
+    unread is left out too, so no class is built on a guess. A ride the probe
+    has no read count for (an old report) cannot pass that gate, so it waits
+    for a new probe.
     """
-    report = json.load(open(args.probe, encoding="utf-8"))
-    pack = json.load(open(args.pack_file, encoding="utf-8"))
-    have = {item.get("video", {}).get("youtube") for item in pack["classes"]}
-    taken = {item["id"] for item in pack["classes"]}
+    with open(args.probe, encoding="utf-8") as handle:
+        report = json.load(handle)
+    with open(args.pack_file, encoding="utf-8") as handle:
+        classes = json.load(handle)["classes"]
+    have = {item.get("video", {}).get("youtube") for item in classes}
+    taken = {item["id"] for item in classes}
     done = tried(args.tried)
     rows, untitled = [], []
     for item in report:
-        boxes = item.get("boxes", item.get("hits", 0)) or 0
-        read = item.get("read")
-        if not isinstance(read, int):
-            frames = item.get("frames")
-            read = frames if isinstance(frames, int) else len(frames or [])
-        if item["video"] in have or item["video"] in done or item["overlay"] == "no number":
+        boxes, read = item.get("boxes") or 0, item.get("read") or 0
+        if item["video"] in have or item["video"] in done:
             continue
         if boxes < 5 or read < 0.9 * boxes:
             continue
         if not (item.get("title") or "").strip():
             untitled.append(item["video"])
             continue
-        rows.append((read / max(1, boxes), item))
+        rows.append((read / boxes, item))
     rows.sort(key=lambda pair: -pair[0])
 
     lines, used = [], set()
@@ -110,8 +114,6 @@ def main():
                         help="rides already tried in an earlier pass")
     parser.add_argument("--log", default=os.path.join(TEMP, "batch-rest.log"),
                         help="log file")
-    parser.add_argument("--reader", default=os.path.join(HERE, "splash-targets.py"),
-                        help="the reader to run for each pass")
     parser.add_argument("--pace", type=float, default=45.0,
                         help="seconds to wait between rides; YouTube blocks a fast run")
     parser.add_argument("--retry-wait", type=int, default=180,
@@ -121,8 +123,7 @@ def main():
     parser.add_argument("--max-passes", type=int, default=40, help="most passes to run")
     args = parser.parse_args()
 
-    passes = 0
-    while passes < args.max_passes:
+    for number in range(1, args.max_passes + 1):
         lines, untitled = build_list(args)
         if untitled:
             say(args.log, "%d rides have no title in the probe, so no id was built: %s"
@@ -130,22 +131,25 @@ def main():
         if not lines:
             say(args.log, "no rides left to read")
             break
-        passes += 1
-        open(args.list, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        with open(args.list, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n")
         start = os.path.getsize(args.log) if os.path.exists(args.log) else 0
-        before = len(json.load(open(args.pack_file, encoding="utf-8"))["classes"])
-        say(args.log, "pass %d: %d rides, %d classes in the pack" % (passes, len(lines), before))
-        subprocess.run([sys.executable, args.reader, "--batch", args.list,
-                        "--pack-file", args.pack_file, "--pack-name", args.pack_name,
-                        "--pace", str(args.pace), "--retry-wait", str(args.retry_wait)],
-                       cwd=ROOT, stdout=open(args.log, "a", encoding="utf-8"),
-                       stderr=subprocess.STDOUT)
-        text = open(args.log, encoding="utf-8", errors="replace").read()[start:]
-        pack = json.load(open(args.pack_file, encoding="utf-8"))
+        with open(args.pack_file, encoding="utf-8") as handle:
+            before = len(json.load(handle)["classes"])
+        say(args.log, "pass %d: %d rides, %d classes in the pack" % (number, len(lines), before))
+        with open(args.log, "a", encoding="utf-8") as out:
+            subprocess.run([sys.executable, READER, "--batch", args.list,
+                            "--pack-file", args.pack_file, "--pack-name", args.pack_name,
+                            "--pace", str(args.pace), "--retry-wait", str(args.retry_wait)],
+                           cwd=ROOT, stdout=out, stderr=subprocess.STDOUT)
+        with open(args.log, encoding="utf-8", errors="replace") as handle:
+            text = handle.read()[start:]
+        with open(args.pack_file, encoding="utf-8") as handle:
+            after = len(json.load(handle)["classes"])
         # Slow down only when the pass gained nothing and YouTube said why.
-        blocked = len(pack["classes"]) == before and any(word in text for word in BLOCK)
+        blocked = after == before and any(word in text for word in BLOCK)
         say(args.log, "pass %d done, %d classes in the pack%s"
-            % (passes, len(pack["classes"]), ", blocked" if blocked else ""))
+            % (number, after, ", blocked" if blocked else ""))
         if blocked:
             say(args.log, "waiting %d minutes for the block to lift" % (args.block_wait // 60))
             time.sleep(args.block_wait)
