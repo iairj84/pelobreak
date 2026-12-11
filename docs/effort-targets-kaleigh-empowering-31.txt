@@ -1,0 +1,55 @@
+Old and new targets for one class, from the duration-aware effort model
+=======================================================================
+
+Class:   kaleigh-empowering-31
+Name:    31 min EMPOWERING Indoor Cycling Class
+Video:   https://www.youtube.com/watch?v=mQRalN1mwyA
+Pack:    packs/kaleigh-long.json, version 14 (the pack is unchanged)
+
+How the numbers were made
+-------------------------
+FTP 150 W, no saved effort numbers, no calibration.
+Offset held at 1.0: her instructor profile is not validated, so the engine ignores any
+offset and uses the config value of 1.0.
+
+OLD (W) is the target the app gives today: the middle of her effort zone.
+NEW (W) is the engine in this commit: her number, the length of the hold and the FTP.
+Every part is marked "provisional", because her profile is not validated.
+No part is capped.
+
+Reproduce it: ./gradlew :ride:testDebugUnitTest
+Test: EffortTargetsTest.logsOldAndNewTargetsForOneClass
+
+START  SECONDS  REF   OLD (W)   NEW (W)   NOTES
+0:00   38       -     -         -
+0:38   128      6     136       111       provisional
+2:46   133      7     136       166       provisional
+4:59   75       8     170       201       provisional
+6:14   105      9     170       199       provisional
+7:59   48       7     136       204       provisional
+8:47   191      8     170       173       provisional
+11:58  171      9     170       185       provisional
+14:49  58       7     136       193       provisional
+15:47  30       8     170       251       provisional
+16:17  126      7     136       167       provisional
+18:23  285      8     170       162       provisional
+23:08  30       9     170       265       provisional
+23:38  38       7     136       216       provisional
+24:16  5        6     136       111       provisional
+24:21  114      7     136       170       provisional
+26:15  36       7     136       219       provisional
+26:51  135      9     170       191       provisional
+29:06  128      7     136       167       provisional
+
+Mean over the graded parts: old 154.9 W, new 176.4 W
+
+What the log shows
+------------------
+- The new model is harder on average for this class: +21.5 W, about 14 percent.
+- Her short holds cause it. Her 8 for 30 s goes from 170 W to 251 W. Her 7 for 48 s goes
+  from 136 W to 204 W.
+- A long hold at her 8 goes down: 285 s drops from 170 W to 162 W. That is the point of
+  the model: the same number held longer asks for less power.
+- The old model is flat inside a level, so her 6 and her 7 both gave 136 W today.
+
+Before this goes to riders, the three-rider round has to say the level map is right.

@@ -18,6 +18,7 @@ import com.jackwallner.pelojack.ride.RideController
 import com.jackwallner.pelojack.ride.RidePhase
 import com.jackwallner.pelojack.ride.RideStore
 import com.jackwallner.pelojack.workout.ClassPacks
+import com.jackwallner.pelojack.workout.EffortConfig
 import com.jackwallner.pelojack.workout.WorkoutLibrary
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -86,7 +87,7 @@ class PelojackApp : Application() {
         rides = RideStore(File(filesDir, "rides"))
         library = WorkoutLibrary(this).apply { reload() }
         packs = ClassPacks(this, library, settings)
-        ride = RideController(bike, heartRate, rides, library, settings, scope)
+        ride = RideController(bike, heartRate, rides, library, settings, effortConfig(), scope)
         watch.onWatchJoined = ride::syncWatch
         watch.onBluetoothOn = { bluetoothHeartRate?.resume() }
         gymKit.follow(ride.phase)
@@ -96,6 +97,16 @@ class PelojackApp : Application() {
         // No keepHome: PeloBreak Home is the bike's launcher, and this app must not claim it.
         devLink = DevLink(this, ::importRides, canReboot = { ride.phase.value == RidePhase.Idle }).apply { start() }
     }
+
+    /**
+     * The effort numbers, read once from the shipped file. Null when it cannot be read, so the
+     * duration-aware targets stay off instead of falling back to guessed numbers.
+     */
+    private fun effortConfig(): EffortConfig? = runCatching {
+        assets.open("effort_config.json").bufferedReader().use { EffortConfig.parse(it.readText()) }
+    }.onFailure {
+        android.util.Log.w("Pelojack", "effort_config.json could not be read: ${it.message}")
+    }.getOrNull()
 
     /** Called whenever the app returns to the front. */
     fun resume() {

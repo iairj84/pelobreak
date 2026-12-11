@@ -1,0 +1,47 @@
+{
+  "ceilingAnchors": [
+    { "seconds": 20, "multiple": 1.95 },
+    { "seconds": 30, "multiple": 1.80 },
+    { "seconds": 60, "multiple": 1.50 },
+    { "seconds": 120, "multiple": 1.32 },
+    { "seconds": 180, "multiple": 1.25 },
+    { "seconds": 300, "multiple": 1.15 },
+    { "seconds": 600, "multiple": 1.09 },
+    { "seconds": 1200, "multiple": 1.05 },
+    { "seconds": 3600, "multiple": 1.00 }
+  ],
+  "steadyFractionOfFtp": { "1": 0.35, "2": 0.42, "3": 0.50, "4": 0.56, "5": 0.62, "6": 0.74 },
+  "ceilingFraction": { "7": 0.85, "8": 0.93, "9": 0.98, "10": 1.0 },
+  "effort10MaxSeconds": 90,
+  "bandPercent": 5,
+  "capMarginShare": 0.01,
+  "legacyHoldSeconds": {
+    "1": 30,
+    "2": 30,
+    "3": 30,
+    "4": 30,
+    "5": 30,
+    "6": 30,
+    "7": 30,
+    "8": 30,
+    "9": 30,
+    "10": 20
+  },
+  "levelDefaultsFtpWatts": { "starting": 100, "regular": 150, "strong": 210 },
+  "validation": {
+    "riders": 3,
+    "offset": 1.0,
+    "note": "While an instructor profile is not validated, every target uses this offset. The profile's own offset is ignored, so a flat map error cannot hide behind it."
+  },
+  "fatigue": { "windowSeconds": 600, "minEffort": 8, "minSegmentSeconds": 30, "perBlock": 0.03, "maxTotal": 0.09 },
+  "tuning": { "stepMin": 0.02, "stepMax": 0.05, "driftMin": 0.85, "driftMax": 1.15, "ftpStep": 0.03, "ftpDriftMax": 0.15 },
+  "instructorProfiles": {
+    "kaleigh-cohen": {
+      "displayName": "Kaleigh Cohen",
+      "scale": "resistance",
+      "levelToEffort": { "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10 },
+      "validated": false
+    }
+  },
+  "unknownInstructorScale": "resistance"
+}

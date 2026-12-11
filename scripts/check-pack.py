@@ -3,7 +3,9 @@
 Rules:
   - every name starts with the whole minutes, and the parts add up to them;
   - every id and every video appears once;
-  - every part has seconds, and every part but the warm up has an effort 5 to 9;
+  - every part has seconds, and every part but the warm up has an effort 5 to 9,
+    written as `effort` (a whole number) or `effortRef` (her own number, which may be
+    fractional);
   - the warm up comes first;
   - packs/index.json agrees with the pack.
 
@@ -26,6 +28,11 @@ PACK = os.path.join(ROOT, "packs", "kaleigh-short.json")
 
 def is_warm(part):
     return part.get("name", "").lower().startswith("warm")
+
+
+def is_number(value):
+    """True for a number, but not for a bool, which Python counts as one."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
 def check(pack_path):
@@ -59,10 +66,16 @@ def check(pack_path):
                 problems.append("%s: a part has no seconds" % class_id)
                 break
             effort = part.get("effort")
-            if effort is None and is_warm(part):
+            effort_ref = part.get("effortRef")
+            if effort is None and effort_ref is None and is_warm(part):
                 continue
             graded += 1
-            if not isinstance(effort, int) or not 5 <= effort <= 9:
+            if effort_ref is not None:
+                # The instructor's number, kept as it was read. It may be fractional.
+                if not is_number(effort_ref) or not 5 <= effort_ref <= 9:
+                    problems.append("%s: the effortRef %r is not 5 to 9" % (class_id, effort_ref))
+                    break
+            elif not isinstance(effort, int) or isinstance(effort, bool) or not 5 <= effort <= 9:
                 problems.append("%s: the effort %r is not 5 to 9" % (class_id, effort))
                 break
         if not graded:

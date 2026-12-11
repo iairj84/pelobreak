@@ -51,7 +51,16 @@ data class Segment(
      * number. The rider's saved numbers say what it is on this bike; see [EffortZones].
      */
     val effort: Int? = null,
+    /**
+     * The instructor's own number, exactly as imported, kept unchanged. It may be fractional, and
+     * it is not an effort: her card says RESISTANCE, so the instructor profile turns it into one.
+     * Wins over [effort] when both are present.
+     */
+    val effortRef: Double? = null,
 ) {
+    /** The instructor's number, from [effortRef] or the older [effort] field. */
+    val effortLevel: Double? get() = effortRef ?: effort?.toDouble()
+
     val powerShare: Double? get() = ftpShare ?: zone?.let(PowerZones::midShare)
     val resistanceTarget: Int? get() = resistance?.let { (it.first + it.last) / 2 }
 
@@ -70,6 +79,7 @@ data class Segment(
         zone?.let { put("zone", it) }
         ftpShare?.let { put("ftp", it) }
         effort?.let { put("effort", it) }
+        effortRef?.let { put("effortRef", it) }
         cue?.let { put("cue", it) }
         if (test) put("test", true)
     }
@@ -159,6 +169,7 @@ data class Workout(
             cue = item.optString("cue").ifBlank { null },
             test = item.optBoolean("test"),
             effort = if (item.has("effort")) item.getInt("effort").coerceIn(1, 10) else null,
+            effortRef = if (item.has("effortRef")) item.getDouble("effortRef").coerceIn(1.0, 10.0) else null,
         )
 
         private fun parseVideo(item: JSONObject): Video? = when {

@@ -11,6 +11,8 @@ import com.jackwallner.pelojack.hr.RideCommand
 import com.jackwallner.pelojack.profile.EffortPoint
 import com.jackwallner.pelojack.profile.SettingsStore
 import com.jackwallner.pelojack.profile.Stats
+import com.jackwallner.pelojack.workout.EffortConfig
+import com.jackwallner.pelojack.workout.EffortTargets
 import com.jackwallner.pelojack.workout.EffortZones
 import com.jackwallner.pelojack.workout.Segment
 import com.jackwallner.pelojack.workout.Workout
@@ -87,6 +89,8 @@ class RideController(
     private val store: RideStore,
     private val library: WorkoutLibrary,
     private val settings: SettingsStore,
+    /** The effort numbers, or null when the shipped file could not be read. */
+    private val effortConfig: EffortConfig? = null,
     private val scope: CoroutineScope,
 ) {
     private val mutablePhase = MutableStateFlow<RidePhase>(RidePhase.Idle)
@@ -316,12 +320,26 @@ class RideController(
 
     private fun currentSegment() = workout?.positionAt(recorder.elapsed)?.segment
 
-    private fun targetWatts(segment: Segment): Int? =
-        segment.powerShare?.let { (it * settings.current.ftp).roundToInt() }
-            ?: segment.effort?.let { effort ->
-                settings.current.effortMap[effort]?.watts
-                    ?: EffortZones.watts(effort, settings.current.ftp).let { (it.first + it.last) / 2 }
-            }
+    private fun targetWatts(segment: Segment): Int? {
+        val current = settings.current
+        segment.powerShare?.let { return (it * current.ftp).roundToInt() }
+        val level = segment.effortLevel ?: return null
+        val config = effortConfig
+        // The duration-aware targets are behind a switch that ships off. While it is off, a class
+        // keeps the target it has today.
+        if (current.durationTargets && config != null) {
+            return EffortTargets.target(
+                config = config,
+                profile = EffortTargets.profile(config, EffortTargets.instructorIdFor(workout?.pack)),
+                effortRef = level,
+                seconds = segment.seconds,
+                ftpWatts = current.ftp.toDouble(),
+            ).watts
+        }
+        val effort = level.toInt()
+        return current.effortMap[effort]?.watts
+            ?: EffortZones.watts(effort, current.ftp).let { (it.first + it.last) / 2 }
+    }
 
     private fun nextInStack(): Workout? =
         if (fromStack) settings.current.stack.drop(1).firstNotNullOfOrNull(library::find) else null

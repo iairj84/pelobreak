@@ -96,6 +96,12 @@ fun SettingsScreen(app: PelojackApp, nav: Navigator) {
                 Group("Riding") {
                     ToggleRow("Auto-follow", "Move the resistance to each segment's target", settings.autoFollow) { v -> update { it.copy(autoFollow = v) } }
                     ToggleRow("ERG mode", "Hold power targets by adjusting resistance for you", settings.erg) { v -> update { it.copy(erg = v) } }
+                    ToggleRow(
+                        "Duration-aware targets",
+                        "Try the new target model: her 9 over several minutes asks for less than her 9 for 30 seconds. " +
+                            "Off by default, and every class uses the new model while it is on.",
+                        settings.durationTargets,
+                    ) { v -> update { it.copy(durationTargets = v) } }
                 }
                 ClassPacksGroup(app, settings.packs)
             }

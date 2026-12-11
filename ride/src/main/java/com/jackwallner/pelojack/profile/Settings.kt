@@ -73,6 +73,12 @@ data class Settings(
     val hideSystemBars: Boolean = true,
     /** Effort 1-10 to the numbers this rider found for it, from the effort class. */
     val effortMap: Map<Int, EffortPoint> = emptyMap(),
+    /**
+     * Try the duration-aware targets: the instructor's number, the length of the hold and the FTP
+     * decide the target. Off by default, so every class keeps the target it has today until a
+     * rider turns this on.
+     */
+    val durationTargets: Boolean = false,
     /** Class packs downloaded on this tablet, by pack id, so Settings knows what to update. */
     val packs: Map<String, PackInstall> = emptyMap(),
 ) {
@@ -93,6 +99,7 @@ data class Settings(
         .put("programStartedAt", programStartedAt)
         .put("hiddenOnRide", JSONArray(hiddenOnRide.sorted()))
         .put("hideSystemBars", hideSystemBars)
+        .put("durationTargets", durationTargets)
         .put(
             "effortMap",
             JSONObject().apply {
@@ -126,6 +133,7 @@ data class Settings(
                 programStartedAt = json.optLong("programStartedAt"),
                 hiddenOnRide = json.optJSONArray("hiddenOnRide").strings().toSet(),
                 hideSystemBars = json.optBoolean("hideSystemBars", defaults.hideSystemBars),
+                durationTargets = json.optBoolean("durationTargets", defaults.durationTargets),
                 effortMap = json.optJSONObject("effortMap")?.let { map ->
                     map.keys().asSequence()
                         .mapNotNull { key -> key.toIntOrNull()?.let { it to EffortPoint.fromJson(map.getJSONObject(key)) } }
