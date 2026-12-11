@@ -1,10 +1,313 @@
 {
   "id": "kaleigh-long",
   "name": "Kaleigh Cohen · Over 25 min",
-  "version": 10,
-  "updated": "2026-12-10",
+  "version": 14,
+  "updated": "2026-12-11",
   "source": "https://www.youtube.com/@kaleigh/videos",
   "classes": [
+    {
+      "id": "kaleigh-empowering-31",
+      "name": "31 min EMPOWERING Indoor Cycling Class",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "intervals",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 38
+        },
+        {
+          "name": "Ride",
+          "seconds": 128,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 133,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 75,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 105,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 48,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 191,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 171,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 58,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 126,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 285,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 30,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 38,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 5,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 114,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 36,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 135,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 128,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "mQRalN1mwyA"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-motivating-hiit-29",
+      "name": "29 min MOTIVATING HIIT Indoor Cycling Class",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 44
+        },
+        {
+          "name": "Ride",
+          "seconds": 151,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 52,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 60,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 81,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 200,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 102,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 100,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 22,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 150,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 44,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 75,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 164,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 158,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 50,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 198,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 103,
+          "effort": 7
+        }
+      ],
+      "video": {
+        "youtube": "ViQpcnK7KZo"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
+    {
+      "id": "kaleigh-mood-boosting-hiit-29",
+      "name": "29 min MOOD-BOOSTING HIIT Cardio Indoor Cycling Workout",
+      "description": "Targets read from her own on-screen resistance numbers. Check each part before you ride.",
+      "category": "hiit",
+      "segments": [
+        {
+          "name": "Warm up",
+          "seconds": 18
+        },
+        {
+          "name": "Ride",
+          "seconds": 102,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 93,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 80,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 132,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 57,
+          "effort": 6
+        },
+        {
+          "name": "Ride",
+          "seconds": 143,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 188,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 183,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 130,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 72,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 64,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 36,
+          "effort": 9
+        },
+        {
+          "name": "Ride",
+          "seconds": 41,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 121,
+          "effort": 7
+        },
+        {
+          "name": "Ride",
+          "seconds": 68,
+          "effort": 8
+        },
+        {
+          "name": "Ride",
+          "seconds": 242,
+          "effort": 9
+        }
+      ],
+      "video": {
+        "youtube": "KWIRoqdMU3Q"
+      },
+      "pack": "Kaleigh Cohen · Over 25 min"
+    },
     {
       "id": "kaleigh-hiit-27",
       "name": "27 min HIIT CARDIO Indoor Cycling Workout",
