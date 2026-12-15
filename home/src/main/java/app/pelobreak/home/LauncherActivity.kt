@@ -19,6 +19,8 @@ import android.widget.GridView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import app.pelobreak.data.APPS
+import app.pelobreak.data.RIDE_APP
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -220,6 +222,9 @@ class LauncherActivity : Activity() {
             UpdateStatus.finished = false
             installing = false
             pending = pending.filterNot(watch::isCurrent)
+            // The tile was last drawn while Android was still swapping the package in,
+            // when its label and icon may not have been readable yet.
+            loadApps()
         }
         UpdateStatus.message?.let { text ->
             UpdateStatus.message = null
@@ -323,7 +328,7 @@ class LauncherActivity : Activity() {
         apps = found.sortedWith(
             compareBy(
                 { info -> PREFERRED.indexOf(info.activityInfo.packageName).let { if (it < 0) PREFERRED.size else it } },
-                { info -> info.loadLabel(packageManager).toString().lowercase(Locale.getDefault()) }
+                { info -> labelFor(info).lowercase(Locale.getDefault()) }
             )
         )
         (grid.adapter as? AppsAdapter)?.notifyDataSetChanged()
@@ -398,18 +403,26 @@ class LauncherActivity : Activity() {
      * What to call an app on its tile. When an activity carries no label of its own, Android
      * falls back to the class name — Grupetto 0.0.64 arrived that way, and a tile reading
      * "com.spop.poverlay.MainActivity" after an update is not a name a rider recognises — so
-     * a name that looks like a class is replaced by the app's own label.
+     * a name that looks like a class is replaced by the app's own label. While Android is
+     * swapping a package in, even that label can be missing (DuckDuckGo's tile read
+     * "com.duckduckgo.app.launch.Launcher" just after an update), so the catalogue's name for
+     * a known app is the last fallback.
      */
     private fun labelFor(info: ResolveInfo): String {
         val activity = runCatching { info.loadLabel(packageManager) }.getOrNull()?.toString().orEmpty()
-        if (activity.isNotBlank() && !activity.contains('.')) return activity
+        if (isHumanName(activity)) return activity
         val application = info.activityInfo?.applicationInfo
-        return application
+        val app = application
             ?.let { runCatching { packageManager.getApplicationLabel(it) }.getOrNull() }
             ?.toString()
-            ?.takeIf { it.isNotBlank() && !it.contains('.') }
-            ?: activity
+        if (isHumanName(app)) return app!!
+        val known = info.activityInfo?.packageName?.let { id ->
+            (APPS + RIDE_APP).firstOrNull { it.packageId == id }?.name
+        }
+        return known ?: activity
     }
+
+    private fun isHumanName(text: String?): Boolean = !text.isNullOrBlank() && !text.contains('.')
 
     private fun dp(value: Int): Int =
         (value * resources.displayMetrics.density).toInt()

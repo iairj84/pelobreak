@@ -6,6 +6,14 @@ so nothing here is already done. Order is the order worth taking them in, not a 
 
 ## Done
 
+### A tile never reads as a class name — Home 1.5
+
+DuckDuckGo's tile appeared as `com.duckduckgo.app.launch.Launcher` with the stock
+Android icon right after the update card installed it, and was right again after a
+refresh. While Android swaps a package in, its label and icon can come back unread,
+so both names look like classes. The launcher now takes the name from the catalogue
+when Android has none, and reads the tiles again when the card's install finishes.
+
 ### Undo takes the plain port back
 
 The one lasting change a setup made was the one Undo left alone: `persist.adb.tcp.port`

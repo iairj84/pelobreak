@@ -13,11 +13,10 @@ android {
         // target matches the phone app rather than whatever the store requires.
         minSdk = 26
         targetSdk = 36
-        // 5 / 1.4: 1.3 was built twice with different code (the ride app was added to the
-        // update check after that version was cut), so the bike could not tell the two
-        // apart and never offered the ride app's updates.
-        versionCode = 5
-        versionName = "1.4"
+        // 6 / 1.5: a tile picks the catalogue's name when Android has none while a package
+        // is being swapped in, and the tiles are read again when the card's install ends.
+        versionCode = 6
+        versionName = "1.5"
     }
 
     signingConfigs {
