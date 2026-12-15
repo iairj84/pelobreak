@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.OutlinedButton
@@ -31,6 +33,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -237,6 +243,49 @@ fun ToggleRow(title: String, detail: String?, checked: Boolean, onChange: (Boole
                 uncheckedBorderColor = Palette.Line,
             ),
         )
+    }
+}
+
+/** Settings row with a list to choose one value from. */
+@Composable
+fun ChoiceRow(
+    title: String,
+    detail: String?,
+    value: String,
+    options: List<Pair<String, String>>,
+    onChange: (String) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = Type.Body)
+            if (detail != null) Text(detail, style = Type.Small)
+        }
+        Spacer(Modifier.width(16.dp))
+        Box {
+            Row(
+                Modifier.background(Palette.Raised, ButtonShape).clickable { open = true }
+                    .padding(horizontal = 20.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(options.firstOrNull { it.first == value }?.second ?: value, style = Type.Body)
+                Spacer(Modifier.width(8.dp))
+                Icon(Glyphs.Down, null, Modifier.size(22.dp), tint = Palette.Dim)
+            }
+            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                options.forEach { (key, label) ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(label, style = Type.Body, color = if (key == value) Palette.Accent else Palette.Text)
+                        },
+                        onClick = {
+                            open = false
+                            onChange(key)
+                        },
+                    )
+                }
+            }
+        }
     }
 }
 

@@ -28,10 +28,12 @@ import com.jackwallner.pelojack.BuildConfig
 import com.jackwallner.pelojack.PelojackApp
 import com.jackwallner.pelojack.bike.BikeLink
 import com.jackwallner.pelojack.profile.PackInstall
+import com.jackwallner.pelojack.profile.Settings
 import com.jackwallner.pelojack.hr.HeartRateLink
 import com.jackwallner.pelojack.hr.WatchState
 import com.jackwallner.pelojack.hr.watchPermissions
 import com.jackwallner.pelojack.ui.Card
+import com.jackwallner.pelojack.ui.ChoiceRow
 import com.jackwallner.pelojack.ui.Divider
 import com.jackwallner.pelojack.ui.Dot
 import com.jackwallner.pelojack.ui.Navigator
@@ -102,11 +104,21 @@ fun SettingsScreen(app: PelojackApp, nav: Navigator) {
                             "Off by default, and every class uses the new model while it is on.",
                         settings.durationTargets,
                     ) { v -> update { it.copy(durationTargets = v) } }
-                    ToggleRow(
-                        "Countdown beeps",
-                        "Beep in the last 5 seconds before the next segment, with a long beep at 1 second. Off by default.",
-                        settings.countdownBeeps,
-                    ) { v -> update { it.copy(countdownBeeps = v) } }
+                    ChoiceRow(
+                        title = "Countdown sound",
+                        detail = "Last 5 seconds before the next segment: beeps, or a voice saying five, four, three, two, one. Voices are not used in YouTube classes. Off by default.",
+                        value = settings.countdownSound,
+                        options = listOf("none" to "None", "beeps" to "Beeps") +
+                            Settings.COUNTDOWN_VOICES.map { it to voiceName(it) },
+                    ) { v -> update { it.copy(countdownSound = v) } }
+                    if (settings.countdownSound in Settings.COUNTDOWN_VOICES) {
+                        ChoiceRow(
+                            title = "Voice volume",
+                            detail = "How loud the countdown voice plays over music.",
+                            value = settings.countdownVolume,
+                            options = listOf("quiet" to "Quiet", "normal" to "Normal", "loud" to "Loud"),
+                        ) { v -> update { it.copy(countdownVolume = v) } }
+                    }
                 }
                 ClassPacksGroup(app, settings.packs)
             }
@@ -173,6 +185,17 @@ fun SettingsScreen(app: PelojackApp, nav: Navigator) {
             }
         }
     }
+}
+
+private fun voiceName(id: String): String = when (id) {
+    "ava" -> "Ava (US female)"
+    "jenny" -> "Jenny (US female)"
+    "emma" -> "Emma (US female)"
+    "hollie" -> "Hollie (UK female)"
+    "andrew" -> "Andrew (US male)"
+    "brian" -> "Brian (US male)"
+    "oliver" -> "Oliver (UK male)"
+    else -> id
 }
 
 /**

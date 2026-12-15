@@ -1,27 +1,57 @@
 package com.jackwallner.pelojack.ride
 
+import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.media.SoundPool
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.jackwallner.pelojack.profile.Settings
 import kotlin.math.PI
 import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * The countdown beeps before the next segment: quiet short beeps at five, four, three and two
- * seconds left, then one long beep at one second. It plays through the media stream so it mixes
- * with whatever music is on, and it never asks for audio focus.
+ * The countdown sounds before the next segment: quiet short beeps, or a soft spoken voice for
+ * riders who pick one in Settings. Both play through the media stream so they mix with whatever
+ * music is on, and neither asks for audio focus.
  */
-class RideBeeps {
+class RideBeeps(private val context: Context? = null) {
 
     private val main = Handler(Looper.getMainLooper())
     private var playing: AudioTrack? = null
     private var release: Runnable? = null
+    private val sounds = mutableMapOf<Pair<String, String>, Int>()
+    private val ready = mutableSetOf<Int>()
 
-    /** A short beep for each second marker, or one long beep at the last second. */
+    private val pool: SoundPool? = context?.let { ctx ->
+        runCatching {
+            SoundPool.Builder()
+                .setMaxStreams(2)
+                .setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build(),
+                )
+                .build()
+                .also { pool ->
+                    pool.setOnLoadCompleteListener { _, sampleId, status ->
+                        if (status == 0) ready += sampleId
+                    }
+                    for (voice in Settings.COUNTDOWN_VOICES) {
+                        for (word in WORDS) {
+                            val id = ctx.resources.getIdentifier("voice_${voice}_${word}", "raw", ctx.packageName)
+                            if (id != 0) sounds[voice to word] = pool.load(ctx, id, 1)
+                        }
+                    }
+                }
+        }.getOrNull()
+    }
+
+    /** Short beep for a second marker, or one long beep at the last second. */
     fun play(long: Boolean) {
         runCatching {
             stop()
@@ -35,6 +65,20 @@ class RideBeeps {
         }.onFailure {
             Log.w("Pelojack", "Countdown beep could not play: ${it.message}")
         }
+    }
+
+    /**
+     * Speaks one countdown number for [voice] at [second] (5 down to 1). Returns false when the
+     * clip is not ready, so the caller can fall back to the beeps.
+     */
+    fun playWord(voice: String, second: Int, gain: Float): Boolean {
+        val word = WORDS.getOrNull(5 - second) ?: return false
+        val soundPool = pool ?: return false
+        val sound = sounds[voice to word] ?: return false
+        if (sound !in ready) return false
+        val level = gain.coerceIn(0f, 1f)
+        val played = runCatching { soundPool.play(sound, level, level, 1, 0, 1f) }.getOrDefault(0)
+        return played != 0
     }
 
     private fun stop() {
@@ -79,5 +123,6 @@ class RideBeeps {
 
     private companion object {
         const val AMPLITUDE = 0.22
+        val WORDS = listOf("five", "four", "three", "two", "one")
     }
 }

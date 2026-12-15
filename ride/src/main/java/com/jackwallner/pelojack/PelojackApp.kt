@@ -88,7 +88,7 @@ class PelojackApp : Application() {
         rides = RideStore(File(filesDir, "rides"))
         library = WorkoutLibrary(this).apply { reload() }
         packs = ClassPacks(this, library, settings)
-        ride = RideController(bike, heartRate, rides, library, settings, effortConfig(), scope, RideBeeps())
+        ride = RideController(bike, heartRate, rides, library, settings, effortConfig(), scope, RideBeeps(this))
         watch.onWatchJoined = ride::syncWatch
         watch.onBluetoothOn = { bluetoothHeartRate?.resume() }
         gymKit.follow(ride.phase)

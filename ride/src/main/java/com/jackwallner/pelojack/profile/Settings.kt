@@ -79,11 +79,23 @@ data class Settings(
      * rider turns this on.
      */
     val durationTargets: Boolean = false,
-    /** Countdown beeps in the last five seconds before the next segment. Off by default. */
-    val countdownBeeps: Boolean = false,
+    /**
+     * Sound in the last five seconds before the next segment: "none", "beeps", or a voice id
+     * from [COUNTDOWN_VOICES]. Off by default.
+     */
+    val countdownSound: String = "none",
+    /** How loud the countdown voice plays over music: "quiet", "normal" or "loud". */
+    val countdownVolume: String = "normal",
     /** Class packs downloaded on this tablet, by pack id, so Settings knows what to update. */
     val packs: Map<String, PackInstall> = emptyMap(),
 ) {
+    /** Playback gain applied to the countdown voice clips. */
+    val countdownGain: Float get() = when (countdownVolume) {
+        "quiet" -> 0.45f
+        "loud" -> 1f
+        else -> 0.7f
+    }
+
     fun toJson(): JSONObject = JSONObject()
         .put("name", name)
         .put("ftp", ftp)
@@ -102,7 +114,8 @@ data class Settings(
         .put("hiddenOnRide", JSONArray(hiddenOnRide.sorted()))
         .put("hideSystemBars", hideSystemBars)
         .put("durationTargets", durationTargets)
-        .put("countdownBeeps", countdownBeeps)
+        .put("countdownSound", countdownSound)
+        .put("countdownVolume", countdownVolume)
         .put(
             "effortMap",
             JSONObject().apply {
@@ -117,8 +130,17 @@ data class Settings(
         )
 
     companion object {
+        /** The countdown voices shipped with the app; each has five clips in res/raw. */
+        val COUNTDOWN_VOICES = listOf("ava", "jenny", "emma", "hollie", "andrew", "brian", "oliver")
+        val COUNTDOWN_SOUNDS = listOf("none", "beeps") + COUNTDOWN_VOICES
+        val COUNTDOWN_VOLUMES = listOf("quiet", "normal", "loud")
+
         fun fromJson(json: JSONObject): Settings {
             val defaults = Settings()
+            // Older builds kept a beeps switch and a voice choice separately: map them across.
+            val legacySound = json.optString("countdownVoice", "none")
+                .takeIf { it in COUNTDOWN_VOICES }
+                ?: if (json.optBoolean("countdownBeeps", false)) "beeps" else "none"
             return Settings(
                 name = json.optString("name", defaults.name),
                 ftp = json.optInt("ftp", defaults.ftp),
@@ -137,7 +159,10 @@ data class Settings(
                 hiddenOnRide = json.optJSONArray("hiddenOnRide").strings().toSet(),
                 hideSystemBars = json.optBoolean("hideSystemBars", defaults.hideSystemBars),
                 durationTargets = json.optBoolean("durationTargets", defaults.durationTargets),
-                countdownBeeps = json.optBoolean("countdownBeeps", defaults.countdownBeeps),
+                countdownSound = json.optString("countdownSound", legacySound)
+                    .takeIf { it in COUNTDOWN_SOUNDS } ?: "none",
+                countdownVolume = json.optString("countdownVolume", defaults.countdownVolume)
+                    .takeIf { it in COUNTDOWN_VOLUMES } ?: defaults.countdownVolume,
                 effortMap = json.optJSONObject("effortMap")?.let { map ->
                     map.keys().asSequence()
                         .mapNotNull { key -> key.toIntOrNull()?.let { it to EffortPoint.fromJson(map.getJSONObject(key)) } }

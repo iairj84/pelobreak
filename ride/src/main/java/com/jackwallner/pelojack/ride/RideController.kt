@@ -9,12 +9,14 @@ import com.jackwallner.pelojack.bike.Telemetry
 import com.jackwallner.pelojack.hr.HeartRate
 import com.jackwallner.pelojack.hr.RideCommand
 import com.jackwallner.pelojack.profile.EffortPoint
+import com.jackwallner.pelojack.profile.Settings
 import com.jackwallner.pelojack.profile.SettingsStore
 import com.jackwallner.pelojack.profile.Stats
 import com.jackwallner.pelojack.workout.EffortConfig
 import com.jackwallner.pelojack.workout.EffortTargets
 import com.jackwallner.pelojack.workout.EffortZones
 import com.jackwallner.pelojack.workout.Segment
+import com.jackwallner.pelojack.workout.Video
 import com.jackwallner.pelojack.workout.Workout
 import com.jackwallner.pelojack.workout.WorkoutLibrary
 import kotlin.math.ceil
@@ -302,20 +304,25 @@ class RideController(
     }
 
     /**
-     * Beeps in the last five seconds before the next segment, when the rider turned that on.
-     * One short beep at 5, 4, 3 and 2 seconds left, then one long beep at 1 second. No beep
-     * on the last segment, since there is no next one to warn about.
+     * Sounds in the last five seconds before the next segment, when the rider turned that on.
+     * A chosen voice speaks five, four, three, two, one (never over a YouTube class, where the
+     * instructor is talking); otherwise the beeps play: short at 5, 4, 3 and 2 seconds left,
+     * and one long beep at 1 second. Nothing plays on the last segment.
      */
     private fun countdownCue(plan: Workout, position: Workout.Position) {
         val sound = beeps ?: return
-        if (!settings.current.countdownBeeps) return
         if (position.index >= plan.segments.size - 1) return
+        val current = settings.current
+        val choice = current.countdownSound
+        val voice = choice.takeIf { it in Settings.COUNTDOWN_VOICES && plan.video !is Video.YouTube }
+        if (voice == null && choice != "beeps") return
         val left = position.secondsLeft
         if (left <= 0.0 || left > 5.0) return
         val second = ceil(left).toInt()
         if (position.index == cueSegment && second == cueSecond) return
         cueSegment = position.index
         cueSecond = second
+        if (voice != null && sound.playWord(voice, second, current.countdownGain)) return
         sound.play(long = second == 1)
     }
 
