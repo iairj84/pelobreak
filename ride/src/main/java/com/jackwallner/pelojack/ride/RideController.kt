@@ -17,6 +17,7 @@ import com.jackwallner.pelojack.workout.EffortZones
 import com.jackwallner.pelojack.workout.Segment
 import com.jackwallner.pelojack.workout.Workout
 import com.jackwallner.pelojack.workout.WorkoutLibrary
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -92,6 +93,7 @@ class RideController(
     /** The effort numbers, or null when the shipped file could not be read. */
     private val effortConfig: EffortConfig? = null,
     private val scope: CoroutineScope,
+    private val beeps: RideBeeps? = null,
 ) {
     private val mutablePhase = MutableStateFlow<RidePhase>(RidePhase.Idle)
     val phase: StateFlow<RidePhase> = mutablePhase
@@ -112,6 +114,8 @@ class RideController(
     private var bestSamples: List<Double> = emptyList()
     private var nudged: Int? = null
     private var nudgedAt = 0L
+    private var cueSegment = -1
+    private var cueSecond = -1
 
     /** Opens the ride screen, waiting on the rider to press Start. */
     fun open(workout: Workout?, programId: String? = null, fromStack: Boolean = false) {
@@ -121,6 +125,8 @@ class RideController(
         this.fromStack = fromStack
         recorder = RideRecorder()
         segmentIndex = -1
+        cueSegment = -1
+        cueSecond = -1
         paused = true
         startedAt = System.currentTimeMillis()
         autoFollow = settings.current.autoFollow
@@ -282,6 +288,7 @@ class RideController(
             segmentIndex = position.index
             if (autoFollow && !(erg && segment.powerShare != null)) segment.resistanceTarget?.let(bike::setResistance)
         }
+        countdownCue(plan, position)
         sinceErg += seconds
         if (erg && sinceErg >= ERG_INTERVAL_SECONDS) {
             sinceErg = 0.0
@@ -292,6 +299,24 @@ class RideController(
             }
         }
         return true
+    }
+
+    /**
+     * Beeps in the last five seconds before the next segment, when the rider turned that on.
+     * One short beep at 5, 4, 3 and 2 seconds left, then one long beep at 1 second. No beep
+     * on the last segment, since there is no next one to warn about.
+     */
+    private fun countdownCue(plan: Workout, position: Workout.Position) {
+        val sound = beeps ?: return
+        if (!settings.current.countdownBeeps) return
+        if (position.index >= plan.segments.size - 1) return
+        val left = position.secondsLeft
+        if (left <= 0.0 || left > 5.0) return
+        val second = ceil(left).toInt()
+        if (position.index == cueSegment && second == cueSecond) return
+        cueSegment = position.index
+        cueSecond = second
+        sound.play(long = second == 1)
     }
 
     private fun publish() {

@@ -79,6 +79,8 @@ data class Settings(
      * rider turns this on.
      */
     val durationTargets: Boolean = false,
+    /** Countdown beeps in the last five seconds before the next segment. Off by default. */
+    val countdownBeeps: Boolean = false,
     /** Class packs downloaded on this tablet, by pack id, so Settings knows what to update. */
     val packs: Map<String, PackInstall> = emptyMap(),
 ) {
@@ -100,6 +102,7 @@ data class Settings(
         .put("hiddenOnRide", JSONArray(hiddenOnRide.sorted()))
         .put("hideSystemBars", hideSystemBars)
         .put("durationTargets", durationTargets)
+        .put("countdownBeeps", countdownBeeps)
         .put(
             "effortMap",
             JSONObject().apply {
@@ -134,6 +137,7 @@ data class Settings(
                 hiddenOnRide = json.optJSONArray("hiddenOnRide").strings().toSet(),
                 hideSystemBars = json.optBoolean("hideSystemBars", defaults.hideSystemBars),
                 durationTargets = json.optBoolean("durationTargets", defaults.durationTargets),
+                countdownBeeps = json.optBoolean("countdownBeeps", defaults.countdownBeeps),
                 effortMap = json.optJSONObject("effortMap")?.let { map ->
                     map.keys().asSequence()
                         .mapNotNull { key -> key.toIntOrNull()?.let { it to EffortPoint.fromJson(map.getJSONObject(key)) } }

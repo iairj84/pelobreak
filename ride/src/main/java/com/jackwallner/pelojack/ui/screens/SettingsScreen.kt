@@ -102,6 +102,11 @@ fun SettingsScreen(app: PelojackApp, nav: Navigator) {
                             "Off by default, and every class uses the new model while it is on.",
                         settings.durationTargets,
                     ) { v -> update { it.copy(durationTargets = v) } }
+                    ToggleRow(
+                        "Countdown beeps",
+                        "Beep in the last 5 seconds before the next segment, with a long beep at 1 second. Off by default.",
+                        settings.countdownBeeps,
+                    ) { v -> update { it.copy(countdownBeeps = v) } }
                 }
                 ClassPacksGroup(app, settings.packs)
             }

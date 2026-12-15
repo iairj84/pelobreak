@@ -14,6 +14,7 @@ import com.jackwallner.pelojack.hr.SimulatedHeartRate
 import com.jackwallner.pelojack.hr.WatchLink
 import com.jackwallner.pelojack.media.NowPlaying
 import com.jackwallner.pelojack.profile.SettingsStore
+import com.jackwallner.pelojack.ride.RideBeeps
 import com.jackwallner.pelojack.ride.RideController
 import com.jackwallner.pelojack.ride.RidePhase
 import com.jackwallner.pelojack.ride.RideStore
@@ -87,7 +88,7 @@ class PelojackApp : Application() {
         rides = RideStore(File(filesDir, "rides"))
         library = WorkoutLibrary(this).apply { reload() }
         packs = ClassPacks(this, library, settings)
-        ride = RideController(bike, heartRate, rides, library, settings, effortConfig(), scope)
+        ride = RideController(bike, heartRate, rides, library, settings, effortConfig(), scope, RideBeeps())
         watch.onWatchJoined = ride::syncWatch
         watch.onBluetoothOn = { bluetoothHeartRate?.resume() }
         gymKit.follow(ride.phase)

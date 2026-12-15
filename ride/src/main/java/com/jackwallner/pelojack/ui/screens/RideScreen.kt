@@ -1,5 +1,7 @@
 package com.jackwallner.pelojack.ui.screens
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,10 +22,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
@@ -132,16 +137,27 @@ private fun TopBar(state: RideState, actions: RideActions) {
                     state.upNext != null -> "Up next in your stack: ${state.upNext.name}"
                     state.workout == null -> "Free ride"
                     Piece.CLOCK in actions.hidden -> "Following class targets"
-                    else -> "${clock(state.secondsLeft ?: 0)} left"
+                    else -> "${clock(state.totals.seconds)} elapsed"
                 },
                 style = Type.BodyDim,
                 color = if (state.paused && !state.notStarted) Palette.Accent else Palette.Dim,
             )
         }
+        val next = state.workout?.let { workout ->
+            state.position?.let { position -> workout.segments.getOrNull(position.index + 1) }
+        }
+        val countdown = state.position?.secondsLeft?.let { left ->
+            if (!state.paused && next != null && left > 0.0 && left <= 10.0) {
+                ceil(left).toInt().coerceIn(1, 10)
+            } else null
+        }
+        if (countdown != null && next != null) {
+            NextCountdown(next.name, countdown, Modifier.width(220.dp))
+        }
         if (Piece.CLOCK in actions.hidden) {
             QuietButton("Clock", { actions.hide(Piece.CLOCK) }, icon = Glyphs.Up)
         } else {
-            Text(clock(state.totals.seconds), style = Numeric, fontSize = 96.sp,
+            Text(clock(if (state.workout != null) state.secondsLeft ?: 0 else state.totals.seconds), style = Numeric, fontSize = 96.sp,
                 modifier = Modifier.clip(ButtonShape).clickable(onClickLabel = "Minimize clock") { actions.hide(Piece.CLOCK) })
         }
         Spacer(Modifier.width(24.dp))
@@ -159,6 +175,37 @@ private fun TopBar(state: RideState, actions: RideActions) {
                 else -> QuietButton("Pause", actions.togglePause, icon = Glyphs.Pause)
             }
         }
+    }
+}
+
+/** The last ten seconds of a segment: a number that pops again on each new second. */
+@Composable
+private fun NextCountdown(name: String, seconds: Int, modifier: Modifier = Modifier) {
+    val pop = remember { Animatable(0f) }
+    LaunchedEffect(seconds) {
+        pop.snapTo(0f)
+        pop.animateTo(1f, tween(260))
+    }
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Text(
+            "Next: $name",
+            style = Type.Small,
+            color = Palette.Dim,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            seconds.toString(),
+            style = Numeric,
+            fontSize = 56.sp,
+            color = Palette.Accent,
+            modifier = Modifier.graphicsLayer {
+                val scale = 0.78f + 0.22f * pop.value
+                scaleX = scale
+                scaleY = scale
+                alpha = 0.45f + 0.55f * pop.value
+            },
+        )
     }
 }
 
@@ -277,7 +324,10 @@ private fun MetricColumnOrRow(
             // buttons: a control that cannot move anything is a lie in the rider's face.
             footer = if (actions.resistanceMotor) target else "$target · turn the knob",
             footerColor = if (resistanceTarget != null && resistance !in resistanceTarget && running && !state.autoFollow) Palette.Accent else Palette.Dim,
-            gauge = { RangeGauge(resistance, resistanceTarget, 0, 100, Modifier.fillMaxWidth()) },
+            gauge = {
+                val window = resistanceWindow(resistanceTarget)
+                RangeGauge(resistance, resistanceTarget, window.first, window.last, Modifier.fillMaxWidth())
+            },
             before = { if (actions.resistanceMotor) Nudge(-1, actions.nudge, compact) },
             after = { if (actions.resistanceMotor) Nudge(1, actions.nudge, compact) },
             toggle = if (actions.resistanceMotor && resistanceTarget != null) {
@@ -379,6 +429,29 @@ private fun Nudge(direction: Int, nudge: (Int) -> Unit, compact: Boolean) {
             )
         }
     }
+}
+
+/**
+ * The resistance gauge shows a window around the target, not the whole 0–100 scale. A six-point
+ * target is a sliver of the full bar, so the dot is hard to put inside it; with the window the
+ * band takes about a third of the bar. The footer still prints the real target numbers.
+ */
+private fun resistanceWindow(target: IntRange?): IntRange {
+    if (target == null) return 0..100
+    val band = (target.last - target.first).coerceAtLeast(6)
+    val span = (band * 3).coerceAtMost(100)
+    val centre = (target.first + target.last) / 2
+    var start = centre - span / 2
+    var end = start + span
+    if (start < 0) {
+        end -= start
+        start = 0
+    }
+    if (end > 100) {
+        start -= end - 100
+        end = 100
+    }
+    return start.coerceAtLeast(0)..end.coerceAtMost(100)
 }
 
 @Composable
