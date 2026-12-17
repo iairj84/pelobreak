@@ -21,8 +21,8 @@ esac
 
 # One number per release, whatever it carries: the tag names the release, and the app
 # inside it takes that number. The other app keeps the number it was last given.
-VERSION="0.8.39"
-ALREADY_PUBLISHED_RIDE="0.8.37"
+VERSION="0.8.40"
+ALREADY_PUBLISHED_RIDE="0.8.39"
 # Home has its own version numbers and its own release (tag v1.6), separate from the phone.
 HOME_VERSION="1.6"
 
