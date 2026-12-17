@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import app.pelobreak.data.APPS
+import app.pelobreak.data.HOME_APP
 import app.pelobreak.data.RIDE_APP
 import app.pelobreak.data.ApkIdentity
 import app.pelobreak.data.Fdroid
@@ -30,7 +31,12 @@ class Tracked(
     val repo: String? = null,
     val asset: Regex? = null,
     /** Or F-Droid's metadata, for the builds PeloBreak sends from a pinned URL. */
-    val fdroidApi: String? = null
+    val fdroidApi: String? = null,
+    /**
+     * Read the version from the file name instead of the release tag. PeloBreak Home has
+     * its own version numbers (1.6, 1.7), so a release tag never names its version.
+     */
+    val versionFromAsset: Boolean = false
 )
 
 data class AppUpdate(
@@ -269,7 +275,7 @@ class UpdateWatch(private val context: Context) {
     private fun newest(app: Tracked): Release? {
         val repo = app.repo
         val pattern = app.asset
-        if (repo != null && pattern != null) return fromGitHub(repo, pattern)
+        if (repo != null && pattern != null) return fromGitHub(repo, pattern, app.versionFromAsset)
 
         // A pinned build has no repository of its own: the store lists every version it
         // publishes, and names the file after the version code.
@@ -286,7 +292,7 @@ class UpdateWatch(private val context: Context) {
      * file. Reading only the newest release is why the bike stopped offering PeloBreak Ride
      * the moment a phone release landed.
      */
-    private fun fromGitHub(repo: String, pattern: Regex): Release? {
+    private fun fromGitHub(repo: String, pattern: Regex, versionFromAsset: Boolean = false): Release? {
         val connection = open("https://api.github.com/repos/$repo/releases?per_page=30").apply {
             connectTimeout = 12_000
             readTimeout = 20_000
@@ -309,7 +315,12 @@ class UpdateWatch(private val context: Context) {
                     val asset = assets.getJSONObject(assetIndex)
                     val name = asset.optString("name")
                     if (name.contains("apksigner", true) || !pattern.matches(name)) continue
-                    return Release(tag, asset.getString("browser_download_url"))
+                    val version = if (versionFromAsset) {
+                        Regex("""\d+(?:\.\d+)*""").find(name)?.value ?: continue
+                    } else {
+                        tag
+                    }
+                    return Release(version, asset.getString("browser_download_url"))
                 }
             }
             Log.w("PeloBreakHome", "No release in $repo carries a file for $pattern")
@@ -371,7 +382,7 @@ class UpdateWatch(private val context: Context) {
  * Read out of the shared catalogue rather than repeated here, so there is one place where
  * an app's package, repository, file name and signing key live.
  */
-private val TRACKED: List<Tracked> = (APPS + RIDE_APP).mapNotNull { app ->
+private val TRACKED: List<Tracked> = (APPS + RIDE_APP + HOME_APP).mapNotNull { app ->
     val packageId = app.packageId ?: return@mapNotNull null
     val cert = app.certSha256 ?: return@mapNotNull null
     val repo = app.repo
@@ -379,7 +390,11 @@ private val TRACKED: List<Tracked> = (APPS + RIDE_APP).mapNotNull { app ->
     val api = app.versionApi
     when {
         repo != null && pattern != null ->
-            Tracked(app.name, packageId, cert, repo = repo, asset = Regex(pattern))
+            Tracked(
+                app.name, packageId, cert,
+                repo = repo, asset = Regex(pattern),
+                versionFromAsset = app.id == HOME_APP.id
+            )
         api != null -> Tracked(app.name, packageId, cert, fdroidApi = api)
         else -> null
     }

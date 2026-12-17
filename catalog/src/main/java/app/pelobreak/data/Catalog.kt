@@ -158,6 +158,25 @@ val RIDE_APP = CatalogApp(
     assetPattern = "^PeloBreak-Ride-.*\\.apk$"
 )
 
+/**
+ * PeloBreak's own home screen for the bike.
+ *
+ * Like [RIDE_APP], it is not offered to the phone. It is listed here so the bike's home
+ * screen can update itself from our GitHub release, checked against the same pinned key.
+ */
+val HOME_APP = CatalogApp(
+    id = "home",
+    name = "PeloBreak Home",
+    role = "The bike's home screen",
+    description = "The bike's own home screen: a clock, one tile per app, and a card when a newer build of a PeloBreak app is ready.",
+    packageId = "app.pelobreak.home",
+    certSha256 = "4e340e9e78e0be1226cd242c0806c76621f5cc1d005640133a48603ae55627ed",
+    minSdk = 26,
+    hint = "Bike only",
+    repo = "iairj84/pelobreak",
+    assetPattern = "^PeloBreak-Home-.*\\.apk$"
+)
+
 val UPDATERS = listOf(
     UpdaterPackage("com.peloton.updater", "Peloton updater"),
     UpdaterPackage("com.onepeloton.OTAService", "OTA service"),

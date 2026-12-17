@@ -13,10 +13,10 @@ android {
         // target matches the phone app rather than whatever the store requires.
         minSdk = 26
         targetSdk = 36
-        // 6 / 1.5: a tile picks the catalogue's name when Android has none while a package
-        // is being swapped in, and the tiles are read again when the card's install ends.
-        versionCode = 6
-        versionName = "1.5"
+        // 7 / 1.6: Home updates itself from GitHub like it updates PeloBreak Ride, and the
+        // card reads the version from the file name PeloBreak-Home-<version>.apk.
+        versionCode = 7
+        versionName = "1.6"
     }
 
     signingConfigs {

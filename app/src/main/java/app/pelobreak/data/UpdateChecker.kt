@@ -54,9 +54,10 @@ class UpdateChecker(
                     val asset = assets.getJSONObject(assetIndex)
                     val name = asset.optString("name")
                     if (!name.endsWith(".apk", ignoreCase = true)) continue
-                    // A release also carries the bike app. This is the phone asking, so it
-                    // takes the phone's file and never the bike's.
+                    // Some releases carry only the bike apps. This is the phone asking, so
+                    // it takes the phone's file and never PeloBreak Ride or Home.
                     if (name.contains("Ride", ignoreCase = true)) continue
+                    if (name.contains("Home", ignoreCase = true)) continue
                     return@withContext RemoteRelease(
                         versionName = tag,
                         downloadUrl = asset.getString("browser_download_url"),
