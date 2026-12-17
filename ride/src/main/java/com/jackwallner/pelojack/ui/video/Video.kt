@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.view.ViewGroup
 import android.webkit.WebChromeClient
+import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.annotation.OptIn
@@ -42,8 +43,8 @@ function onYouTubeIframeAPIReady() {
     playerVars: { controls: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, origin: '$YOUTUBE_ORIGIN' },
     events: {
       onReady: function () { ready = true; apply(); },
-      onStateChange: function (e) { console.log('pelojack state ' + e.data); },
-      onError: function (e) { console.log('pelojack error ' + e.data); }
+      onStateChange: function (e) { console.log('pelojack state ' + e.data); if (window.PeloJack) PeloJack.state(e.data); },
+      onError: function (e) { console.log('pelojack error ' + e.data); if (window.PeloJack) PeloJack.failed(); }
     }
   });
 }
@@ -52,12 +53,31 @@ function apply() { if (!ready) return; if (wanted) player.playVideo(); else play
 </script></body></html>
 """.trimIndent()
 
+private class YouTubeBridge(
+    private val onState: (Int) -> Unit,
+    private val onFailed: () -> Unit,
+) {
+    @JavascriptInterface
+    fun state(value: Int) = onState(value)
+
+    @JavascriptInterface
+    fun failed() = onFailed()
+}
+
 /** A YouTube video that plays and pauses with the ride. No YouTube controls are shown. */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun YouTubeVideo(id: String, playing: Boolean, modifier: Modifier = Modifier) {
+fun YouTubeVideo(
+    id: String,
+    playing: Boolean,
+    modifier: Modifier = Modifier,
+    onPlaying: () -> Unit = {},
+    onFailed: () -> Unit = {},
+) {
     val context = LocalContext.current
     val wanted = rememberUpdatedState(playing)
+    val started = rememberUpdatedState(onPlaying)
+    val failed = rememberUpdatedState(onFailed)
     var loaded by remember(id) { mutableStateOf(false) }
     val web = remember(id) {
         WebView(context).apply {
@@ -72,6 +92,10 @@ fun YouTubeVideo(id: String, playing: Boolean, modifier: Modifier = Modifier) {
                     loaded = true
                 }
             }
+            addJavascriptInterface(YouTubeBridge(
+                onState = { state -> if (state == 1) post { started.value() } },
+                onFailed = { post { failed.value() } },
+            ), "PeloJack")
             loadDataWithBaseURL(YOUTUBE_ORIGIN, youTubePage(id, wanted.value), "text/html", "utf-8", null)
         }
     }

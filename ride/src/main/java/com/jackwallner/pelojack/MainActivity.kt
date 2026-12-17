@@ -161,6 +161,8 @@ class MainActivity : ComponentActivity() {
                         setAutoFollow = app.ride::setAutoFollow,
                         setErg = app.ride::setErg,
                         saveEffort = app.ride::saveEffort,
+                        videoPlaying = app.ride::onVideoPlaying,
+                        videoFailed = app.ride::onVideoUnavailable,
                         resistanceMotor = app.bike.hasResistanceMotor,
                         music = MusicActions(
                             track = track,

@@ -81,6 +81,10 @@ class RideActions(
     val resistanceMotor: Boolean,
     /** Keeps what the rider is doing now as their number for that effort level. */
     val saveEffort: (Int) -> Unit,
+    /** The YouTube video has started playing. */
+    val videoPlaying: () -> Unit,
+    /** The YouTube video failed to load. */
+    val videoFailed: () -> Unit,
 )
 
 class MusicActions(
@@ -110,7 +114,11 @@ fun RideScreen(state: RideState, actions: RideActions, videoLocation: (Video.Fil
                 Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
                     Box(Modifier.aspectRatio(16 / 9f, matchHeightConstraintsFirst = true).clip(CardShape).background(Color.Black)) {
                         when (video) {
-                            is Video.YouTube -> YouTubeVideo(video.id, playing, Modifier.fillMaxSize())
+                            is Video.YouTube -> YouTubeVideo(
+                                video.id, playing, Modifier.fillMaxSize(),
+                                onPlaying = actions.videoPlaying,
+                                onFailed = actions.videoFailed,
+                            )
                             is Video.File -> FileVideo(videoLocation(video), playing, Modifier.fillMaxSize())
                         }
                     }
@@ -133,6 +141,7 @@ private fun TopBar(state: RideState, actions: RideActions) {
             Text(
                 when {
                     state.notStarted -> "Clip in and press Start"
+                    state.videoStarting -> "Starting video…"
                     state.paused -> "Paused"
                     state.upNext != null -> "Up next in your stack: ${state.upNext.name}"
                     state.workout == null -> "Free ride"

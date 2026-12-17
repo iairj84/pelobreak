@@ -36,6 +36,8 @@ private const val RECENT_SECONDS = 300
 private const val RELAY_INTERVAL_SECONDS = 2.0
 private const val METERS_PER_MILE = 1609.344
 private const val NUDGE_MEMORY_MS = 1_500L
+// How long a YouTube class waits for its video to start before the ride runs anyway.
+private const val VIDEO_WAIT_SECONDS = 12.0
 
 data class RideState(
     val workout: Workout?,
@@ -57,6 +59,8 @@ data class RideState(
     val recentPower: List<Int> = emptyList(),
     /** The rider's saved numbers for each effort level, 1 to 10. */
     val effortMap: Map<Int, EffortPoint> = emptyMap(),
+    /** True while a YouTube class waits for its video to start playing. */
+    val videoStarting: Boolean = false,
 ) {
     val title: String get() = workout?.name ?: "Just Ride"
 
@@ -118,6 +122,8 @@ class RideController(
     private var nudgedAt = 0L
     private var cueSegment = -1
     private var cueSecond = -1
+    private var videoStarted = false
+    private var videoWait = 0.0
 
     /** Opens the ride screen, waiting on the rider to press Start. */
     fun open(workout: Workout?, programId: String? = null, fromStack: Boolean = false) {
@@ -129,6 +135,8 @@ class RideController(
         segmentIndex = -1
         cueSegment = -1
         cueSecond = -1
+        videoStarted = false
+        videoWait = 0.0
         paused = true
         startedAt = System.currentTimeMillis()
         autoFollow = settings.current.autoFollow
@@ -153,6 +161,16 @@ class RideController(
             }
         }
     }
+
+    /** Called when the class video starts playing, so the ride clock waits for it. */
+    fun onVideoPlaying() {
+        if (videoStarted) return
+        videoStarted = true
+        publish()
+    }
+
+    /** Called when the class video fails to load, so the ride does not wait for it. */
+    fun onVideoUnavailable() = onVideoPlaying()
 
     /** Rides the stack from the top. */
     fun playStack() {
@@ -274,6 +292,13 @@ class RideController(
 
     /** Records [seconds] of riding. Returns false once the workout is complete. */
     private fun advance(seconds: Double): Boolean {
+        // A YouTube video starts after its page has loaded. Hold the clock until it plays, but
+        // start anyway when the video fails or takes too long.
+        if (workout?.video is Video.YouTube && !videoStarted) {
+            videoWait += seconds
+            if (videoWait < VIDEO_WAIT_SECONDS) return true
+            videoStarted = true
+        }
         val telemetry = bike.telemetry.value
         recorder.add(telemetry, heart.bpm.value, seconds)
         sinceRelay += seconds
@@ -346,6 +371,7 @@ class RideController(
                 upNext = if (fromStack) nextInStack() else null,
                 recentPower = recorder.samples.takeLast(RECENT_SECONDS).map { it.power },
                 effortMap = settings.current.effortMap,
+                videoStarting = workout?.video is Video.YouTube && !paused && !videoStarted,
             ),
         )
     }
